@@ -21,6 +21,11 @@ const LOCALE_PREF = {
 /** @type {Map<string, SpeechSynthesisVoice | null>} */
 const voiceByLang = new Map();
 
+/** @type {{ text: string; lang: string } | null} */
+let pendingTaskSpeech = null;
+let speechGestureUnlocked = false;
+let unlockListenersAttached = false;
+
 export function isTTSSupported() {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
@@ -69,28 +74,58 @@ function assignVoices() {
   }
 }
 
+let voicesListenerAttached = false;
+
 /** Call once at startup; voices may load asynchronously. */
 export function prepareTTS() {
   if (!isTTSSupported()) return;
   assignVoices();
-  window.speechSynthesis.addEventListener("voiceschanged", assignVoices);
+  if (voicesListenerAttached) return;
+  voicesListenerAttached = true;
+  const synth = window.speechSynthesis;
+  synth.onvoiceschanged = () => {
+    assignVoices();
+  };
 }
 
-export function cancelTaskSpeech() {
-  if (!isTTSSupported()) return;
-  window.speechSynthesis.cancel();
+function detachUnlockListeners() {
+  if (!unlockListenersAttached) return;
+  unlockListenersAttached = false;
+  document.removeEventListener("pointerdown", onSpeechUnlockGesture, true);
+  document.removeEventListener("keydown", onSpeechUnlockGesture, true);
+}
+
+function onSpeechUnlockGesture() {
+  if (speechGestureUnlocked) return;
+  speechGestureUnlocked = true;
+  detachUnlockListeners();
+  flushPendingTaskSpeech();
+}
+
+function attachUnlockListeners() {
+  if (unlockListenersAttached || speechGestureUnlocked) return;
+  unlockListenersAttached = true;
+  document.addEventListener("pointerdown", onSpeechUnlockGesture, true);
+  document.addEventListener("keydown", onSpeechUnlockGesture, true);
+}
+
+function flushPendingTaskSpeech() {
+  if (!pendingTaskSpeech) return;
+  const { text, lang } = pendingTaskSpeech;
+  pendingTaskSpeech = null;
+  speakTaskImmediate(text, lang);
 }
 
 /**
- * Read the round task aloud in the given UI language.
- * @param {string} text — localized challenge only
+ * @param {string} text
  * @param {string} langCode
+ * @param {{ onStart?: () => void }} [hooks]
  */
-export function speakTask(text, langCode) {
+function speakTaskImmediate(text, langCode, hooks) {
   if (!isTTSSupported() || !text.trim()) return;
 
   assignVoices();
-  cancelTaskSpeech();
+  window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
   const prefs = LOCALE_PREF[langCode];
@@ -101,8 +136,43 @@ export function speakTask(text, langCode) {
 
   utterance.rate = 0.92;
   utterance.pitch = 1;
+  utterance.onstart = () => {
+    speechGestureUnlocked = true;
+    detachUnlockListeners();
+    pendingTaskSpeech = null;
+    hooks?.onStart?.();
+  };
 
-  window.speechSynthesis.speak(utterance);
+  try {
+    window.speechSynthesis.speak(utterance);
+  } catch {
+    /* older WebKit */
+  }
+}
+
+export function cancelTaskSpeech() {
+  if (!isTTSSupported()) return;
+  pendingTaskSpeech = null;
+  window.speechSynthesis.cancel();
+}
+
+/**
+ * Speak the round task; on iOS waits for the first tap/key if autoplay is blocked.
+ * @param {string} text
+ * @param {string} langCode
+ */
+export function speakTask(text, langCode) {
+  if (!isTTSSupported() || !text.trim()) return;
+
+  pendingTaskSpeech = { text, lang: langCode };
+
+  if (speechGestureUnlocked) {
+    flushPendingTaskSpeech();
+    return;
+  }
+
+  attachUnlockListeners();
+  speakTaskImmediate(text, langCode);
 }
 
 /** For debugging / accessibility tooling. */
