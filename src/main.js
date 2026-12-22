@@ -20,6 +20,7 @@ import {
   setLang,
   t,
 } from "./i18n.js";
+import { cancelTaskSpeech, prepareTTS, speakTask } from "./tts.js";
 
 const app = document.querySelector("#app");
 
@@ -68,6 +69,7 @@ function nextRound() {
       phase = "play";
       lastResult = null;
       render();
+      announceTask();
       return;
     } catch {
       /* try another challenge */
@@ -85,8 +87,14 @@ function toggleFlag(id) {
   render();
 }
 
+function announceTask() {
+  if (!round || phase !== "play") return;
+  speakTask(challengeLabel(round.challenge), getLang());
+}
+
 function submitAnswer() {
   if (phase !== "play" || !round) return;
+  cancelTaskSpeech();
   playSubmit();
   phase = "result";
   lastResult = scoreRound(round.correctIds, [...selected]);
@@ -171,7 +179,7 @@ function render() {
         </div>
         ${langSelectHtml()}
       </div>
-      <p class="challenge">${escapeHtml(challengeLabel(round.challenge))}</p>
+      <p class="challenge" id="challenge-text">${escapeHtml(challengeLabel(round.challenge))}</p>
     </header>
     <main class="grid" role="group" aria-label="${escapeHtml(t("flagsGroup"))}">${gridHtml}</main>
     <footer class="footer">${footer}</footer>
@@ -189,6 +197,7 @@ function render() {
     const target = /** @type {HTMLSelectElement} */ (e.currentTarget);
     setLang(target.value);
     render();
+    if (phase === "play") announceTask();
   });
 }
 
@@ -208,6 +217,7 @@ function escapeHtml(s) {
 }
 
 async function boot() {
+  prepareTTS();
   setLang(getLang());
   app.innerHTML = `<p class="loading">${escapeHtml(t("loading"))}</p>`;
   try {
