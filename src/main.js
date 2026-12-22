@@ -1,0 +1,181 @@
+import "./style.css";
+import {
+  playApplause,
+  playBoo,
+  playNextRound,
+  playSelect,
+  playSubmit,
+} from "./audio.js";
+import {
+  buildChallengePool,
+  buildRound,
+  challengeLabel,
+  isGoodScore,
+  scoreRound,
+} from "./game.js";
+
+const app = document.querySelector("#app");
+
+/** @type {import('./types.js').Flag[]} */
+let allFlags = [];
+/** @type {ReturnType<typeof buildChallengePool>} */
+let challengePool = [];
+let poolIndex = 0;
+
+/** @type {ReturnType<typeof buildRound> | null} */
+let round = null;
+/** @type {Set<string>} */
+let selected = new Set();
+let phase = "play";
+
+async function loadData() {
+  const res = await fetch("/data/flags.json");
+  if (!res.ok) throw new Error("Failed to load flag data");
+  const data = await res.json();
+  allFlags = data.flags;
+  challengePool = buildChallengePool(allFlags);
+  shuffleInPlace(challengePool);
+}
+
+function shuffleInPlace(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+function nextRound() {
+  if (challengePool.length === 0) {
+    challengePool = buildChallengePool(allFlags);
+    shuffleInPlace(challengePool);
+  }
+  for (let attempt = 0; attempt < challengePool.length; attempt++) {
+    const challenge =
+      challengePool[(poolIndex + attempt) % challengePool.length];
+    try {
+      round = buildRound(allFlags, challenge);
+      poolIndex = (poolIndex + attempt + 1) % challengePool.length;
+      selected = new Set();
+      phase = "play";
+      render();
+      return;
+    } catch {
+      /* try another challenge */
+    }
+  }
+  app.innerHTML = `<p class="error">Could not start a round.</p>`;
+}
+
+function toggleFlag(id) {
+  if (phase !== "play") return;
+  const wasSelected = selected.has(id);
+  if (wasSelected) selected.delete(id);
+  else selected.add(id);
+  playSelect(!wasSelected);
+  render();
+}
+
+function submitAnswer() {
+  if (phase !== "play" || !round) return;
+  playSubmit();
+  phase = "result";
+  const { n, x } = scoreRound(round.correctIds, [...selected]);
+  const resultSound = () => {
+    if (n === x && x > 0) playApplause(true);
+    else if (isGoodScore(n, x)) playApplause(false);
+    else playBoo(x > 0 && (n === 0 || n / x < 0.35));
+  };
+  setTimeout(resultSound, 320);
+  render({ n, x });
+}
+
+function render(result) {
+  if (!round) return;
+
+  const gridHtml = round.grid
+    .map((flag) => {
+      const isSel = selected.has(flag.id);
+      let resultClass = "";
+      if (phase === "result" && result) {
+        const should = round.correctIds.has(flag.id);
+        const picked = selected.has(flag.id);
+        if (should && picked) resultClass = "tile--ok";
+        else if (should && !picked) resultClass = "tile--miss";
+        else if (!should && picked) resultClass = "tile--wrong";
+      }
+      return `
+        <button
+          type="button"
+          class="tile ${isSel ? "tile--selected" : ""} ${resultClass}"
+          data-id="${flag.id}"
+          aria-pressed="${isSel}"
+          aria-label="${flag.stateName}"
+          ${phase === "result" ? "disabled" : ""}
+        >
+          <img src="/${flag.image}" alt="" loading="lazy" width="160" height="107" />
+          ${
+            phase === "result"
+              ? `<span class="tile__name">${escapeHtml(flag.stateName)}</span>`
+              : ""
+          }
+        </button>`;
+    })
+    .join("");
+
+  const footer =
+    phase === "play"
+      ? `<button type="button" class="btn btn--primary" id="submit">Check answers</button>`
+      : `<div class="result">
+    <p class="result__score">${result.n} of ${result.x}</p>
+    <p class="result__hint">${resultHint(result.n, result.x)}</p>
+    <button type="button" class="btn btn--primary" id="next">Next round</button>
+  </div>`;
+
+  app.innerHTML = `
+    <header class="header">
+      <div class="brand">
+        <img src="/icons/icon-192.png" width="40" height="40" alt="" class="brand__icon" />
+        <h1>Find the flag!</h1>
+      </div>
+      <p class="challenge">${escapeHtml(challengeLabel(round.challenge))}</p>
+    </header>
+    <main class="grid" role="group" aria-label="Flags to choose">${gridHtml}</main>
+    <footer class="footer">${footer}</footer>
+  `;
+
+  app.querySelectorAll(".tile").forEach((btn) => {
+    btn.addEventListener("click", () => toggleFlag(btn.dataset.id));
+  });
+  app.querySelector("#submit")?.addEventListener("click", submitAnswer);
+  app.querySelector("#next")?.addEventListener("click", () => {
+    playNextRound();
+    nextRound();
+  });
+}
+
+function resultHint(n, x) {
+  if (n === x) return "Perfect — every matching flag on the board!";
+  if (isGoodScore(n, x)) return "Strong round. Nicely spotted!";
+  if (n === 0) return "Tricky one — try the patterns on the next board.";
+  return "Close — watch for lookalikes next time.";
+}
+
+function escapeHtml(s) {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+async function boot() {
+  app.innerHTML = `<p class="loading">Loading flags…</p>`;
+  try {
+    await loadData();
+    nextRound();
+  } catch (e) {
+    app.innerHTML = `<p class="error">${escapeHtml(String(e.message || e))}</p>`;
+  }
+}
+
+boot();

@@ -1,0 +1,350 @@
+/**
+ * Builds public/data/flags.json from flagcdn codes + masons40 properties + miqwit ISO3 + countries-list.
+ */
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { countries } from "countries-list";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const root = join(__dirname, "..");
+const cache = join(root, "data", "cache");
+
+/** @type {const} */
+export const CONTINENTS = [
+  "Africa",
+  "Antarctica",
+  "Asia",
+  "Europe",
+  "North America",
+  "Oceania",
+  "South America",
+];
+
+/** @type {const} */
+export const FLAG_COLORS = [
+  "red",
+  "blue",
+  "light_blue",
+  "green",
+  "yellow",
+  "white",
+  "black",
+  "orange",
+  "purple",
+  "brown",
+  "pink",
+  "grey",
+];
+
+const CONTINENT_MAP = {
+  AF: "Africa",
+  AN: "Antarctica",
+  AS: "Asia",
+  EU: "Europe",
+  NA: "North America",
+  OC: "Oceania",
+  SA: "South America",
+};
+
+const twoToThree = JSON.parse(
+  readFileSync(
+    join(
+      root,
+      "node_modules/countries-list/minimal/countries.2to3.min.json",
+    ),
+    "utf8",
+  ),
+);
+
+/** Flags that use a visibly light / sky blue (field or stripes). */
+const LIGHT_BLUE_ISO2 = new Set([
+  "ar",
+  "au",
+  "az",
+  "bw",
+  "fj",
+  "kz",
+  "fm",
+  "mh",
+  "na",
+  "pw",
+  "sb",
+  "sm",
+  "sk",
+  "tv",
+  "ua",
+  "uz",
+  "vu",
+  "gq",
+  "st",
+  "gl",
+  "fo",
+  "mp",
+  "gu",
+  "as",
+]);
+
+/** Cross on flag: dataset gaps filled manually (Swiss, Greek canton, Tonga, etc.). */
+const CROSS_ISO2 = new Set([
+  "ax",
+  "ch",
+  "dk",
+  "dm",
+  "do",
+  "ee",
+  "fi",
+  "fj",
+  "fo",
+  "gb",
+  "gd",
+  "gg",
+  "gr",
+  "im",
+  "is",
+  "je",
+  "jm",
+  "ky",
+  "lt",
+  "lv",
+  "mt",
+  "no",
+  "se",
+  "to",
+  "tv",
+  "vu",
+  "ws",
+]);
+
+/** Waves, sea, coastline, or prominent maritime scene on the flag. */
+const SEA_ISO2 = new Set([
+  "ai",
+  "as",
+  "aw",
+  "bb",
+  "bm",
+  "bv",
+  "cc",
+  "ck",
+  "cx",
+  "fk",
+  "fo",
+  "gi",
+  "gs",
+  "gu",
+  "hm",
+  "io",
+  "ki",
+  "km",
+  "ky",
+  "mh",
+  "mp",
+  "ms",
+  "mu",
+  "mv",
+  "nf",
+  "nr",
+  "nu",
+  "nz",
+  "pf",
+  "pn",
+  "pw",
+  "sb",
+  "sc",
+  "sh",
+  "tc",
+  "tk",
+  "to",
+  "tv",
+  "um",
+  "vg",
+  "vi",
+  "wf",
+  "ws",
+]);
+
+const NAME_ALIASES = {
+  "côte d'ivoire": "Ivory Coast",
+  "cote d'ivoire": "Ivory Coast",
+  "czechia": "Czech Republic",
+  "dr congo": "Democratic Republic of the Congo",
+  "republic of the congo": "Republic of the Congo",
+  "united kingdom of great britain and northern ireland": "United Kingdom",
+  "united states": "United States of America",
+  "russia": "Russian Federation",
+  "south korea": "Korea, Republic of",
+  "north korea": "Korea, Democratic People's Republic of",
+  "vatican city": "Holy See",
+  "cape verde": "Cabo Verde",
+  "east timor": "Timor-Leste",
+  "swaziland": "Eswatini",
+  "macau": "Macao",
+};
+
+function normalizeName(s) {
+  return s
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function mapRawColor(c) {
+  if (c === "gold") return "yellow";
+  if (c === "silver") return "grey";
+  return c;
+}
+
+function normalizeColors(rawColors, iso2) {
+  const set = new Set();
+  for (const c of rawColors || []) {
+    const mapped = mapRawColor(c);
+    if (FLAG_COLORS.includes(mapped)) set.add(mapped);
+  }
+  if (LIGHT_BLUE_ISO2.has(iso2)) {
+    if (set.has("blue")) set.delete("blue");
+    set.add("light_blue");
+  }
+  return [...set].sort();
+}
+
+function continentForIso2(iso2) {
+  const upper = iso2.length === 2 ? iso2.toUpperCase() : null;
+  if (upper && countries[upper]) {
+    const code = countries[upper].continent;
+    return CONTINENT_MAP[code] ?? "Asia";
+  }
+  return null;
+}
+
+const masonByNorm = new Map();
+const mason = JSON.parse(
+  readFileSync(join(cache, "flag_property_data.json"), "utf8"),
+);
+for (const [name, props] of Object.entries(mason)) {
+  masonByNorm.set(normalizeName(name), { name, props });
+}
+
+const miqwitList = JSON.parse(
+  readFileSync(join(cache, "miqwit_flags.json"), "utf8"),
+);
+const miqwitByA3 = new Map();
+for (const row of miqwitList) {
+  if (!row.iso || row.iso === "ISO") continue;
+  miqwitByA3.set(row.iso.toLowerCase(), row);
+}
+
+const flagcdn = JSON.parse(
+  readFileSync(join(cache, "flagcdn_codes.json"), "utf8"),
+);
+
+/** Skip non-country decorative codes in the game pool */
+const SKIP_CODES = new Set(["eu", "un", "xk"]);
+
+const entries = [];
+
+for (const [iso2, flagcdnName] of Object.entries(flagcdn)) {
+  if (SKIP_CODES.has(iso2)) continue;
+  if (iso2.startsWith("us-")) continue;
+
+  const normFlagcdn = normalizeName(flagcdnName);
+  const alias = NAME_ALIASES[normFlagcdn];
+  let masonEntry =
+    masonByNorm.get(normFlagcdn) ||
+    (alias ? masonByNorm.get(normalizeName(alias)) : null);
+
+  if (!masonEntry) {
+    for (const [norm, entry] of masonByNorm) {
+      if (norm.includes(normFlagcdn) || normFlagcdn.includes(norm)) {
+        masonEntry = entry;
+        break;
+      }
+    }
+  }
+
+  const props = masonEntry?.props;
+  const stateName = masonEntry?.name ?? flagcdnName;
+
+  const a3 = twoToThree[iso2.toUpperCase()]?.toLowerCase();
+  const miq = a3 ? miqwitByA3.get(a3) : null;
+
+  const continent = continentForIso2(iso2.split("-")[0]);
+
+  const baseIso = iso2.split("-")[0].toUpperCase();
+  const isSovereign = Boolean(countries[iso2.toUpperCase()]);
+  const isKnownTerritory = Boolean(countries[baseIso]) && iso2.includes("-");
+
+  if (!props && !isSovereign) continue;
+  if (!props && isKnownTerritory) continue;
+  if (!continent) continue;
+
+  const colors = props
+    ? normalizeColors(props.colors, iso2)
+    : normalizeColors(["white"], iso2);
+
+  const has_stripes = props
+    ? Boolean(props.horizontal_stripes || props.vertical_stripes)
+    : Boolean(
+        miq &&
+          (miq.stripes_horizontal ||
+            miq.stripes_vertical ||
+            miq.stripes_oblique),
+      );
+
+  const has_star = props
+    ? Boolean(props.star || props.sun)
+    : Boolean(miq && (miq.num_stars || miq.pattern_sun));
+
+  let has_cross =
+    CROSS_ISO2.has(iso2) ||
+    Boolean(props?.nordic_cross) ||
+    Boolean(
+      miq &&
+        (miq.scandinavian_cross ||
+          miq.centered_cross ||
+          miq.diagonales ||
+          miq.union_jack),
+    );
+
+  if (iso2 === "ch" || iso2 === "gr" || iso2 === "to") has_cross = true;
+
+  const has_sea = SEA_ISO2.has(iso2);
+
+  entries.push({
+    id: iso2,
+    stateName,
+    continent: continent ?? "Oceania",
+    colors,
+    has_star,
+    has_stripes,
+    has_sea,
+    has_cross,
+    image: `flags/${iso2}.png`,
+  });
+}
+
+entries.sort((a, b) => a.stateName.localeCompare(b.stateName));
+
+const outDir = join(root, "public", "data");
+mkdirSync(outDir, { recursive: true });
+
+const catalog = {
+  meta: {
+    name: "Find the flag!",
+    version: 1,
+    continentValues: CONTINENTS,
+    colorValues: FLAG_COLORS,
+    generatedAt: new Date().toISOString(),
+    count: entries.length,
+  },
+  flags: entries,
+};
+
+writeFileSync(
+  join(outDir, "flags.json"),
+  JSON.stringify(catalog, null, 2),
+  "utf8",
+);
+
+console.log(`Wrote ${entries.length} flags to public/data/flags.json`);
