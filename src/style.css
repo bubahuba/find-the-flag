@@ -152,6 +152,13 @@ body {
   box-shadow: 0 0 0 2px #3b82f633;
 }
 
+.tile--selected:hover:not(:disabled) {
+  border-color: var(--ring);
+  box-shadow:
+    0 0 0 2px #3b82f655,
+    0 8px 20px #00000040;
+}
+
 .tile--ok {
   border-color: var(--ok);
 }
