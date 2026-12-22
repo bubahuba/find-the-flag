@@ -7,6 +7,7 @@
       "Antarctica",
       "Asia",
       "Europe",
+      "Middle America",
       "North America",
       "Oceania",
       "South America"
@@ -87,7 +88,7 @@
     {
       "id": "ag",
       "stateName": "Antigua and Barbuda",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "light_blue",
@@ -106,7 +107,7 @@
     {
       "id": "ai",
       "stateName": "Anguilla",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "blue",
         "light_blue",
@@ -263,7 +264,7 @@
     {
       "id": "aw",
       "stateName": "Aruba",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "light_blue",
         "red",
@@ -333,7 +334,7 @@
     {
       "id": "bb",
       "stateName": "Barbados",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -467,7 +468,7 @@
     {
       "id": "bl",
       "stateName": "Saint Barthélemy",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "brown",
@@ -551,7 +552,7 @@
     {
       "id": "bq",
       "stateName": "Netherlands",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -587,7 +588,7 @@
     {
       "id": "bs",
       "stateName": "Bahamas",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "light_blue",
         "yellow",
@@ -673,7 +674,7 @@
     {
       "id": "bz",
       "stateName": "Belize",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -899,7 +900,7 @@
     {
       "id": "cr",
       "stateName": "Costa Rica",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -922,7 +923,7 @@
     {
       "id": "cu",
       "stateName": "Cuba",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "blue",
         "red",
@@ -957,7 +958,7 @@
     {
       "id": "cw",
       "stateName": "Curaçao",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "blue",
         "white",
@@ -1077,7 +1078,7 @@
     {
       "id": "dm",
       "stateName": "Dominica",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "brown",
@@ -1098,7 +1099,7 @@
     {
       "id": "do",
       "stateName": "Dominican Republic",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -1438,7 +1439,7 @@
     {
       "id": "gd",
       "stateName": "Grenada",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "green",
         "red",
@@ -1592,7 +1593,7 @@
     {
       "id": "gp",
       "stateName": "Guadeloupe",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -1672,7 +1673,7 @@
     {
       "id": "gt",
       "stateName": "Guatemala",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "green",
@@ -1787,7 +1788,7 @@
     {
       "id": "hn",
       "stateName": "Honduras",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "light_blue",
         "white"
@@ -1823,7 +1824,7 @@
     {
       "id": "ht",
       "stateName": "Haiti",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -1919,7 +1920,7 @@
       "has_star": false,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": true,
+      "has_cross": false,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/im.svg"
@@ -2055,7 +2056,7 @@
     {
       "id": "jm",
       "stateName": "Jamaica",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "green",
@@ -2197,7 +2198,7 @@
     {
       "id": "kn",
       "stateName": "Saint Kitts and Nevis",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "green",
@@ -2269,7 +2270,7 @@
     {
       "id": "ky",
       "stateName": "Cayman Islands",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -2339,7 +2340,7 @@
     {
       "id": "lc",
       "stateName": "Saint Lucia",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "light_blue",
         "white",
@@ -2566,7 +2567,7 @@
     {
       "id": "mf",
       "stateName": "Saint Martin (French part)",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "blue",
         "red",
@@ -2726,7 +2727,7 @@
     {
       "id": "mq",
       "stateName": "Martinique",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "green",
@@ -2760,7 +2761,7 @@
     {
       "id": "ms",
       "stateName": "Montserrat",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -2852,7 +2853,7 @@
     {
       "id": "mx",
       "stateName": "Mexico",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -2999,7 +3000,7 @@
     {
       "id": "ni",
       "stateName": "Nicaragua",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "blue",
         "green",
@@ -3141,7 +3142,7 @@
     {
       "id": "pa",
       "stateName": "Panama",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "blue",
         "red",
@@ -3304,7 +3305,7 @@
     {
       "id": "pr",
       "stateName": "Puerto Rico",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "light_blue",
         "red",
@@ -3802,7 +3803,7 @@
     {
       "id": "sv",
       "stateName": "El Salvador",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -3823,7 +3824,7 @@
     {
       "id": "sx",
       "stateName": "Sint Maarten (Dutch part)",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -3871,18 +3872,18 @@
         "white",
         "yellow"
       ],
-      "has_star": false,
+      "has_star": true,
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
       "has_crescent": false,
-      "has_animal": false,
+      "has_animal": true,
       "image": "flags/sz.svg"
     },
     {
       "id": "tc",
       "stateName": "Turks and Caicos Islands",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -4095,7 +4096,7 @@
     {
       "id": "tt",
       "stateName": "Trinidad and Tobago",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "red",
         "white",
@@ -4289,7 +4290,7 @@
     {
       "id": "vc",
       "stateName": "Saint Vincent and the Grenadines",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "blue",
         "green",
@@ -4324,7 +4325,7 @@
     {
       "id": "vg",
       "stateName": "British Virgin Islands",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "black",
         "blue",
@@ -4346,7 +4347,7 @@
     {
       "id": "vi",
       "stateName": "United States",
-      "continent": "North America",
+      "continent": "Middle America",
       "colors": [
         "blue",
         "green",

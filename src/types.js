@@ -1,5 +1,5 @@
 /**
- * @typedef {'Africa' | 'Antarctica' | 'Asia' | 'Europe' | 'North America' | 'Oceania' | 'South America'} Continent
+ * @typedef {'Africa' | 'Antarctica' | 'Asia' | 'Europe' | 'Middle America' | 'North America' | 'Oceania' | 'South America'} Continent
  */
 
 /**

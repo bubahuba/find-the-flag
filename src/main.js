@@ -1,4 +1,5 @@
 import "./style.css";
+import { bindFlagInspect } from "./flagInspect.js";
 import {
   playApplause,
   playBoo,
@@ -141,7 +142,6 @@ function headerControlsHtml() {
   const speechHidden = isTTSSupported() ? "" : " hidden";
   return `
     <div class="header__controls">
-      <span class="lang__label">${escapeHtml(t("languageLabel"))}</span>
       <div class="header__controls__row">
         <button
           type="button"
@@ -186,7 +186,7 @@ function render() {
           aria-label="${escapeHtml(name)}"
           ${phase === "result" ? "disabled" : ""}
         >
-          <span class="tile__media">
+          <span class="tile__media tile__media--inspect">
             <img src="/${flag.image}" alt="" loading="lazy" width="160" height="107" />
             ${
               resultClass === "tile--wrong"
@@ -230,8 +230,16 @@ function render() {
   `;
 
   app.querySelectorAll(".tile").forEach((btn) => {
-    btn.addEventListener("click", () => toggleFlag(btn.dataset.id));
+    btn.addEventListener("click", (e) => {
+      if (btn.dataset.inspectDrag === "1") {
+        delete btn.dataset.inspectDrag;
+        e.preventDefault();
+        return;
+      }
+      toggleFlag(btn.dataset.id);
+    });
   });
+  bindFlagInspect(app.querySelectorAll(".tile__media--inspect"));
   app.querySelector("#submit")?.addEventListener("click", submitAnswer);
   app.querySelector("#next")?.addEventListener("click", () => {
     void playNextRound();
