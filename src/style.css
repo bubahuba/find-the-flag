@@ -388,20 +388,21 @@ html.ptr-dragging #app {
 }
 
 .tile__flag-pan {
+  --inspect-zoom: 4.5;
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: 0;
+  width: calc(100% * var(--inspect-zoom));
+  height: calc(100% * var(--inspect-zoom));
   transform-origin: 0 0;
+  transform: scale(calc(1 / var(--inspect-zoom)));
   will-change: transform;
 }
 
 .tile__flag {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   height: 100%;
-  min-width: 0;
-  min-height: 0;
   pointer-events: none;
   -webkit-user-drag: none;
   user-select: none;
@@ -409,11 +410,8 @@ html.ptr-dragging #app {
 
 .tile__flag svg {
   display: block;
-  flex: none;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
 }
 
 .tile__flag-fallback {

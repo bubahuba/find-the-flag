@@ -1,3 +1,5 @@
+import { observePanZoom } from "./flagPanZoom.js";
+
 /** @type {Map<string, Promise<string>>} */
 const svgTextCache = new Map();
 
@@ -179,6 +181,8 @@ async function hydrateHost(host) {
     const idPrefix = `flag-${++hydrateIdSeq}`;
     host.innerHTML = prepareSvgMarkup(text, idPrefix);
     host.dataset.hydrated = "1";
+    const pan = host.closest(".tile__flag-pan");
+    if (pan instanceof HTMLElement) observePanZoom(pan);
   } catch {
     host.innerHTML = `<img class="tile__flag-fallback" src="${path}" alt="" width="1200" height="800" decoding="async" />`;
     host.dataset.hydrated = "fallback";
