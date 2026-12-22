@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["app-icons/*.png"],
+      includeAssets: ["app-icons/*.png", "og-image.jpg"],
       manifest: {
         name: "Find the flag!",
         short_name: "Find flag",
