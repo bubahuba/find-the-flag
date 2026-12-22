@@ -144,7 +144,7 @@ const messages = {
     color_light_blue: "svetlo modrá",
     color_green: "zelená",
     color_yellow: "žltá",
-    color_white: "bílá",
+    color_white: "biela",
     color_black: "čierna",
     color_orange: "oranžová",
     color_purple: "fialová",

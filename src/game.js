@@ -1,4 +1,5 @@
 import { COLOR_LABELS, flagMatchesColor } from "./constants.js";
+import { colorLabel, continentLabel, t } from "./i18n.js";
 
 const GRID_SIZE = 20;
 const GOOD_SCORE_RATIO = 0.8;
@@ -60,25 +61,23 @@ export function buildChallengePool(allFlags) {
 /** @param {Challenge} c */
 export function challengeLabel(c) {
   switch (c.type) {
-    case "color": {
-      const label = COLOR_LABELS[c.color];
-      if (c.color === "blue") {
-        return `Select all flags that use blue (including light blue)`;
-      }
-      return `Select all flags that use ${label}`;
-    }
+    case "color":
+      if (c.color === "blue") return t("challenge_color_blue");
+      return t("challenge_color", { color: colorLabel(c.color) });
     case "has_cross":
-      return "Select all flags with a cross (incl. Nordic crosses)";
+      return t("challenge_has_cross");
     case "has_star":
-      return "Select all flags with a star or sun";
+      return t("challenge_has_star");
     case "has_stripes":
-      return "Select all flags with stripes";
+      return t("challenge_has_stripes");
     case "has_sea":
-      return "Select all flags with sea / waves / coastline";
+      return t("challenge_has_sea");
     case "continent":
-      return `Select all flags from ${c.continent}`;
+      return t("challenge_continent", {
+        continent: continentLabel(c.continent),
+      });
     default:
-      return "Select matching flags";
+      return t("challenge_fallback");
   }
 }
 

@@ -13,6 +13,13 @@ import {
   isGoodScore,
   scoreRound,
 } from "./game.js";
+import {
+  LANGUAGES,
+  getLang,
+  localizedFlagName,
+  setLang,
+  t,
+} from "./i18n.js";
 
 const app = document.querySelector("#app");
 
@@ -27,10 +34,12 @@ let round = null;
 /** @type {Set<string>} */
 let selected = new Set();
 let phase = "play";
+/** @type {{ n: number, x: number } | null} */
+let lastResult = null;
 
 async function loadData() {
   const res = await fetch("/data/flags.json");
-  if (!res.ok) throw new Error("Failed to load flag data");
+  if (!res.ok) throw new Error(t("loadError"));
   const data = await res.json();
   allFlags = data.flags;
   challengePool = buildChallengePool(allFlags);
@@ -57,13 +66,14 @@ function nextRound() {
       poolIndex = (poolIndex + attempt + 1) % challengePool.length;
       selected = new Set();
       phase = "play";
+      lastResult = null;
       render();
       return;
     } catch {
       /* try another challenge */
     }
   }
-  app.innerHTML = `<p class="error">Could not start a round.</p>`;
+  app.innerHTML = `<p class="error">${escapeHtml(t("roundError"))}</p>`;
 }
 
 function toggleFlag(id) {
@@ -79,22 +89,41 @@ function submitAnswer() {
   if (phase !== "play" || !round) return;
   playSubmit();
   phase = "result";
-  const { n, x } = scoreRound(round.correctIds, [...selected]);
+  lastResult = scoreRound(round.correctIds, [...selected]);
+  const { n, x } = lastResult;
   const resultSound = () => {
     if (n === x && x > 0) playApplause(true);
     else if (isGoodScore(n, x)) playApplause(false);
     else playBoo(x > 0 && (n === 0 || n / x < 0.35));
   };
   setTimeout(resultSound, 320);
-  render({ n, x });
+  render();
 }
 
-function render(result) {
+function langSelectHtml() {
+  const current = getLang();
+  const options = LANGUAGES.map(
+    ({ code, label }) =>
+      `<option value="${code}"${code === current ? " selected" : ""}>${escapeHtml(label)}</option>`,
+  ).join("");
+  return `
+    <label class="lang">
+      <span class="lang__label">${escapeHtml(t("languageLabel"))}</span>
+      <select class="lang__select" id="lang" aria-label="${escapeHtml(t("languageLabel"))}">
+        ${options}
+      </select>
+    </label>`;
+}
+
+function render() {
   if (!round) return;
+
+  const result = phase === "result" ? lastResult : null;
 
   const gridHtml = round.grid
     .map((flag) => {
       const isSel = selected.has(flag.id);
+      const name = localizedFlagName(flag);
       let resultClass = "";
       if (phase === "result" && result) {
         const should = round.correctIds.has(flag.id);
@@ -109,13 +138,13 @@ function render(result) {
           class="tile ${isSel ? "tile--selected" : ""} ${resultClass}"
           data-id="${flag.id}"
           aria-pressed="${isSel}"
-          aria-label="${flag.stateName}"
+          aria-label="${escapeHtml(name)}"
           ${phase === "result" ? "disabled" : ""}
         >
           <img src="/${flag.image}" alt="" loading="lazy" width="160" height="107" />
           ${
             phase === "result"
-              ? `<span class="tile__name">${escapeHtml(flag.stateName)}</span>`
+              ? `<span class="tile__name">${escapeHtml(name)}</span>`
               : ""
           }
         </button>`;
@@ -124,22 +153,27 @@ function render(result) {
 
   const footer =
     phase === "play"
-      ? `<button type="button" class="btn btn--primary" id="submit">Check answers</button>`
-      : `<div class="result">
-    <p class="result__score">${result.n} of ${result.x}</p>
-    <p class="result__hint">${resultHint(result.n, result.x)}</p>
-    <button type="button" class="btn btn--primary" id="next">Next round</button>
-  </div>`;
+      ? `<button type="button" class="btn btn--primary" id="submit">${escapeHtml(t("checkAnswers"))}</button>`
+      : result
+        ? `<div class="result">
+    <p class="result__score">${escapeHtml(t("score", { n: result.n, x: result.x }))}</p>
+    <p class="result__hint">${escapeHtml(resultHint(result.n, result.x))}</p>
+    <button type="button" class="btn btn--primary" id="next">${escapeHtml(t("nextRound"))}</button>
+  </div>`
+        : "";
 
   app.innerHTML = `
     <header class="header">
-      <div class="brand">
-        <img src="/icons/icon-192.png" width="40" height="40" alt="" class="brand__icon" />
-        <h1>Find the flag!</h1>
+      <div class="header__top">
+        <div class="brand">
+          <img src="/icons/icon-192.png" width="40" height="40" alt="" class="brand__icon" />
+          <h1>${escapeHtml(t("appTitle"))}</h1>
+        </div>
+        ${langSelectHtml()}
       </div>
       <p class="challenge">${escapeHtml(challengeLabel(round.challenge))}</p>
     </header>
-    <main class="grid" role="group" aria-label="Flags to choose">${gridHtml}</main>
+    <main class="grid" role="group" aria-label="${escapeHtml(t("flagsGroup"))}">${gridHtml}</main>
     <footer class="footer">${footer}</footer>
   `;
 
@@ -151,13 +185,18 @@ function render(result) {
     playNextRound();
     nextRound();
   });
+  app.querySelector("#lang")?.addEventListener("change", (e) => {
+    const target = /** @type {HTMLSelectElement} */ (e.currentTarget);
+    setLang(target.value);
+    render();
+  });
 }
 
 function resultHint(n, x) {
-  if (n === x) return "Perfect — every matching flag on the board!";
-  if (isGoodScore(n, x)) return "Strong round. Nicely spotted!";
-  if (n === 0) return "Tricky one — try the patterns on the next board.";
-  return "Close — watch for lookalikes next time.";
+  if (n === x) return t("hint_perfect");
+  if (isGoodScore(n, x)) return t("hint_good");
+  if (n === 0) return t("hint_zero");
+  return t("hint_close");
 }
 
 function escapeHtml(s) {
@@ -169,7 +208,8 @@ function escapeHtml(s) {
 }
 
 async function boot() {
-  app.innerHTML = `<p class="loading">Loading flags…</p>`;
+  setLang(getLang());
+  app.innerHTML = `<p class="loading">${escapeHtml(t("loading"))}</p>`;
   try {
     await loadData();
     nextRound();
