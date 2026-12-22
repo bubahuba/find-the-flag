@@ -1,3 +1,4 @@
+import { unlockGameAudio } from "./audio.js";
 import { LANGUAGES } from "./i18n.js";
 
 /** Preferred BCP 47 tags per UI language (first match wins). */
@@ -99,7 +100,7 @@ function onSpeechUnlockGesture() {
   if (speechGestureUnlocked) return;
   speechGestureUnlocked = true;
   detachUnlockListeners();
-  flushPendingTaskSpeech();
+  void unlockGameAudio().then(() => flushPendingTaskSpeech());
 }
 
 function attachUnlockListeners() {

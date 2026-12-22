@@ -6,7 +6,7 @@
   "scripts": {
     "build:data": "node scripts/build-flags.mjs",
     "download:flags": "node scripts/download-flag-images.mjs",
-    "prebuild": "node scripts/generate-icons.mjs && npm run build:data && npm run download:flags",
+    "prebuild": "node scripts/generate-icons.mjs && npm run download:flags && npm run build:data",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

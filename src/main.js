@@ -83,7 +83,7 @@ function toggleFlag(id) {
   const wasSelected = selected.has(id);
   if (wasSelected) selected.delete(id);
   else selected.add(id);
-  playSelect(!wasSelected);
+  void playSelect(!wasSelected);
   render();
 }
 
@@ -95,16 +95,16 @@ function announceTask() {
 function submitAnswer() {
   if (phase !== "play" || !round) return;
   cancelTaskSpeech();
-  playSubmit();
+  void playSubmit();
   phase = "result";
   lastResult = scoreRound(round.correctIds, [...selected]);
   const { n, x } = lastResult;
-  const resultSound = () => {
-    if (n === x && x > 0) playApplause(true);
-    else if (isGoodScore(n, x)) playApplause(false);
-    else playBoo(x > 0 && (n === 0 || n / x < 0.35));
+  const resultSound = async () => {
+    if (n === x && x > 0) await playApplause(true);
+    else if (isGoodScore(n, x)) await playApplause(false);
+    else await playBoo(x > 0 && (n === 0 || n / x < 0.35));
   };
-  setTimeout(resultSound, 320);
+  setTimeout(() => void resultSound(), 320);
   render();
 }
 
@@ -190,7 +190,7 @@ function render() {
   });
   app.querySelector("#submit")?.addEventListener("click", submitAnswer);
   app.querySelector("#next")?.addEventListener("click", () => {
-    playNextRound();
+    void playNextRound();
     nextRound();
   });
   app.querySelector("#lang")?.addEventListener("change", (e) => {

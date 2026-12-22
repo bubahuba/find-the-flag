@@ -1,11 +1,12 @@
 /**
  * Builds public/data/flags.json from flagcdn codes + masons40 properties + miqwit ISO3 + countries-list.
  */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { countries } from "countries-list";
 import worldCountries from "world-countries";
+import { extractColorsFromSvg } from "./flag-colors-from-svg.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -57,34 +58,6 @@ const twoToThree = JSON.parse(
     "utf8",
   ),
 );
-
-/** Flags that use a visibly light / sky blue (field or stripes). */
-const LIGHT_BLUE_ISO2 = new Set([
-  "ar",
-  "au",
-  "az",
-  "bw",
-  "fj",
-  "kz",
-  "fm",
-  "mh",
-  "na",
-  "pw",
-  "sb",
-  "sm",
-  "sk",
-  "tv",
-  "ua",
-  "uz",
-  "vu",
-  "gq",
-  "st",
-  "gl",
-  "fo",
-  "mp",
-  "gu",
-  "as",
-]);
 
 /** Cross on flag: dataset gaps filled manually (Swiss, Greek canton, Tonga, etc.). */
 const CROSS_ISO2 = new Set([
@@ -165,17 +138,23 @@ function mapRawColor(c) {
   return c;
 }
 
-function normalizeColors(rawColors, iso2) {
+function masonFallbackColors(props) {
   const set = new Set();
-  for (const c of rawColors || []) {
+  for (const c of props?.colors || []) {
     const mapped = mapRawColor(c);
     if (FLAG_COLORS.includes(mapped)) set.add(mapped);
   }
-  if (LIGHT_BLUE_ISO2.has(iso2)) {
-    if (set.has("blue")) set.delete("blue");
-    set.add("light_blue");
-  }
   return [...set].sort();
+}
+
+/** Prefer colors measured from the local SVG; blue vs light_blue by luminance. */
+function colorsForFlag(iso2, props) {
+  const svgPath = join(root, "public", "flags", `${iso2}.svg`);
+  if (existsSync(svgPath)) {
+    const fromSvg = extractColorsFromSvg(readFileSync(svgPath, "utf8"));
+    if (fromSvg.length) return fromSvg;
+  }
+  return masonFallbackColors(props);
 }
 
 function continentForIso2(iso2) {
@@ -248,9 +227,7 @@ for (const [iso2, flagcdnName] of Object.entries(flagcdn)) {
   if (!props && isKnownTerritory) continue;
   if (!continent) continue;
 
-  const colors = props
-    ? normalizeColors(props.colors, iso2)
-    : normalizeColors(["white"], iso2);
+  const colors = colorsForFlag(iso2, props);
 
   const has_stripes = props
     ? Boolean(props.horizontal_stripes || props.vertical_stripes)
