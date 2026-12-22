@@ -12,7 +12,8 @@ export default defineConfig({
         description: "Pick every flag that matches the clue — colors, crosses, stars, and more.",
         theme_color: "#0f3d91",
         background_color: "#0b1220",
-        display: "standalone",
+        display: "fullscreen",
+        display_override: ["fullscreen", "standalone"],
         start_url: "/",
         icons: [
           {
