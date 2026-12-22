@@ -1,12 +1,14 @@
-import {
-  currentPanZoom,
-  observePanZoom,
-} from "./flagPanZoom.js";
+import { currentPanZoom, observePanZoom } from "./flagPanZoom";
 
 const DRAG_THRESHOLD_PX = 10;
 
-/** @param {number} tx @param {number} ty @param {number} w @param {number} h @param {number} zoom */
-function clampPan(tx, ty, w, h, zoom) {
+function clampPan(
+  tx: number,
+  ty: number,
+  w: number,
+  h: number,
+  zoom: number,
+): { x: number; y: number } {
   const minX = w - w * zoom;
   const minY = h - h * zoom;
   return {
@@ -15,36 +17,33 @@ function clampPan(tx, ty, w, h, zoom) {
   };
 }
 
-/** @param {number} cx @param {number} cy @param {number} w @param {number} h @param {number} zoom */
-function panForCursor(cx, cy, w, h, zoom) {
+function panForCursor(
+  cx: number,
+  cy: number,
+  w: number,
+  h: number,
+  zoom: number,
+): { x: number; y: number } {
   return clampPan(cx * (1 - zoom), cy * (1 - zoom), w, h, zoom);
 }
 
-/** Shrink the high-res pan layer back into the tile (no bitmap upscale on zoom). */
-/** @param {HTMLElement} pan */
-function fitTransform(pan) {
+function fitTransform(pan: HTMLElement): void {
   pan.style.transform = `scale(${1 / currentPanZoom(pan)})`;
 }
 
-/** @param {HTMLElement} pan @param {number} tx @param {number} ty */
-function applyInspectTransform(pan, tx, ty) {
+function applyInspectTransform(pan: HTMLElement, tx: number, ty: number): void {
   pan.style.transform = `translate(${tx}px, ${ty}px)`;
 }
 
 const hoverCapable = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-/**
- * @param {HTMLElement} media `.tile__media`
- * @param {HTMLButtonElement | null} tile parent button
- */
-function bindOne(media, tile) {
+function bindOne(media: HTMLElement, tile: HTMLButtonElement | null): void {
   const pan = media.querySelector(".tile__flag-pan");
   if (!(pan instanceof HTMLElement)) return;
 
   observePanZoom(pan);
   fitTransform(pan);
 
-  /** @type {{ panX: number, panY: number, startX: number, startY: number, basePanX: number, basePanY: number, pointerId: number | null, dragged: boolean }} */
   const touch = {
     panX: 0,
     panY: 0,
@@ -52,7 +51,7 @@ function bindOne(media, tile) {
     startY: 0,
     basePanX: 0,
     basePanY: 0,
-    pointerId: null,
+    pointerId: null as number | null,
     dragged: false,
   };
 
@@ -90,10 +89,7 @@ function bindOne(media, tile) {
     if (e.pointerId !== touch.pointerId) return;
     const dx = e.clientX - touch.startX;
     const dy = e.clientY - touch.startY;
-    if (
-      !touch.dragged &&
-      Math.hypot(dx, dy) >= DRAG_THRESHOLD_PX
-    ) {
+    if (!touch.dragged && Math.hypot(dx, dy) >= DRAG_THRESHOLD_PX) {
       touch.dragged = true;
       const rect = media.getBoundingClientRect();
       const cx = touch.startX - rect.left;
@@ -122,7 +118,7 @@ function bindOne(media, tile) {
     applyInspectTransform(pan, touch.panX, touch.panY);
   });
 
-  const endTouch = (e) => {
+  const endTouch = (e: PointerEvent) => {
     if (e.pointerId !== touch.pointerId) return;
     media.releasePointerCapture(e.pointerId);
     touch.pointerId = null;
@@ -141,14 +137,10 @@ function bindOne(media, tile) {
   media.addEventListener("pointercancel", endTouch);
 }
 
-/** @param {NodeListOf<Element> | Element[]} medias */
-export function bindFlagInspect(medias) {
+export function bindFlagInspect(medias: NodeListOf<Element> | Element[]): void {
   for (const media of medias) {
     if (!(media instanceof HTMLElement)) continue;
     const tile = media.closest(".tile");
-    bindOne(
-      media,
-      tile instanceof HTMLButtonElement ? tile : null,
-    );
+    bindOne(media, tile instanceof HTMLButtonElement ? tile : null);
   }
 }

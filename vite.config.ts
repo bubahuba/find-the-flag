@@ -15,7 +15,8 @@ export default defineConfig({
       manifest: {
         name: "Find the flag!",
         short_name: "Find flag",
-        description: "Pick every flag that matches the clue — colors, crosses, stars, and more.",
+        description:
+          "Pick every flag that matches the clue — colors, crosses, stars, and more.",
         theme_color: "#0f3d91",
         background_color: "#0b1220",
         display: "fullscreen",

@@ -1,18 +1,18 @@
 if (import.meta.env.DEV) {
-  import("./devPwaCleanup.js");
+  void import("./devPwaCleanup");
 }
 
 import "./style.css";
-import { bindFlagInspect } from "./flagInspect.js";
-import { hydrateFlagSvgs } from "./flagSvg.js";
+import { bindFlagInspect } from "./flagInspect";
+import { hydrateFlagSvgs } from "./flagSvg";
 import {
   playApplause,
   playBoo,
   playNextRound,
   playSelect,
   playSubmit,
-} from "./audio.js";
-import { COLOR_LABELS, flagMatchesColor } from "./constants.js";
+} from "./audio";
+import { COLOR_LABELS, flagMatchesColor } from "./constants";
 import {
   buildChallengePool,
   buildRound,
@@ -21,7 +21,7 @@ import {
   isGoodScore,
   isPerfectScore,
   scoreRound,
-} from "./game.js";
+} from "./game";
 import {
   LANGUAGES,
   colorLabel,
@@ -31,7 +31,7 @@ import {
   localizedFlagName,
   setLang,
   t,
-} from "./i18n.js";
+} from "./i18n";
 import {
   cancelTaskSpeech,
   isTTSEnabled,
@@ -39,38 +39,42 @@ import {
   prepareTTS,
   setTTSEnabled,
   speakTask,
-} from "./tts.js";
-import { bindPullToRefresh } from "./pullToRefresh.js";
-import { initPwa, refreshApp } from "./pwa.js";
+} from "./tts";
+import { bindPullToRefresh } from "./pullToRefresh";
+import { initPwa, refreshApp } from "./pwa";
+import type {
+  Challenge,
+  Continent,
+  Flag,
+  FlagColor,
+  FlagsData,
+  Round,
+  TraitType,
+} from "./types";
+import type { RoundScore } from "./game";
 
-const app = document.querySelector("#app");
+const appRoot = document.querySelector("#app");
+if (!(appRoot instanceof HTMLElement)) throw new Error("Missing #app root");
+const app: HTMLElement = appRoot;
 
-/** @type {import('./types.js').Flag[]} */
-let allFlags = [];
-/** @type {import('./types.js').Continent[]} */
-let continentOrder = [];
-/** @type {ReturnType<typeof buildChallengePool>} */
-let challengePool = [];
+let allFlags: Flag[] = [];
+let continentOrder: Continent[] = [];
+let challengePool: Challenge[] = [];
 let poolIndex = 0;
 
-/** @type {ReturnType<typeof buildRound> | null} */
-let round = null;
-/** @type {Set<string>} */
-let selected = new Set();
-let phase = "play";
-/** @type {import('./game.js').RoundScore | null} */
-let lastResult = null;
+let round: Round | null = null;
+let selected = new Set<string>();
+let phase: "play" | "result" = "play";
+let lastResult: RoundScore | null = null;
 
-/** @type {"game" | "gallery"} */
-let view = "game";
-/** @type {Set<string>} */
-let galleryRevealed = new Set();
-/** @type {import('./types.js').Challenge | "colors" | null} */
-let galleryFilter = null;
+let view: "game" | "gallery" = "game";
+let galleryRevealed = new Set<string>();
+type GalleryFilter = Challenge | "colors";
+let galleryFilter: GalleryFilter | null = null;
 
 const GALLERY_COLOR_ORDER = Object.keys(COLOR_LABELS);
 
-const GALLERY_TRAIT_ORDER = [
+const GALLERY_TRAIT_ORDER: TraitType[] = [
   "has_cross",
   "has_crescent",
   "has_animal",
@@ -79,10 +83,10 @@ const GALLERY_TRAIT_ORDER = [
   "has_sea",
 ];
 
-async function loadData() {
+async function loadData(): Promise<void> {
   const res = await fetch("/data/flags.json");
   if (!res.ok) throw new Error(t("loadError"));
-  const data = await res.json();
+  const data = (await res.json()) as FlagsData;
   allFlags = data.flags;
   continentOrder = data.meta?.continentValues ?? [
     ...new Set(allFlags.map((f) => f.continent)),
@@ -91,10 +95,12 @@ async function loadData() {
   shuffleInPlace(challengePool);
 }
 
-function shuffleInPlace(arr) {
+function shuffleInPlace<T>(arr: T[]): void {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+    const tmp = arr[i]!;
+    arr[i] = arr[j]!;
+    arr[j] = tmp;
   }
 }
 
@@ -105,7 +111,7 @@ function nextRound() {
   }
   for (let attempt = 0; attempt < challengePool.length; attempt++) {
     const challenge =
-      challengePool[(poolIndex + attempt) % challengePool.length];
+      challengePool[(poolIndex + attempt) % challengePool.length]!;
     try {
       round = buildRound(allFlags, challenge);
       poolIndex = (poolIndex + attempt + 1) % challengePool.length;
@@ -122,7 +128,8 @@ function nextRound() {
   app.innerHTML = `<p class="error">${escapeHtml(t("roundError"))}</p>`;
 }
 
-function toggleFlag(id) {
+function toggleFlag(id: string | undefined): void {
+  if (!id) return;
   if (phase !== "play") return;
   const wasSelected = selected.has(id);
   if (wasSelected) selected.delete(id);
@@ -144,7 +151,7 @@ function submitAnswer() {
   lastResult = scoreRound(round.correctIds, [...selected]);
   const { n, x, wrong } = lastResult;
   const resultSound = async () => {
-    if (isPerfectScore(lastResult)) await playApplause(true);
+    if (lastResult && isPerfectScore(lastResult)) await playApplause(true);
     else if (isGoodScore(n, x, wrong)) await playApplause(false);
     else await playBoo(x > 0 && (n === 0 || n / x < 0.35));
   };
@@ -152,7 +159,7 @@ function submitAnswer() {
   render();
 }
 
-function speechIconSvg(on) {
+function speechIconSvg(on: boolean): string {
   if (on) {
     return `<svg class="speech-toggle__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
@@ -181,27 +188,44 @@ function brandHeaderHtml() {
     </div>`;
 }
 
-function flagMarkerLegendHtml() {
-  if (!allFlags.some((f) => f.visualMarker)) return "";
+function visualGroupsWithDuplicateOnScreen(visible: Flag[]): Set<string> {
+  const counts = new Map<string, number>();
+  for (const flag of visible) {
+    if (!flag.visualGroup) continue;
+    counts.set(flag.visualGroup, (counts.get(flag.visualGroup) ?? 0) + 1);
+  }
+  return new Set(
+    [...counts.entries()].filter(([, n]) => n > 1).map(([group]) => group),
+  );
+}
+
+function showVisualMarkFor(flag: Flag, visible: Flag[]): boolean {
+  if (!flag.visualMarker || !flag.visualGroup) return false;
+  return visualGroupsWithDuplicateOnScreen(visible).has(flag.visualGroup);
+}
+
+function flagMarkerLegendHtml(visible: Flag[]): string {
+  if (!visible.some((f) => showVisualMarkFor(f, visible))) return "";
   const tip = t("flagVisualMarkerLegend");
   return `<p class="flag-marker-legend" title="${escapeHtml(tip)}"><span class="flag-marker-legend__mark" aria-hidden="true">*</span> <span class="flag-marker-legend__text">${escapeHtml(tip)}</span></p>`;
 }
 
-function headerShellHtml(extraBelowBrand = "") {
+function headerShellHtml(visible: Flag[], extraBelowBrand = ""): string {
   return `
     <header class="header">
       <div class="header__top">
         ${brandHeaderHtml()}
         ${headerControlsHtml()}
       </div>
-      ${flagMarkerLegendHtml()}
+      ${flagMarkerLegendHtml(visible)}
       ${extraBelowBrand}
     </header>`;
 }
 
 function bindHeaderControls() {
   app.querySelector("#lang")?.addEventListener("change", (e) => {
-    const target = /** @type {HTMLSelectElement} */ (e.currentTarget);
+    const target = e.currentTarget;
+    if (!(target instanceof HTMLSelectElement)) return;
     setLang(target.value);
     render();
     if (view === "game" && phase === "play") announceTask();
@@ -255,15 +279,14 @@ function headerControlsHtml() {
     </div>`;
 }
 
-function compareFlagNames(a, b) {
+function compareFlagNames(a: Flag, b: Flag): number {
   const lang = getLang();
   return localizedFlagName(a).localeCompare(localizedFlagName(b), lang, {
     sensitivity: "base",
   });
 }
 
-/** @param {import('./types.js').Challenge} a @param {import('./types.js').Challenge} b */
-function galleryChallengesMatch(a, b) {
+function galleryChallengesMatch(a: Challenge, b: Challenge): boolean {
   if (a.type !== b.type) return false;
   if (a.type === "continent" && b.type === "continent") {
     return a.continent === b.continent;
@@ -274,8 +297,11 @@ function galleryChallengesMatch(a, b) {
   return true;
 }
 
-/** @returns {{ continents: import('./types.js').Challenge[]; traits: import('./types.js').Challenge[]; showColorChip: boolean }} */
-function galleryFilterChipPlan() {
+function galleryFilterChipPlan(): {
+  continents: Challenge[];
+  traits: Challenge[];
+  showColorChip: boolean;
+} {
   const pool = buildChallengePool(allFlags);
   const continents = pool
     .filter((c) => c.type === "continent")
@@ -294,8 +320,7 @@ function galleryFilterChipPlan() {
   };
 }
 
-/** @param {import('./types.js').Challenge} challenge */
-function galleryChallengeId(challenge) {
+function galleryChallengeId(challenge: Challenge): string {
   switch (challenge.type) {
     case "continent":
       return `continent:${challenge.continent}`;
@@ -306,40 +331,35 @@ function galleryChallengeId(challenge) {
   }
 }
 
-/** @param {string} id @returns {import('./types.js').Challenge | "colors" | null} */
-function galleryChallengeFromId(id) {
+function galleryChallengeFromId(id: string): GalleryFilter | null {
   if (id === "colors") return "colors";
   if (id.startsWith("continent:")) {
     return {
       type: "continent",
-      continent: /** @type {import('./types.js').Continent} */ (
-        id.slice("continent:".length)
-      ),
+      continent: id.slice("continent:".length) as Continent,
     };
   }
   if (id.startsWith("color:")) {
     return {
       type: "color",
-      color: /** @type {import('./types.js').FlagColor} */ (
-        id.slice("color:".length)
-      ),
+      color: id.slice("color:".length) as FlagColor,
     };
   }
-  if (GALLERY_TRAIT_ORDER.includes(id)) {
-    return /** @type {import('./types.js').TraitChallenge} */ ({ type: id });
+  if ((GALLERY_TRAIT_ORDER as readonly string[]).includes(id)) {
+    return { type: id as TraitType };
   }
   return null;
 }
 
-function galleryVisibleFlags() {
-  if (!galleryFilter || galleryFilter === "colors") return [];
+function galleryVisibleFlags(): Flag[] {
+  if (galleryFilter === null || galleryFilter === "colors") return [];
+  const filter: Challenge = galleryFilter;
   return allFlags
-    .filter((f) => flagMatchesChallenge(f, galleryFilter))
+    .filter((f) => flagMatchesChallenge(f, filter))
     .sort(compareFlagNames);
 }
 
-/** @returns {import('./types.js').FlagColor[]} */
-function galleryColorKeys() {
+function galleryColorKeys(): FlagColor[] {
   const pool = buildChallengePool(allFlags);
   return pool
     .filter((c) => c.type === "color")
@@ -350,8 +370,7 @@ function galleryColorKeys() {
     );
 }
 
-/** @returns {{ color: import('./types.js').FlagColor; flags: import('./types.js').Flag[] }[]} */
-function galleryColorSections() {
+function galleryColorSections(): { color: FlagColor; flags: Flag[] }[] {
   return galleryColorKeys().map((color) => ({
     color,
     flags: allFlags
@@ -360,10 +379,8 @@ function galleryColorSections() {
   }));
 }
 
-/** @returns {{ continent: import('./types.js').Continent; flags: import('./types.js').Flag[] }[]} */
-function galleryContinentSections() {
-  /** @type {Map<import('./types.js').Continent, import('./types.js').Flag[]>} */
-  const byContinent = new Map();
+function galleryContinentSections(): { continent: Continent; flags: Flag[] }[] {
+  const byContinent = new Map<Continent, Flag[]>();
   for (const flag of allFlags) {
     const list = byContinent.get(flag.continent);
     if (list) list.push(flag);
@@ -378,14 +395,25 @@ function galleryContinentSections() {
     }));
 }
 
-/** @param {import('./types.js').Continent} continent */
-function galleryContinentHeadingId(continent) {
+function galleryContinentHeadingId(continent: Continent): string {
   return `gallery-continent-${continent.replace(/\s/g, "-")}`;
 }
 
-/** @param {string} title @param {string} sectionId @param {import('./types.js').Flag[]} flags */
-function gallerySectionHtml(title, sectionId, flags) {
-  const tiles = flags.map((flag) => galleryTileHtml(flag)).join("");
+function galleryFlagsOnScreen(): Flag[] {
+  if (galleryFilter === null) return allFlags;
+  if (galleryFilter === "colors") {
+    return galleryColorSections().flatMap(({ flags }) => flags);
+  }
+  return galleryVisibleFlags();
+}
+
+function gallerySectionHtml(
+  title: string,
+  sectionId: string,
+  flags: Flag[],
+  visible: Flag[],
+): string {
+  const tiles = flags.map((flag) => galleryTileHtml(flag, visible)).join("");
   return `
       <section class="gallery-section" aria-labelledby="${escapeHtml(sectionId)}">
         <h2 class="gallery-section__title" id="${escapeHtml(sectionId)}">${escapeHtml(title)}</h2>
@@ -393,8 +421,7 @@ function gallerySectionHtml(title, sectionId, flags) {
       </section>`;
 }
 
-/** @param {import('./types.js').Flag} flag */
-function galleryTileHtml(flag) {
+function galleryTileHtml(flag: Flag, visible: Flag[]): string {
   const name = localizedFlagName(flag);
   const revealed = galleryRevealed.has(flag.id);
   return `
@@ -417,14 +444,15 @@ function galleryTileHtml(flag) {
             <span class="gallery-tile__caption" aria-hidden="true">
               <span class="gallery-tile__caption-text">${escapeHtml(name)}</span>
             </span>
-            ${flagVisualMarkHtml(flag)}
+            ${flagVisualMarkHtml(flag, visible)}
           </span>
         </button>`;
 }
 
 function renderGallery() {
+  const visibleOnScreen = galleryFlagsOnScreen();
   const { continents, traits, showColorChip } = galleryFilterChipPlan();
-  const chipHtml = (id, label, active) =>
+  const chipHtml = (id: string, label: string, active: boolean) =>
     `<button
           type="button"
           class="gallery-chip${active ? " gallery-chip--active" : ""}"
@@ -463,6 +491,7 @@ function renderGallery() {
           continentLabel(continent),
           galleryContinentHeadingId(continent),
           flags,
+          visibleOnScreen,
         ),
       )
       .join("")}</div>`;
@@ -473,6 +502,7 @@ function renderGallery() {
           colorLabel(color),
           `gallery-color-${color}`,
           flags,
+          visibleOnScreen,
         ),
       )
       .join("")}</div>`;
@@ -480,12 +510,12 @@ function renderGallery() {
     const title = galleryChipLabel(galleryFilter);
     flagsBody = `<h2 class="gallery__selection-title">${escapeHtml(title)}</h2>
       <div class="grid gallery__grid" role="group" aria-label="${escapeHtml(title)}">${galleryVisibleFlags()
-          .map((flag) => galleryTileHtml(flag))
+          .map((flag) => galleryTileHtml(flag, visibleOnScreen))
           .join("")}</div>`;
   }
 
   app.innerHTML = `
-    ${headerShellHtml()}
+    ${headerShellHtml(visibleOnScreen)}
     <main class="gallery" aria-label="${escapeHtml(t("allFlagsGroup"))}">
       <div class="gallery-filters">
         <div class="gallery-filters__chips" role="group" aria-label="${escapeHtml(t("galleryFiltersLabel"))}">${chips}</div>
@@ -497,6 +527,7 @@ function renderGallery() {
   bindHeaderControls();
   app.querySelectorAll(".gallery-chip").forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (!(btn instanceof HTMLButtonElement)) return;
       const id = btn.dataset.filterId;
       if (!id) return;
       if (id === "all") galleryFilter = null;
@@ -509,6 +540,7 @@ function renderGallery() {
   });
   app.querySelectorAll(".gallery-tile").forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (!(btn instanceof HTMLButtonElement)) return;
       const id = btn.dataset.id;
       if (!id) return;
       const name = btn.dataset.name ?? "";
@@ -524,18 +556,21 @@ function renderGallery() {
   hydrateFlagSvgs(app);
 }
 
-function renderGame() {
-  if (!round) return;
+function renderGame(): void {
+  const currentRound = round;
+  if (!currentRound) return;
 
   const result = phase === "result" ? lastResult : null;
 
-  const gridHtml = round.grid
+  const visibleOnScreen = currentRound.grid;
+
+  const gridHtml = currentRound.grid
     .map((flag) => {
       const isSel = selected.has(flag.id);
       const name = localizedFlagName(flag);
       let resultClass = "";
       if (phase === "result" && result) {
-        const should = round.correctIds.has(flag.id);
+        const should = currentRound.correctIds.has(flag.id);
         const picked = selected.has(flag.id);
         if (should && picked) resultClass = "tile--ok";
         else if (should && !picked) resultClass = "tile--miss";
@@ -563,7 +598,7 @@ function renderGame() {
                 ? `<span class="tile__wrong-mark" aria-hidden="true"></span>`
                 : ""
             }
-            ${flagVisualMarkHtml(flag)}
+            ${flagVisualMarkHtml(flag, visibleOnScreen)}
           </span>
           ${
             phase === "result"
@@ -586,13 +621,14 @@ function renderGame() {
         : "";
 
   app.innerHTML = `
-    ${headerShellHtml(`<p class="challenge" id="challenge-text">${escapeHtml(challengeLabel(round.challenge))}</p>`)}
+    ${headerShellHtml(visibleOnScreen, `<p class="challenge" id="challenge-text">${escapeHtml(challengeLabel(currentRound.challenge))}</p>`)}
     <main class="grid" role="group" aria-label="${escapeHtml(t("flagsGroup"))}">${gridHtml}</main>
     <footer class="footer">${footer}</footer>
   `;
 
   app.querySelectorAll(".tile").forEach((btn) => {
     btn.addEventListener("click", (e) => {
+      if (!(btn instanceof HTMLButtonElement)) return;
       if (btn.dataset.inspectDrag === "1") {
         delete btn.dataset.inspectDrag;
         e.preventDefault();
@@ -619,14 +655,14 @@ function render() {
   renderGame();
 }
 
-function resultHint(n, x, wrong) {
+function resultHint(n: number, x: number, wrong: number): string {
   if (n === x && wrong === 0) return t("hint_perfect");
   if (isGoodScore(n, x, wrong)) return t("hint_good");
   if (n === 0) return t("hint_zero");
   return t("hint_close");
 }
 
-function escapeHtml(s) {
+function escapeHtml(s: string): string {
   return s
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -634,11 +670,11 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
-/** @param {import('./types.js').Flag} flag */
-function flagVisualMarkHtml(flag) {
-  if (!flag.visualMarker) return "";
+function flagVisualMarkHtml(flag: Flag, visible: Flag[]): string {
+  if (!showVisualMarkFor(flag, visible)) return "";
   const tip = t("flagVisualMarkerLegend");
-  return `<span class="tile__visual-mark" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}">${escapeHtml(flag.visualMarker)}</span>`;
+  const mark = flag.visualMarker ?? "";
+  return `<span class="tile__visual-mark" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}">${escapeHtml(mark)}</span>`;
 }
 
 async function boot() {
@@ -658,7 +694,8 @@ async function boot() {
     await loadData();
     nextRound();
   } catch (e) {
-    app.innerHTML = `<p class="error">${escapeHtml(String(e.message || e))}</p>`;
+    const message = e instanceof Error ? e.message : String(e);
+    app.innerHTML = `<p class="error">${escapeHtml(message)}</p>`;
   }
 }
 

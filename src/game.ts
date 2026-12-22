@@ -1,16 +1,27 @@
-import { COLOR_LABELS, flagMatchesColor } from "./constants.js";
-import { colorLabel, continentLabel, t } from "./i18n.js";
+import { COLOR_LABELS, flagMatchesColor } from "./constants";
+import { colorLabel, continentLabel, t } from "./i18n";
+import type {
+  Challenge,
+  Flag,
+  FlagColor,
+  Round,
+  RoundScore,
+  TraitType,
+} from "./types";
 
 const GRID_SIZE = 20;
 const GOOD_SCORE_RATIO = 0.8;
 
-/**
- * @typedef {import('./types.js').Flag} Flag
- * @typedef {import('./types.js').Challenge} Challenge
- */
+const TRAIT_TYPES: TraitType[] = [
+  "has_cross",
+  "has_crescent",
+  "has_animal",
+  "has_star",
+  "has_stripes",
+  "has_sea",
+];
 
-/** @param {Flag} flag @param {Challenge} challenge */
-export function flagMatchesChallenge(flag, challenge) {
+export function flagMatchesChallenge(flag: Flag, challenge: Challenge): boolean {
   switch (challenge.type) {
     case "color":
       return flagMatchesColor(flag.colors, challenge.color);
@@ -28,29 +39,22 @@ export function flagMatchesChallenge(flag, challenge) {
       return flag.has_sea;
     case "continent":
       return flag.continent === challenge.continent;
-    default:
-      return false;
+    default: {
+      const _exhaustive: never = challenge;
+      return _exhaustive;
+    }
   }
 }
 
-/** @param {Flag[]} allFlags */
-export function buildChallengePool(allFlags) {
-  /** @type {Challenge[]} */
-  const challenges = [];
+export function buildChallengePool(allFlags: Flag[]): Challenge[] {
+  const challenges: Challenge[] = [];
 
-  for (const color of Object.keys(COLOR_LABELS)) {
+  for (const color of Object.keys(COLOR_LABELS) as FlagColor[]) {
     const matches = allFlags.filter((f) => flagMatchesColor(f.colors, color));
     if (matches.length >= 4) challenges.push({ type: "color", color });
   }
 
-  for (const type of [
-    "has_cross",
-    "has_crescent",
-    "has_animal",
-    "has_star",
-    "has_stripes",
-    "has_sea",
-  ]) {
+  for (const type of TRAIT_TYPES) {
     const matches = allFlags.filter((f) => f[type]);
     if (matches.length >= 4) challenges.push({ type });
   }
@@ -64,8 +68,7 @@ export function buildChallengePool(allFlags) {
   return challenges;
 }
 
-/** @param {Challenge} c */
-export function challengeLabel(c) {
+export function challengeLabel(c: Challenge): string {
   switch (c.type) {
     case "color":
       return t("challenge_color", { color: colorLabel(c.color) });
@@ -90,11 +93,7 @@ export function challengeLabel(c) {
   }
 }
 
-/**
- * @param {Flag[]} allFlags
- * @param {Challenge} challenge
- */
-export function buildRound(allFlags, challenge) {
+export function buildRound(allFlags: Flag[], challenge: Challenge): Round {
   const matching = allFlags.filter((f) => flagMatchesChallenge(f, challenge));
   const nonMatching = allFlags.filter(
     (f) => !flagMatchesChallenge(f, challenge),
@@ -136,19 +135,16 @@ export function buildRound(allFlags, challenge) {
   };
 }
 
-/** @typedef {{ n: number, x: number, wrong: number }} RoundScore */
+export type { RoundScore } from "./types";
 
-/** @param {RoundScore} score */
-export function isPerfectScore(score) {
+export function isPerfectScore(score: RoundScore): boolean {
   return score.n === score.x && score.x > 0 && score.wrong === 0;
 }
 
-/**
- * @param {Set<string>} correctIds
- * @param {string[]} selectedIds
- * @returns {RoundScore}
- */
-export function scoreRound(correctIds, selectedIds) {
+export function scoreRound(
+  correctIds: Set<string>,
+  selectedIds: string[],
+): RoundScore {
   const selected = new Set(selectedIds);
   let n = 0;
   let wrong = 0;
@@ -161,16 +157,18 @@ export function scoreRound(correctIds, selectedIds) {
   return { n, x: correctIds.size, wrong };
 }
 
-export function isGoodScore(n, x, wrong = 0) {
+export function isGoodScore(n: number, x: number, wrong = 0): boolean {
   if (x === 0 || wrong > 0) return false;
   return n / x >= GOOD_SCORE_RATIO;
 }
 
-function shuffle(arr) {
+function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    const tmp = a[i]!;
+    a[i] = a[j]!;
+    a[j] = tmp;
   }
   return a;
 }

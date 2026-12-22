@@ -1,8 +1,8 @@
-import { unlockGameAudio } from "./audio.js";
-import { LANGUAGES } from "./i18n.js";
+import { unlockGameAudio } from "./audio";
+import { LANGUAGES, type LangCode } from "./i18n";
 
 /** Preferred BCP 47 tags per UI language (first match wins). */
-const LOCALE_PREF = {
+const LOCALE_PREF: Record<LangCode, string[]> = {
   en: ["en-US", "en-GB", "en-AU", "en"],
   cs: ["cs-CZ", "cs"],
   sk: ["sk-SK", "sk"],
@@ -20,21 +20,19 @@ const LOCALE_PREF = {
   ja: ["ja-JP", "ja"],
 };
 
-/** @type {Map<string, SpeechSynthesisVoice | null>} */
-const voiceByLang = new Map();
+const voiceByLang = new Map<string, SpeechSynthesisVoice | null>();
 
 const TTS_STORAGE_KEY = "find-the-flag-tts";
 
-/** @type {{ text: string; lang: string } | null} */
-let pendingTaskSpeech = null;
+let pendingTaskSpeech: { text: string; lang: string } | null = null;
 let speechGestureUnlocked = false;
 let unlockListenersAttached = false;
 
-export function isTTSSupported() {
+export function isTTSSupported(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
 
-export function isTTSEnabled() {
+export function isTTSEnabled(): boolean {
   try {
     return localStorage.getItem(TTS_STORAGE_KEY) === "1";
   } catch {
@@ -42,8 +40,7 @@ export function isTTSEnabled() {
   }
 }
 
-/** @param {boolean} enabled */
-export function setTTSEnabled(enabled) {
+export function setTTSEnabled(enabled: boolean): void {
   try {
     if (enabled) localStorage.setItem(TTS_STORAGE_KEY, "1");
     else localStorage.removeItem(TTS_STORAGE_KEY);
@@ -56,24 +53,23 @@ export function setTTSEnabled(enabled) {
   }
 }
 
-function normalizeLangTag(tag) {
+function normalizeLangTag(tag: string): string {
   return tag.replace(/_/g, "-").toLowerCase();
 }
 
-/**
- * @param {SpeechSynthesisVoice[]} voices
- * @param {string} langCode
- */
-function pickVoiceForLang(voices, langCode) {
-  const prefs = LOCALE_PREF[langCode] || [langCode];
-  /** @type {{ voice: SpeechSynthesisVoice; score: number } | null} */
-  let best = null;
+function pickVoiceForLang(
+  voices: SpeechSynthesisVoice[],
+  langCode: string,
+): SpeechSynthesisVoice | null {
+  const prefs =
+    (LOCALE_PREF as Record<string, string[]>)[langCode] ?? [langCode];
+  let best: { voice: SpeechSynthesisVoice; score: number } | null = null;
 
   for (const voice of voices) {
     const vl = normalizeLangTag(voice.lang);
     let score = 0;
     for (let i = 0; i < prefs.length; i++) {
-      const pref = prefs[i].toLowerCase();
+      const pref = prefs[i]!.toLowerCase();
       if (vl === pref || vl.startsWith(`${pref}-`)) {
         score = 1000 - i * 10;
         break;
@@ -91,7 +87,7 @@ function pickVoiceForLang(voices, langCode) {
   return best?.voice ?? null;
 }
 
-function assignVoices() {
+function assignVoices(): void {
   if (!isTTSSupported()) return;
   const voices = window.speechSynthesis.getVoices();
   if (!voices.length) return;
@@ -103,7 +99,7 @@ function assignVoices() {
 let voicesListenerAttached = false;
 
 /** Call once at startup; voices may load asynchronously. */
-export function prepareTTS() {
+export function prepareTTS(): void {
   if (!isTTSSupported()) return;
   assignVoices();
   if (voicesListenerAttached) return;
@@ -114,47 +110,46 @@ export function prepareTTS() {
   };
 }
 
-function detachUnlockListeners() {
+function detachUnlockListeners(): void {
   if (!unlockListenersAttached) return;
   unlockListenersAttached = false;
   document.removeEventListener("pointerdown", onSpeechUnlockGesture, true);
   document.removeEventListener("keydown", onSpeechUnlockGesture, true);
 }
 
-function onSpeechUnlockGesture() {
+function onSpeechUnlockGesture(): void {
   if (speechGestureUnlocked) return;
   speechGestureUnlocked = true;
   detachUnlockListeners();
   void unlockGameAudio().then(() => flushPendingTaskSpeech());
 }
 
-function attachUnlockListeners() {
+function attachUnlockListeners(): void {
   if (unlockListenersAttached || speechGestureUnlocked) return;
   unlockListenersAttached = true;
   document.addEventListener("pointerdown", onSpeechUnlockGesture, true);
   document.addEventListener("keydown", onSpeechUnlockGesture, true);
 }
 
-function flushPendingTaskSpeech() {
+function flushPendingTaskSpeech(): void {
   if (!pendingTaskSpeech) return;
   const { text, lang } = pendingTaskSpeech;
   pendingTaskSpeech = null;
   speakTaskImmediate(text, lang);
 }
 
-/**
- * @param {string} text
- * @param {string} langCode
- * @param {{ onStart?: () => void }} [hooks]
- */
-function speakTaskImmediate(text, langCode, hooks) {
+function speakTaskImmediate(
+  text: string,
+  langCode: string,
+  hooks?: { onStart?: () => void },
+): void {
   if (!isTTSSupported() || !text.trim()) return;
 
   assignVoices();
   window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
-  const prefs = LOCALE_PREF[langCode];
+  const prefs = (LOCALE_PREF as Record<string, string[]>)[langCode];
   utterance.lang = prefs?.[0] ?? langCode;
 
   const voice = voiceByLang.get(langCode);
@@ -176,7 +171,7 @@ function speakTaskImmediate(text, langCode, hooks) {
   }
 }
 
-export function cancelTaskSpeech() {
+export function cancelTaskSpeech(): void {
   if (!isTTSSupported()) return;
   pendingTaskSpeech = null;
   window.speechSynthesis.cancel();
@@ -184,10 +179,8 @@ export function cancelTaskSpeech() {
 
 /**
  * Speak the round task; on iOS waits for the first tap/key if autoplay is blocked.
- * @param {string} text
- * @param {string} langCode
  */
-export function speakTask(text, langCode) {
+export function speakTask(text: string, langCode: string): void {
   if (!isTTSEnabled() || !isTTSSupported() || !text.trim()) return;
 
   pendingTaskSpeech = { text, lang: langCode };
@@ -202,6 +195,6 @@ export function speakTask(text, langCode) {
 }
 
 /** For debugging / accessibility tooling. */
-export function getAssignedVoiceName(langCode) {
+export function getAssignedVoiceName(langCode: string): string | null {
   return voiceByLang.get(langCode)?.name ?? null;
 }

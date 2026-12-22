@@ -635,6 +635,7 @@
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/bv.svg",
+      "visualGroup": "norway",
       "visualMarker": "*"
     },
     {
@@ -1380,7 +1381,8 @@
       "has_cross": false,
       "has_crescent": false,
       "has_animal": false,
-      "image": "flags/fr.svg"
+      "image": "flags/fr.svg",
+      "visualGroup": "france"
     },
     {
       "id": "ga",
@@ -2580,6 +2582,7 @@
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/mf.svg",
+      "visualGroup": "france",
       "visualMarker": "*"
     },
     {
@@ -3052,7 +3055,8 @@
       "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
-      "image": "flags/no.svg"
+      "image": "flags/no.svg",
+      "visualGroup": "norway"
     },
     {
       "id": "np",
@@ -3655,6 +3659,7 @@
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/sj.svg",
+      "visualGroup": "norway",
       "visualMarker": "*"
     },
     {
@@ -4216,6 +4221,7 @@
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/um.svg",
+      "visualGroup": "usa",
       "visualMarker": "*"
     },
     {
@@ -4233,7 +4239,8 @@
       "has_cross": false,
       "has_crescent": false,
       "has_animal": false,
-      "image": "flags/us.svg"
+      "image": "flags/us.svg",
+      "visualGroup": "usa"
     },
     {
       "id": "uy",

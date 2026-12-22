@@ -1,14 +1,10 @@
-import { observePanZoom } from "./flagPanZoom.js";
+import { observePanZoom } from "./flagPanZoom";
 
-/** @type {Map<string, Promise<string>>} */
-const svgTextCache = new Map();
+const svgTextCache = new Map<string, Promise<string>>();
 
 let hydrateIdSeq = 0;
 
-/**
- * @param {string} path e.g. `/flags/hr.svg`
- */
-function loadSvgText(path) {
+function loadSvgText(path: string): Promise<string> {
   let pending = svgTextCache.get(path);
   if (!pending) {
     pending = fetch(path, import.meta.env.DEV ? { cache: "no-store" } : undefined).then(
@@ -22,16 +18,8 @@ function loadSvgText(path) {
   return pending;
 }
 
-/**
- * IDs must be unique in the HTML document when SVGs are inlined; duplicate id="a"
- * breaks `<use href="#a">` (e.g. Barbados trident).
- *
- * @param {SVGElement} svg
- * @param {string} prefix
- */
-function uniquifySvgIds(svg, prefix) {
-  /** @type {Map<string, string>} */
-  const map = new Map();
+function uniquifySvgIds(svg: SVGElement, prefix: string): void {
+  const map = new Map<string, string>();
   for (const el of svg.querySelectorAll("[id]")) {
     const old = el.getAttribute("id");
     if (!old) continue;
@@ -43,11 +31,9 @@ function uniquifySvgIds(svg, prefix) {
 
   const entries = [...map.entries()].sort((a, b) => b[0].length - a[0].length);
 
-  /** @param {string} id */
-  const esc = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const esc = (id: string) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-  /** @param {string} value */
-  const rewriteUrlRefs = (value) => {
+  const rewriteUrlRefs = (value: string): string => {
     let out = value;
     for (const [old, next] of entries) {
       out = out.replace(new RegExp(`url\\(#${esc(old)}\\)`, "gi"), `url(#${next})`);
@@ -55,12 +41,12 @@ function uniquifySvgIds(svg, prefix) {
     return out;
   };
 
-  /** @param {string} name @param {string} value */
-  const rewriteAttribute = (name, value) => {
+  const rewriteAttribute = (name: string, value: string): string => {
     const local = name.includes(":") ? name.slice(name.indexOf(":") + 1) : name;
     if (local === "href" && value.startsWith("#")) {
       const ref = value.slice(1);
-      return map.has(ref) ? `#${map.get(ref)}` : value;
+      const mapped = map.get(ref);
+      return mapped ? `#${mapped}` : value;
     }
     if (
       local === "clip-path" ||
@@ -83,16 +69,8 @@ function uniquifySvgIds(svg, prefix) {
   }
 }
 
-/**
- * Embedded `<style>` rules are global in the document; minified class names (`.F`)
- * collide across flags (e.g. Andorra yellow vs Uruguay brown).
- *
- * @param {SVGElement} svg
- * @param {string} prefix
- */
-function uniquifySvgClasses(svg, prefix) {
-  /** @type {Set<string>} */
-  const classNames = new Set();
+function uniquifySvgClasses(svg: SVGElement, prefix: string): void {
+  const classNames = new Set<string>();
 
   for (const el of svg.querySelectorAll("[class]")) {
     for (const token of el.getAttribute("class")?.split(/\s+/) ?? []) {
@@ -103,16 +81,15 @@ function uniquifySvgClasses(svg, prefix) {
   for (const style of svg.querySelectorAll("style")) {
     const text = style.textContent ?? "";
     const re = /\.([A-Za-z_][\w-]*)(?=[\s.{#,:>+~[\]]|$)/g;
-    let match;
+    let match: RegExpExecArray | null;
     while ((match = re.exec(text)) !== null) {
-      classNames.add(match[1]);
+      classNames.add(match[1]!);
     }
   }
 
   if (classNames.size === 0) return;
 
-  /** @param {string} name */
-  const pref = (name) => `${prefix}__${name}`;
+  const pref = (name: string) => `${prefix}__${name}`;
 
   for (const style of svg.querySelectorAll("style")) {
     let text = style.textContent ?? "";
@@ -139,11 +116,7 @@ function uniquifySvgClasses(svg, prefix) {
   }
 }
 
-/**
- * @param {string} text
- * @param {string} idPrefix
- */
-function prepareSvgMarkup(text, idPrefix) {
+function prepareSvgMarkup(text: string, idPrefix: string): string {
   const doc = new DOMParser().parseFromString(text, "image/svg+xml");
   const svg = doc.querySelector("svg");
   if (!svg) throw new Error("Flag SVG: missing root");
@@ -171,8 +144,7 @@ function prepareSvgMarkup(text, idPrefix) {
   return svg.outerHTML;
 }
 
-/** @param {HTMLElement} host */
-async function hydrateHost(host) {
+async function hydrateHost(host: HTMLElement): Promise<void> {
   const path = host.dataset.src;
   if (!path || host.dataset.hydrated === "1") return;
 
@@ -189,8 +161,7 @@ async function hydrateHost(host) {
   }
 }
 
-/** @param {ParentNode} root */
-export function hydrateFlagSvgs(root) {
+export function hydrateFlagSvgs(root: ParentNode): void {
   const hosts = root.querySelectorAll(".tile__flag[data-src]");
   for (const host of hosts) {
     if (host instanceof HTMLElement) void hydrateHost(host);

@@ -1,4 +1,4 @@
-/** @typedef {keyof typeof messages.en} MessageKey */
+import type { Challenge, Flag } from "./types";
 
 export const LANGUAGES = [
   { code: "en", label: "English" },
@@ -937,27 +937,32 @@ const messages = {
   },
 };
 
+export type MessageKey = keyof typeof messages.en;
+export type LangCode = keyof typeof messages;
+
+function isLangCode(code: string): code is LangCode {
+  return Object.prototype.hasOwnProperty.call(messages, code);
+}
+
 const RTL_LANGS = new Set(["ar", "he"]);
 
-let currentLang = resolveInitialLang();
+let currentLang: LangCode = resolveInitialLang();
 
-/** @param {string} code */
-function normalizeLangCode(code) {
+function normalizeLangCode(code: string): string {
   if (code === "ru") return "uk";
   return code;
 }
 
-/** @param {string} code */
-function applyDocumentLang(code) {
+function applyDocumentLang(code: LangCode): void {
   document.documentElement.lang = code;
   document.documentElement.dir = RTL_LANGS.has(code) ? "rtl" : "ltr";
 }
 
-function resolveInitialLang() {
+function resolveInitialLang(): LangCode {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const stored = normalizeLangCode(raw || "");
-    if (stored && messages[stored]) {
+    if (isLangCode(stored)) {
       if (raw && raw !== stored) {
         localStorage.setItem(STORAGE_KEY, stored);
       }
@@ -966,19 +971,18 @@ function resolveInitialLang() {
   } catch {
     /* private mode */
   }
-  const nav = normalizeLangCode((navigator.language || "en").split("-")[0]);
-  if (messages[nav]) return nav;
+  const nav = normalizeLangCode((navigator.language || "en").split("-")[0] ?? "en");
+  if (isLangCode(nav)) return nav;
   return "en";
 }
 
-export function getLang() {
+export function getLang(): LangCode {
   return currentLang;
 }
 
-/** @param {string} code */
-export function setLang(code) {
+export function setLang(code: string): void {
   code = normalizeLangCode(code);
-  if (!messages[code]) return;
+  if (!isLangCode(code)) return;
   currentLang = code;
   try {
     localStorage.setItem(STORAGE_KEY, code);
@@ -991,14 +995,14 @@ export function setLang(code) {
   }
 }
 
-/**
- * @param {MessageKey} key
- * @param {Record<string, string | number>} [vars]
- */
-export function t(key, vars) {
-  const table = messages[currentLang] || messages.en;
+export function t(
+  key: MessageKey,
+  vars?: Record<string, string | number>,
+): string {
+  const table = messages[currentLang] ?? messages.en;
   const en = messages.en;
-  let str = table[key] ?? en[key] ?? key;
+  const localized = (table as Record<MessageKey, string | undefined>)[key];
+  let str: string = localized ?? en[key] ?? key;
   if (vars) {
     for (const [k, v] of Object.entries(vars)) {
       str = str.replaceAll(`{${k}}`, String(v));
@@ -1007,33 +1011,27 @@ export function t(key, vars) {
   return str;
 }
 
-/** @param {import('./types.js').Flag['continent']} continent */
-export function continentLabel(continent) {
-  const key = `continent_${continent.replace(/\s/g, "")}`;
-  return t(/** @type {MessageKey} */ (key));
+export function continentLabel(continent: Flag["continent"]): string {
+  const key = `continent_${continent.replace(/\s/g, "")}` as MessageKey;
+  return t(key);
 }
 
-/** @param {string} colorKey */
-export function colorLabel(colorKey) {
-  return t(/** @type {MessageKey} */ (`color_${colorKey}`));
+export function colorLabel(colorKey: string): string {
+  return t(`color_${colorKey}` as MessageKey);
 }
 
-/** @param {import('./types.js').Challenge} challenge */
-export function galleryChipLabel(challenge) {
+export function galleryChipLabel(challenge: Challenge): string {
   switch (challenge.type) {
     case "color":
       return colorLabel(challenge.color);
     case "continent":
       return continentLabel(challenge.continent);
     default:
-      return t(/** @type {MessageKey} */ (`chip_${challenge.type}`));
+      return t(`chip_${challenge.type}` as MessageKey);
   }
 }
 
-/** @typedef {import('./types.js').Flag} Flag */
-
-/** @param {Flag} flag */
-export function localizedFlagName(flag) {
+export function localizedFlagName(flag: Flag): string {
   const lang = getLang();
   if (flag.id.length === 2) {
     try {

@@ -1,12 +1,10 @@
-/** @type {AudioContext | null} */
-let sharedCtx = null;
+let sharedCtx: AudioContext | null = null;
 
-/** @type {Promise<AudioContext | null> | null} */
-let resumePromise = null;
+let resumePromise: Promise<AudioContext | null> | null = null;
 
-function createCtx() {
+function createCtx(): AudioContext | null {
   try {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
+    const Ctx = window.AudioContext ?? window.webkitAudioContext;
     if (!Ctx) return null;
     return new Ctx();
   } catch {
@@ -16,9 +14,8 @@ function createCtx() {
 
 /**
  * Must run during a user gesture on iOS; await before scheduling sounds.
- * @returns {Promise<AudioContext | null>}
  */
-export async function unlockGameAudio() {
+export async function unlockGameAudio(): Promise<AudioContext | null> {
   if (!sharedCtx) sharedCtx = createCtx();
   const ctx = sharedCtx;
   if (!ctx) return null;
@@ -42,20 +39,19 @@ export async function unlockGameAudio() {
   return resumePromise;
 }
 
-async function ensureCtx() {
+async function ensureCtx(): Promise<AudioContext | null> {
   return unlockGameAudio();
 }
 
-/**
- * @param {AudioContext} ctx
- * @param {number} freq
- * @param {number} start
- * @param {number} duration
- * @param {'sine' | 'triangle' | 'square' | 'sawtooth'} type
- * @param {number} peakGain
- * @param {number} [detune]
- */
-function tone(ctx, freq, start, duration, type, peakGain, detune = 0) {
+function tone(
+  ctx: AudioContext,
+  freq: number,
+  start: number,
+  duration: number,
+  type: OscillatorType,
+  peakGain: number,
+  detune = 0,
+): void {
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = type;
@@ -70,7 +66,13 @@ function tone(ctx, freq, start, duration, type, peakGain, detune = 0) {
   osc.stop(start + duration + 0.02);
 }
 
-function noiseBurst(ctx, start, duration, peakGain, filterFreq = 1200) {
+function noiseBurst(
+  ctx: AudioContext,
+  start: number,
+  duration: number,
+  peakGain: number,
+  filterFreq = 1200,
+): void {
   const bufferSize = Math.floor(ctx.sampleRate * duration);
   const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const data = buffer.getChannelData(0);
@@ -94,7 +96,7 @@ function noiseBurst(ctx, start, duration, peakGain, filterFreq = 1200) {
 }
 
 /** Toggle flag on the grid. */
-export async function playSelect(selected) {
+export async function playSelect(selected: boolean): Promise<void> {
   const ctx = await ensureCtx();
   if (!ctx) return;
   const t = ctx.currentTime;
@@ -107,7 +109,7 @@ export async function playSelect(selected) {
 }
 
 /** Submit / check answers. */
-export async function playSubmit() {
+export async function playSubmit(): Promise<void> {
   const ctx = await ensureCtx();
   if (!ctx) return;
   const t = ctx.currentTime;
@@ -118,7 +120,7 @@ export async function playSubmit() {
 }
 
 /** Start next round. */
-export async function playNextRound() {
+export async function playNextRound(): Promise<void> {
   const ctx = await ensureCtx();
   if (!ctx) return;
   const t = ctx.currentTime;
@@ -126,8 +128,8 @@ export async function playNextRound() {
   tone(ctx, 554, t + 0.06, 0.18, "sine", 0.06);
 }
 
-/** Good result — crowd claps. @param {boolean} [perfect] */
-export async function playApplause(perfect = false) {
+/** Good result — crowd claps. */
+export async function playApplause(perfect = false): Promise<void> {
   const ctx = await ensureCtx();
   if (!ctx) return;
   const count = perfect ? 22 : 14;
@@ -161,8 +163,8 @@ export async function playApplause(perfect = false) {
   }
 }
 
-/** Weak result — disapproval / boo. @param {boolean} [harsh] */
-export async function playBoo(harsh = false) {
+/** Weak result — disapproval / boo. */
+export async function playBoo(harsh = false): Promise<void> {
   const ctx = await ensureCtx();
   if (!ctx) return;
   const t0 = ctx.currentTime;

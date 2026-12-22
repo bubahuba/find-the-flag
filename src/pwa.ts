@@ -1,8 +1,7 @@
-/** @type {((reloadPage?: boolean) => Promise<void>) | undefined} */
-let applySwUpdate;
+let applySwUpdate: ((reloadPage?: boolean) => Promise<void>) | undefined;
 
 /** Check for a new service worker when the app returns to the foreground (iOS PWA). */
-function bindUpdateOnVisible(registration) {
+function bindUpdateOnVisible(registration: ServiceWorkerRegistration): void {
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
       void registration.update();
@@ -10,7 +9,7 @@ function bindUpdateOnVisible(registration) {
   });
 }
 
-export function initPwa() {
+export function initPwa(): void {
   if (import.meta.env.DEV || !("serviceWorker" in navigator)) return;
 
   void import("virtual:pwa-register").then(({ registerSW }) => {
@@ -24,7 +23,7 @@ export function initPwa() {
 }
 
 /** Pull-to-refresh / manual refresh: check SW, activate waiting worker, reload. */
-export async function refreshApp() {
+export async function refreshApp(): Promise<void> {
   if (import.meta.env.DEV) {
     window.location.reload();
     return;
@@ -35,8 +34,8 @@ export async function refreshApp() {
     await registration.update();
     if (registration.waiting) {
       registration.waiting.postMessage({ type: "SKIP_WAITING" });
-      await new Promise((resolve) => {
-        navigator.serviceWorker.addEventListener("controllerchange", resolve, {
+      await new Promise<void>((resolve) => {
+        navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), {
           once: true,
         });
         setTimeout(resolve, 2_500);

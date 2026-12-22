@@ -18,13 +18,15 @@ function scrollAtTop() {
   );
 }
 
-/**
- * @param {{
- *   onRefresh: () => Promise<void>;
- *   getMessage: (key: "pull" | "release" | "refreshing") => string;
- * }} options
- */
-export function bindPullToRefresh({ onRefresh, getMessage }) {
+type PtrMessageKey = "pull" | "release" | "refreshing";
+
+export function bindPullToRefresh({
+  onRefresh,
+  getMessage,
+}: {
+  onRefresh: () => Promise<void>;
+  getMessage: (key: PtrMessageKey) => string;
+}): void {
   if (!isInstalledPwa()) return;
   if (!window.matchMedia("(pointer: coarse)").matches) return;
 
@@ -42,11 +44,11 @@ export function bindPullToRefresh({ onRefresh, getMessage }) {
   document.body.appendChild(root);
   const label = root.querySelector(".ptr__label");
 
-  function setMessage(key) {
+  function setMessage(key: PtrMessageKey): void {
     if (label) label.textContent = getMessage(key);
   }
 
-  function applyPull(px, { animate } = { animate: false }) {
+  function applyPull(px: number, { animate } = { animate: false }): void {
     pullPx = px;
     document.documentElement.style.setProperty("--ptr-pull", `${px}px`);
     document.documentElement.classList.toggle("ptr-dragging", px > 0 && !animate);
