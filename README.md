@@ -25,4 +25,4 @@ npm run dev
 
 ## Install as PWA
 
-Open the dev server or production build in a supported browser and use **Install** / **Add to Home Screen**. Icons live in `public/icons/`.
+Open the dev server or production build in a supported browser and use **Install** / **Add to Home Screen**. Icons live in `public/app-icons/` (not `/icons/` — that path is reserved on many web servers).

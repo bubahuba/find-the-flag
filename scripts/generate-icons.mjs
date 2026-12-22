@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const iconsDir = join(__dirname, "..", "public", "icons");
+const iconsDir = join(__dirname, "..", "public", "app-icons");
 mkdirSync(iconsDir, { recursive: true });
 
 function crc32(buf) {
@@ -168,4 +168,4 @@ writeFileSync(
 </svg>`,
 );
 
-console.log("Wrote PWA icons to public/icons/");
+console.log("Wrote PWA icons to public/app-icons/");

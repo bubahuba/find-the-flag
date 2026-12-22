@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icons/*.png"],
+      includeAssets: ["app-icons/*.png"],
       manifest: {
         name: "Find the flag!",
         short_name: "Find flag",
@@ -16,17 +16,17 @@ export default defineConfig({
         start_url: "/",
         icons: [
           {
-            src: "/icons/icon-192.png",
+            src: "/app-icons/icon-192.png",
             sizes: "192x192",
             type: "image/png",
           },
           {
-            src: "/icons/icon-512.png",
+            src: "/app-icons/icon-512.png",
             sizes: "512x512",
             type: "image/png",
           },
           {
-            src: "/icons/icon-512-maskable.png",
+            src: "/app-icons/icon-512-maskable.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",

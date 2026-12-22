@@ -166,7 +166,7 @@ function render() {
     <header class="header">
       <div class="header__top">
         <div class="brand">
-          <img src="/icons/icon-192.png" width="40" height="40" alt="" class="brand__icon" />
+          <img src="/app-icons/icon-192.png" width="40" height="40" alt="" class="brand__icon" />
           <h1>${escapeHtml(t("appTitle"))}</h1>
         </div>
         ${langSelectHtml()}
