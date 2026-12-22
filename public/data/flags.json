@@ -34,7 +34,6 @@
       "stateName": "Andorra",
       "continent": "Europe",
       "colors": [
-        "black",
         "blue",
         "brown",
         "red",
@@ -56,7 +55,8 @@
       "colors": [
         "green",
         "red",
-        "white"
+        "white",
+        "black"
       ],
       "has_star": false,
       "has_stripes": true,
@@ -74,9 +74,9 @@
         "black",
         "green",
         "red",
-        "yellow"
+        "white"
       ],
-      "has_star": true,
+      "has_star": false,
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
@@ -96,7 +96,7 @@
         "yellow"
       ],
       "has_star": true,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -117,7 +117,7 @@
       "has_star": false,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": true,
       "image": "flags/ai.svg"
@@ -127,7 +127,8 @@
       "stateName": "Albania",
       "continent": "Europe",
       "colors": [
-        "red"
+        "red",
+        "black"
       ],
       "has_star": false,
       "has_stripes": false,
@@ -212,6 +213,7 @@
       "colors": [
         "blue",
         "brown",
+        "black",
         "grey",
         "red",
         "white",
@@ -246,7 +248,6 @@
       "stateName": "Australia",
       "continent": "Oceania",
       "colors": [
-        "black",
         "blue",
         "red",
         "white"
@@ -282,7 +283,7 @@
       "stateName": "Åland Islands",
       "continent": "Europe",
       "colors": [
-        "blue",
+        "light_blue",
         "red",
         "yellow"
       ],
@@ -322,7 +323,7 @@
         "yellow"
       ],
       "has_star": true,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -422,7 +423,7 @@
         "white"
       ],
       "has_star": false,
-      "has_stripes": true,
+      "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -473,7 +474,6 @@
         "grey",
         "light_blue",
         "orange",
-        "pink",
         "red",
         "white",
         "yellow"
@@ -481,7 +481,7 @@
       "has_star": false,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": true,
       "image": "flags/bl.svg"
@@ -503,7 +503,7 @@
       "has_star": false,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": true,
       "image": "flags/bm.svg"
@@ -536,7 +536,6 @@
         "grey",
         "light_blue",
         "orange",
-        "purple",
         "red",
         "white",
         "yellow"
@@ -559,7 +558,7 @@
         "red",
         "white"
       ],
-      "has_star": false,
+      "has_star": true,
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
@@ -572,7 +571,6 @@
       "stateName": "Brazil",
       "continent": "South America",
       "colors": [
-        "black",
         "blue",
         "green",
         "white",
@@ -591,8 +589,9 @@
       "stateName": "Bahamas",
       "continent": "North America",
       "colors": [
-        "blue",
-        "yellow"
+        "light_blue",
+        "yellow",
+        "black"
       ],
       "has_star": false,
       "has_stripes": true,
@@ -643,7 +642,8 @@
       "continent": "Africa",
       "colors": [
         "light_blue",
-        "white"
+        "white",
+        "black"
       ],
       "has_star": false,
       "has_stripes": true,
@@ -658,7 +658,6 @@
       "stateName": "Belarus",
       "continent": "Europe",
       "colors": [
-        "black",
         "green",
         "red",
         "white"
@@ -682,7 +681,6 @@
         "grey",
         "light_blue",
         "orange",
-        "purple",
         "red",
         "white",
         "yellow"
@@ -733,13 +731,12 @@
       "stateName": "Democratic Republic of the Congo",
       "continent": "Africa",
       "colors": [
-        "black",
         "light_blue",
         "red",
         "yellow"
       ],
       "has_star": true,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -775,7 +772,7 @@
         "yellow"
       ],
       "has_star": false,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -820,15 +817,14 @@
       "stateName": "Cook Islands",
       "continent": "Oceania",
       "colors": [
-        "black",
         "blue",
         "red",
         "white"
       ],
       "has_star": true,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/ck.svg"
@@ -998,7 +994,7 @@
       "stateName": "Cyprus",
       "continent": "Europe",
       "colors": [
-        "brown",
+        "orange",
         "green",
         "white"
       ],
@@ -1166,7 +1162,8 @@
       "continent": "Europe",
       "colors": [
         "light_blue",
-        "white"
+        "white",
+        "black"
       ],
       "has_star": false,
       "has_stripes": true,
@@ -1242,7 +1239,7 @@
         "grey",
         "light_blue",
         "orange",
-        "purple",
+        "pink",
         "red",
         "white",
         "yellow"
@@ -1252,7 +1249,7 @@
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
-      "has_animal": false,
+      "has_animal": true,
       "image": "flags/es.svg"
     },
     {
@@ -1261,7 +1258,7 @@
       "continent": "Africa",
       "colors": [
         "green",
-        "light_blue",
+        "blue",
         "red",
         "yellow"
       ],
@@ -1329,7 +1326,7 @@
       "has_star": false,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": true,
       "image": "flags/fk.svg"
@@ -1425,18 +1422,15 @@
       "colors": [
         "black",
         "blue",
-        "brown",
         "green",
-        "light_blue",
-        "orange",
         "red",
         "white",
         "yellow"
       ],
-      "has_star": false,
-      "has_stripes": true,
+      "has_star": true,
+      "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/gb-nir.svg"
@@ -1484,7 +1478,7 @@
         "yellow"
       ],
       "has_star": true,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -1515,7 +1509,8 @@
       "colors": [
         "green",
         "red",
-        "yellow"
+        "yellow",
+        "black"
       ],
       "has_star": true,
       "has_stripes": true,
@@ -1671,7 +1666,7 @@
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
-      "has_animal": false,
+      "has_animal": true,
       "image": "flags/gs.svg"
     },
     {
@@ -1685,6 +1680,7 @@
         "light_blue",
         "red",
         "white",
+        "brown",
         "yellow"
       ],
       "has_star": false,
@@ -1760,7 +1756,6 @@
       "stateName": "Hong Kong",
       "continent": "Asia",
       "colors": [
-        "black",
         "red",
         "white"
       ],
@@ -1777,7 +1772,6 @@
       "stateName": "Heard Island and McDonald Islands",
       "continent": "Antarctica",
       "colors": [
-        "black",
         "blue",
         "red",
         "white"
@@ -1785,7 +1779,7 @@
       "has_star": true,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/hm.svg"
@@ -1795,7 +1789,6 @@
       "stateName": "Honduras",
       "continent": "North America",
       "colors": [
-        "black",
         "light_blue",
         "white"
       ],
@@ -1824,7 +1817,7 @@
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
-      "has_animal": false,
+      "has_animal": true,
       "image": "flags/hr.svg"
     },
     {
@@ -1905,7 +1898,7 @@
         "blue",
         "white"
       ],
-      "has_star": false,
+      "has_star": true,
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
@@ -1941,7 +1934,7 @@
         "orange",
         "white"
       ],
-      "has_star": false,
+      "has_star": true,
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
@@ -1966,7 +1959,7 @@
       "has_star": false,
       "has_stripes": true,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/io.svg"
@@ -1978,7 +1971,8 @@
       "colors": [
         "green",
         "red",
-        "white"
+        "white",
+        "black"
       ],
       "has_star": false,
       "has_stripes": true,
@@ -2065,7 +2059,7 @@
       "colors": [
         "black",
         "green",
-        "orange"
+        "yellow"
       ],
       "has_star": false,
       "has_stripes": false,
@@ -2212,7 +2206,7 @@
         "yellow"
       ],
       "has_star": true,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -2317,7 +2311,7 @@
         "red",
         "white"
       ],
-      "has_star": false,
+      "has_star": true,
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
@@ -2349,7 +2343,8 @@
       "colors": [
         "light_blue",
         "white",
-        "yellow"
+        "yellow",
+        "black"
       ],
       "has_star": false,
       "has_stripes": false,
@@ -2383,7 +2378,7 @@
       "continent": "Asia",
       "colors": [
         "black",
-        "blue",
+        "green",
         "orange",
         "red"
       ],
@@ -2404,8 +2399,8 @@
         "red",
         "white"
       ],
-      "has_star": false,
-      "has_stripes": false,
+      "has_star": true,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -2537,7 +2532,9 @@
         "blue",
         "green",
         "red",
-        "yellow"
+        "yellow",
+        "black",
+        "brown"
       ],
       "has_star": true,
       "has_stripes": true,
@@ -2674,7 +2671,7 @@
       "stateName": "Mongolia",
       "continent": "Asia",
       "colors": [
-        "blue",
+        "light_blue",
         "red",
         "yellow"
       ],
@@ -2682,7 +2679,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "has_crescent": false,
+      "has_crescent": true,
       "has_animal": false,
       "image": "flags/mn.svg"
     },
@@ -2713,10 +2710,10 @@
         "brown",
         "green",
         "grey",
-        "purple",
+        "pink",
         "red",
         "white",
-        "yellow"
+        "orange"
       ],
       "has_star": true,
       "has_stripes": false,
@@ -2749,7 +2746,8 @@
       "continent": "Africa",
       "colors": [
         "green",
-        "red"
+        "red",
+        "yellow"
       ],
       "has_star": true,
       "has_stripes": true,
@@ -2777,7 +2775,7 @@
       "has_star": false,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/ms.svg"
@@ -2796,7 +2794,7 @@
       "has_sea": true,
       "has_cross": true,
       "has_crescent": false,
-      "has_animal": false,
+      "has_animal": true,
       "image": "flags/mt.svg"
     },
     {
@@ -2840,7 +2838,8 @@
       "continent": "Africa",
       "colors": [
         "green",
-        "red"
+        "red",
+        "black"
       ],
       "has_star": true,
       "has_stripes": true,
@@ -2897,7 +2896,7 @@
       "continent": "Africa",
       "colors": [
         "black",
-        "blue",
+        "green",
         "red",
         "white",
         "yellow"
@@ -2915,7 +2914,6 @@
       "stateName": "Namibia",
       "continent": "Africa",
       "colors": [
-        "black",
         "blue",
         "green",
         "red",
@@ -2923,7 +2921,7 @@
         "yellow"
       ],
       "has_star": true,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -3093,7 +3091,6 @@
       "stateName": "Niue",
       "continent": "Oceania",
       "colors": [
-        "black",
         "blue",
         "red",
         "white",
@@ -3102,7 +3099,7 @@
       "has_star": true,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/nu.svg"
@@ -3112,7 +3109,6 @@
       "stateName": "New Zealand",
       "continent": "Oceania",
       "colors": [
-        "black",
         "blue",
         "red",
         "white"
@@ -3182,6 +3178,7 @@
       "colors": [
         "blue",
         "orange",
+        "brown",
         "red",
         "white"
       ],
@@ -3239,7 +3236,7 @@
         "white"
       ],
       "has_star": true,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": true,
@@ -3277,7 +3274,7 @@
       "has_star": false,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": true,
       "image": "flags/pm.svg"
@@ -3292,13 +3289,14 @@
         "green",
         "light_blue",
         "red",
+        "grey",
         "white",
         "yellow"
       ],
       "has_star": false,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/pn.svg"
@@ -3366,7 +3364,7 @@
         "light_blue",
         "yellow"
       ],
-      "has_star": false,
+      "has_star": true,
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
@@ -3403,7 +3401,7 @@
         "white"
       ],
       "has_star": false,
-      "has_stripes": true,
+      "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -3458,7 +3456,7 @@
       "has_star": false,
       "has_stripes": false,
       "has_sea": false,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": true,
       "image": "flags/rs.svg"
@@ -3524,7 +3522,7 @@
         "yellow"
       ],
       "has_star": true,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -3589,7 +3587,6 @@
       "stateName": "Singapore",
       "continent": "Asia",
       "colors": [
-        "black",
         "red",
         "white"
       ],
@@ -3610,7 +3607,6 @@
         "blue",
         "grey",
         "light_blue",
-        "purple",
         "red",
         "white",
         "yellow"
@@ -3618,7 +3614,7 @@
       "has_star": false,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": true,
       "image": "flags/sh.svg"
@@ -3628,8 +3624,7 @@
       "stateName": "Slovenia",
       "continent": "Europe",
       "colors": [
-        "black",
-        "light_blue",
+        "blue",
         "red",
         "white",
         "yellow"
@@ -3671,7 +3666,7 @@
       "has_star": false,
       "has_stripes": true,
       "has_sea": false,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/sk.svg"
@@ -3725,7 +3720,7 @@
         "yellow"
       ],
       "has_star": true,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -3793,6 +3788,7 @@
       "colors": [
         "green",
         "red",
+        "black",
         "yellow"
       ],
       "has_star": true,
@@ -3812,7 +3808,6 @@
         "blue",
         "green",
         "light_blue",
-        "orange",
         "red",
         "white",
         "yellow"
@@ -3902,7 +3897,7 @@
       "has_star": false,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": true,
       "image": "flags/tc.svg"
@@ -3965,7 +3960,7 @@
       "continent": "Asia",
       "colors": [
         "blue",
-        "light_blue",
+        "white",
         "red"
       ],
       "has_star": false,
@@ -4018,7 +4013,8 @@
       "colors": [
         "red",
         "white",
-        "yellow"
+        "yellow",
+        "black"
       ],
       "has_star": true,
       "has_stripes": false,
@@ -4037,7 +4033,8 @@
         "grey",
         "red",
         "white",
-        "yellow"
+        "yellow",
+        "black"
       ],
       "has_star": true,
       "has_stripes": true,
@@ -4068,7 +4065,6 @@
       "stateName": "Tonga",
       "continent": "Oceania",
       "colors": [
-        "black",
         "red",
         "white"
       ],
@@ -4102,10 +4098,11 @@
       "continent": "North America",
       "colors": [
         "red",
-        "white"
+        "white",
+        "black"
       ],
       "has_star": false,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -4117,8 +4114,6 @@
       "stateName": "Tuvalu",
       "continent": "Oceania",
       "colors": [
-        "black",
-        "blue",
         "light_blue",
         "red",
         "white",
@@ -4160,7 +4155,7 @@
         "yellow"
       ],
       "has_star": false,
-      "has_stripes": false,
+      "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
@@ -4172,7 +4167,7 @@
       "stateName": "Ukraine",
       "continent": "Europe",
       "colors": [
-        "blue",
+        "light_blue",
         "yellow"
       ],
       "has_star": false,
@@ -4241,7 +4236,6 @@
       "stateName": "Uruguay",
       "continent": "South America",
       "colors": [
-        "black",
         "blue",
         "brown",
         "white",
@@ -4314,7 +4308,6 @@
       "stateName": "Venezuela",
       "continent": "South America",
       "colors": [
-        "black",
         "blue",
         "red",
         "white",
@@ -4339,12 +4332,13 @@
         "green",
         "red",
         "white",
-        "yellow"
+        "yellow",
+        "pink"
       ],
       "has_star": false,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/vg.svg"
@@ -4367,7 +4361,7 @@
       "has_sea": true,
       "has_cross": false,
       "has_crescent": false,
-      "has_animal": false,
+      "has_animal": true,
       "image": "flags/vi.svg"
     },
     {
@@ -4399,7 +4393,7 @@
       "has_star": false,
       "has_stripes": true,
       "has_sea": true,
-      "has_cross": true,
+      "has_cross": false,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/vu.svg"
@@ -4416,7 +4410,7 @@
       "has_star": false,
       "has_stripes": true,
       "has_sea": true,
-      "has_cross": false,
+      "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/wf.svg"
@@ -4426,7 +4420,6 @@
       "stateName": "Samoa",
       "continent": "Oceania",
       "colors": [
-        "black",
         "blue",
         "red",
         "white"
@@ -4462,6 +4455,7 @@
       "continent": "Africa",
       "colors": [
         "black",
+        "grey",
         "blue",
         "red",
         "white",
