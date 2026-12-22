@@ -27,12 +27,28 @@ function panForCursor(
   return clampPan(cx * (1 - zoom), cy * (1 - zoom), w, h, zoom);
 }
 
+function setPanTransform(
+  pan: HTMLElement,
+  tx: number,
+  ty: number,
+  scale: number,
+): void {
+  pan.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+}
+
 function fitTransform(pan: HTMLElement): void {
-  pan.style.transform = `scale(${1 / currentPanZoom(pan)})`;
+  setPanTransform(pan, 0, 0, 1 / currentPanZoom(pan));
 }
 
 function applyInspectTransform(pan: HTMLElement, tx: number, ty: number): void {
-  pan.style.transform = `translate(${tx}px, ${ty}px)`;
+  setPanTransform(pan, tx, ty, 1);
+}
+
+/** After the first enter frame, disable transition so pan tracks the pointer. */
+function lockInspectTransition(media: HTMLElement): void {
+  requestAnimationFrame(() => {
+    media.classList.add("is-inspecting");
+  });
 }
 
 const hoverCapable = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -56,16 +72,26 @@ function bindOne(media: HTMLElement, tile: HTMLButtonElement | null): void {
   };
 
   if (hoverCapable) {
+    let hoverInspecting = false;
+
     media.addEventListener("mousemove", (e) => {
       const rect = media.getBoundingClientRect();
       const cx = e.clientX - rect.left;
       const cy = e.clientY - rect.top;
       const zoom = currentPanZoom(pan);
       const { x, y } = panForCursor(cx, cy, rect.width, rect.height, zoom);
-      media.classList.add("is-inspecting");
+
+      if (!hoverInspecting) {
+        hoverInspecting = true;
+        applyInspectTransform(pan, x, y);
+        lockInspectTransition(media);
+        return;
+      }
+
       applyInspectTransform(pan, x, y);
     });
     media.addEventListener("mouseleave", () => {
+      hoverInspecting = false;
       media.classList.remove("is-inspecting");
       fitTransform(pan);
     });
@@ -100,7 +126,8 @@ function bindOne(media: HTMLElement, tile: HTMLButtonElement | null): void {
       touch.panY = centered.y;
       touch.basePanX = touch.panX;
       touch.basePanY = touch.panY;
-      media.classList.add("is-inspecting");
+      applyInspectTransform(pan, touch.panX, touch.panY);
+      lockInspectTransition(media);
     }
     if (!touch.dragged) return;
 

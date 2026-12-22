@@ -424,8 +424,15 @@ html.ptr-dragging #app {
   width: calc(100% * var(--inspect-zoom));
   height: calc(100% * var(--inspect-zoom));
   transform-origin: 0 0;
-  transform: scale(calc(1 / var(--inspect-zoom)));
+  transform: translate3d(0, 0, 0) scale(calc(1 / var(--inspect-zoom)));
+  transition: transform 0.22s cubic-bezier(0.33, 1, 0.68, 1);
   will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile__flag-pan {
+    transition: none;
+  }
 }
 
 .tile__flag {
