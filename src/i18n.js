@@ -11,8 +11,9 @@ export const LANGUAGES = [
   { code: "pt", label: "Português" },
   { code: "pl", label: "Polski" },
   { code: "nl", label: "Nederlands" },
-  { code: "ru", label: "Русский" },
   { code: "uk", label: "Українська" },
+  { code: "ar", label: "العربية" },
+  { code: "he", label: "עברית" },
   { code: "zh", label: "中文" },
   { code: "ja", label: "日本語" },
 ];
@@ -31,10 +32,8 @@ const messages = {
     roundError: "Could not start a round.",
     flagsGroup: "Flags to choose",
     challenge_color: "Select all flags that use {color}",
-    challenge_color_blue:
-      "Select all flags that use blue (including light blue)",
     challenge_has_cross:
-      "Select all flags with a cross (incl. Nordic crosses)",
+      "Select all flags with a cross",
     challenge_has_star: "Select all flags with a star or sun",
     challenge_has_stripes: "Select all flags with stripes",
     challenge_has_sea: "Select all flags of countries with a sea coast",
@@ -75,10 +74,8 @@ const messages = {
     roundError: "Nelze spustit kolo.",
     flagsGroup: "Vlajky k výběru",
     challenge_color: "Vyber všechny vlajky s barvou {color}",
-    challenge_color_blue:
-      "Vyber všechny vlajky s modrou (včetně světle modré)",
     challenge_has_cross:
-      "Vyber všechny vlajky s křížem (vč. severského kříže)",
+      "Vyber všechny vlajky s křížem",
     challenge_has_star: "Vyber všechny vlajky s hvězdou nebo sluncem",
     challenge_has_stripes: "Vyber všechny vlajky s pruhy",
     challenge_has_sea: "Vyber všechny vlajky států s pobřežím u moře",
@@ -119,10 +116,8 @@ const messages = {
     roundError: "Nemožno spustiť kolo.",
     flagsGroup: "Vlajky na výber",
     challenge_color: "Vyber všetky vlajky s farbou {color}",
-    challenge_color_blue:
-      "Vyber všetky vlajky s modrou (vrátane svetlo modrej)",
     challenge_has_cross:
-      "Vyber všetky vlajky s krížom (vr. severský kríž)",
+      "Vyber všetky vlajky s krížom",
     challenge_has_star: "Vyber všetky vlajky s hviezdou alebo slnkom",
     challenge_has_stripes: "Vyber všetky vlajky s pruhmi",
     challenge_has_sea: "Vyber všetky vlajky štátov s pobrežím pri mori",
@@ -163,10 +158,8 @@ const messages = {
     roundError: "Runde konnte nicht gestartet werden.",
     flagsGroup: "Flaggen zur Auswahl",
     challenge_color: "Wähle alle Flaggen mit der Farbe {color}",
-    challenge_color_blue:
-      "Wähle alle Flaggen mit Blau (einschließlich Hellblau)",
     challenge_has_cross:
-      "Wähle alle Flaggen mit einem Kreuz (inkl. nordisches Kreuz)",
+      "Wähle alle Flaggen mit einem Kreuz",
     challenge_has_star: "Wähle alle Flaggen mit Stern oder Sonne",
     challenge_has_stripes: "Wähle alle Flaggen mit Streifen",
     challenge_has_sea: "Wähle alle Flaggen von Küstenstaaten",
@@ -207,10 +200,8 @@ const messages = {
     roundError: "No se pudo iniciar la ronda.",
     flagsGroup: "Banderas a elegir",
     challenge_color: "Elige todas las banderas con color {color}",
-    challenge_color_blue:
-      "Elige todas las banderas con azul (incluido azul claro)",
     challenge_has_cross:
-      "Elige todas las banderas con una cruz (incl. cruz nórdica)",
+      "Elige todas las banderas con una cruz",
     challenge_has_star: "Elige todas las banderas con estrella o sol",
     challenge_has_stripes: "Elige todas las banderas con franjas",
     challenge_has_sea: "Elige banderas de países con costa al mar",
@@ -251,10 +242,8 @@ const messages = {
     roundError: "Impossible de démarrer la manche.",
     flagsGroup: "Drapeaux à choisir",
     challenge_color: "Sélectionne tous les drapeaux avec {color}",
-    challenge_color_blue:
-      "Sélectionne tous les drapeaux avec du bleu (y compris bleu clair)",
     challenge_has_cross:
-      "Sélectionne tous les drapeaux avec une croix (croix nordique incl.)",
+      "Sélectionne tous les drapeaux avec une croix",
     challenge_has_star: "Sélectionne tous les drapeaux avec une étoile ou un soleil",
     challenge_has_stripes: "Sélectionne tous les drapeaux à rayures",
     challenge_has_sea: "Sélectionne les drapeaux des pays côtiers",
@@ -295,8 +284,6 @@ const messages = {
     roundError: "Impossibile avviare il round.",
     flagsGroup: "Bandiere da scegliere",
     challenge_color: "Seleziona tutte le bandiere con colore {color}",
-    challenge_color_blue:
-      "Seleziona tutte le bandiere con blu (anche blu chiaro)",
     challenge_has_cross:
       "Seleziona tutte le bandiere con una croce (anche croce nordica)",
     challenge_has_star: "Seleziona tutte le bandiere con stella o sole",
@@ -339,8 +326,6 @@ const messages = {
     roundError: "Não foi possível iniciar a rodada.",
     flagsGroup: "Bandeiras para escolher",
     challenge_color: "Selecione todas as bandeiras com a cor {color}",
-    challenge_color_blue:
-      "Selecione todas com azul (incluindo azul claro)",
     challenge_has_cross:
       "Selecione todas com uma cruz (incl. cruz nórdica)",
     challenge_has_star: "Selecione todas com estrela ou sol",
@@ -383,8 +368,6 @@ const messages = {
     roundError: "Nie można rozpocząć rundy.",
     flagsGroup: "Flagi do wyboru",
     challenge_color: "Wybierz wszystkie flagi w kolorze {color}",
-    challenge_color_blue:
-      "Wybierz wszystkie flagi z niebieskim (w tym jasnoniebieskim)",
     challenge_has_cross:
       "Wybierz wszystkie flagi z krzyżem (w tym nordyckim)",
     challenge_has_star: "Wybierz wszystkie flagi z gwiazdą lub słońcem",
@@ -427,8 +410,6 @@ const messages = {
     roundError: "Kan ronde niet starten.",
     flagsGroup: "Vlaggen om te kiezen",
     challenge_color: "Kies alle vlaggen met kleur {color}",
-    challenge_color_blue:
-      "Kies alle vlaggen met blauw (inclusief lichtblauw)",
     challenge_has_cross:
       "Kies alle vlaggen met een kruis (incl. Noords kruis)",
     challenge_has_star: "Kies alle vlaggen met ster of zon",
@@ -460,50 +441,6 @@ const messages = {
     color_pink: "roze",
     color_grey: "grijs",
   },
-  ru: {
-    appTitle: "Найди флаг!",
-    languageLabel: "Язык",
-    checkAnswers: "Проверить",
-    nextRound: "Следующий раунд",
-    score: "{n} из {x}",
-    loading: "Загрузка флагов…",
-    loadError: "Не удалось загрузить данные",
-    roundError: "Не удалось начать раунд.",
-    flagsGroup: "Флаги на выбор",
-    challenge_color: "Выберите все флаги с цветом {color}",
-    challenge_color_blue:
-      "Выберите все флаги с синим (включая голубой)",
-    challenge_has_cross:
-      "Выберите все флаги с крестом (вкл. скандинавский)",
-    challenge_has_star: "Выберите все флаги со звездой или солнцем",
-    challenge_has_stripes: "Выберите все флаги с полосами",
-    challenge_has_sea: "Выберите флаги стран с выходом к морю",
-    challenge_continent: "Выберите все флаги из региона {continent}",
-    challenge_fallback: "Выберите подходящие флаги",
-    hint_perfect: "Идеально — все верные на поле!",
-    hint_good: "Отличный раунд. Хорошо замечено!",
-    hint_zero: "Сложно — ищите узоры в следующем раунде.",
-    hint_close: "Почти — смотрите на похожие флаги.",
-    continent_Africa: "Африка",
-    continent_Antarctica: "Антарктида",
-    continent_Asia: "Азия",
-    continent_Europe: "Европа",
-    continent_NorthAmerica: "Северная Америка",
-    continent_Oceania: "Океания",
-    continent_SouthAmerica: "Южная Америка",
-    color_red: "красный",
-    color_blue: "синий",
-    color_light_blue: "голубой",
-    color_green: "зелёный",
-    color_yellow: "жёлтый",
-    color_white: "белый",
-    color_black: "чёрный",
-    color_orange: "оранжевый",
-    color_purple: "фиолетовый",
-    color_brown: "коричневый",
-    color_pink: "розовый",
-    color_grey: "серый",
-  },
   uk: {
     appTitle: "Знайди прапор!",
     languageLabel: "Мова",
@@ -515,8 +452,6 @@ const messages = {
     roundError: "Неможливо почати раунд.",
     flagsGroup: "Прапори на вибір",
     challenge_color: "Оберіть усі прапори з кольором {color}",
-    challenge_color_blue:
-      "Оберіть усі прапори з синім (включно з блакитним)",
     challenge_has_cross:
       "Оберіть усі прапори з хрестом (вкл. скандинавський)",
     challenge_has_star: "Оберіть усі прапори зі зіркою або сонцем",
@@ -548,6 +483,88 @@ const messages = {
     color_pink: "рожевий",
     color_grey: "сірий",
   },
+  ar: {
+    appTitle: "اعثر على العلم!",
+    languageLabel: "اللغة",
+    checkAnswers: "تحقق من الإجابات",
+    nextRound: "الجولة التالية",
+    score: "{n} من {x}",
+    loading: "جارٍ تحميل الأعلام…",
+    loadError: "تعذّر تحميل البيانات",
+    roundError: "تعذّر بدء الجولة.",
+    flagsGroup: "أعلام للاختيار",
+    challenge_color: "اختر كل الأعلام التي تستخدم اللون {color}",
+    challenge_has_cross: "اختر كل الأعلام التي تحتوي على صليب",
+    challenge_has_star: "اختر كل الأعلام التي تحتوي على نجمة أو شمس",
+    challenge_has_stripes: "اختر كل الأعلام المخطّطة",
+    challenge_has_sea: "اختر أعلام الدول المطلة على البحر",
+    challenge_continent: "اختر كل الأعلام من {continent}",
+    challenge_fallback: "اختر الأعلام المناسبة",
+    hint_perfect: "ممتاز — كل الأعلام الصحيحة على اللوحة!",
+    hint_good: "جولة قوية. ملاحظة رائعة!",
+    hint_zero: "صعبة — ابحث عن الأنماط في الجولة القادمة.",
+    hint_close: "قريب — انتبه للأعلام المتشابهة.",
+    continent_Africa: "أفريقيا",
+    continent_Antarctica: "أنتاركتيكا",
+    continent_Asia: "آسيا",
+    continent_Europe: "أوروبا",
+    continent_NorthAmerica: "أمريكا الشمالية",
+    continent_Oceania: "أوقيانوسيا",
+    continent_SouthAmerica: "أمريكا الجنوبية",
+    color_red: "أحمر",
+    color_blue: "أزرق",
+    color_light_blue: "أزرق فاتح",
+    color_green: "أخضر",
+    color_yellow: "أصفر",
+    color_white: "أبيض",
+    color_black: "أسود",
+    color_orange: "برتقالي",
+    color_purple: "بنفسجي",
+    color_brown: "بني",
+    color_pink: "وردي",
+    color_grey: "رمادي",
+  },
+  he: {
+    appTitle: "מצא את הדגל!",
+    languageLabel: "שפה",
+    checkAnswers: "בדוק תשובות",
+    nextRound: "סיבוב הבא",
+    score: "{n} מתוך {x}",
+    loading: "טוען דגלים…",
+    loadError: "טעינת הנתונים נכשלה",
+    roundError: "לא ניתן להתחיל סיבוב.",
+    flagsGroup: "דגלים לבחירה",
+    challenge_color: "בחר את כל הדגלים בצבע {color}",
+    challenge_has_cross: "בחר את כל הדגלים עם צלב",
+    challenge_has_star: "בחר את כל הדגלים עם כוכב או שמש",
+    challenge_has_stripes: "בחר את כל הדגלים עם פסים",
+    challenge_has_sea: "בחר דגלים של מדינות עם חוף ים",
+    challenge_continent: "בחר את כל הדגלים מ{continent}",
+    challenge_fallback: "בחר דגלים מתאימים",
+    hint_perfect: "מושלם — כל הנכונים על הלוח!",
+    hint_good: "סיבוב חזק. זיהוי מצוין!",
+    hint_zero: "קשה — חפש דפוסים בסיבוב הבא.",
+    hint_close: "קרוב — שים לב לדגלים דומים.",
+    continent_Africa: "אפריקה",
+    continent_Antarctica: "אנטארקטיקה",
+    continent_Asia: "אסיה",
+    continent_Europe: "אירופה",
+    continent_NorthAmerica: "צפון אמריקה",
+    continent_Oceania: "אוקיאניה",
+    continent_SouthAmerica: "דרום אמריקה",
+    color_red: "אדום",
+    color_blue: "כחול",
+    color_light_blue: "תכלת",
+    color_green: "ירוק",
+    color_yellow: "צהוב",
+    color_white: "לבן",
+    color_black: "שחור",
+    color_orange: "כתום",
+    color_purple: "סגול",
+    color_brown: "חום",
+    color_pink: "ורוד",
+    color_grey: "אפור",
+  },
   zh: {
     appTitle: "找出旗帜！",
     languageLabel: "语言",
@@ -559,7 +576,6 @@ const messages = {
     roundError: "无法开始本轮。",
     flagsGroup: "可选旗帜",
     challenge_color: "选出所有带有{color}的旗帜",
-    challenge_color_blue: "选出所有带有蓝色（含浅蓝）的旗帜",
     challenge_has_cross: "选出所有带十字的旗帜（含北欧十字）",
     challenge_has_star: "选出所有带星星或太阳的旗帜",
     challenge_has_stripes: "选出所有带条纹的旗帜",
@@ -601,8 +617,6 @@ const messages = {
     roundError: "ラウンドを開始できません。",
     flagsGroup: "選択する国旗",
     challenge_color: "{color}を使っている国旗をすべて選んでください",
-    challenge_color_blue:
-      "青（水色を含む）を使っている国旗をすべて選んでください",
     challenge_has_cross:
       "十字（北欧十字を含む）がある国旗をすべて選んでください",
     challenge_has_star: "星または太陽がある国旗をすべて選んでください",
@@ -636,16 +650,36 @@ const messages = {
   },
 };
 
+const RTL_LANGS = new Set(["ar", "he"]);
+
 let currentLang = resolveInitialLang();
+
+/** @param {string} code */
+function normalizeLangCode(code) {
+  if (code === "ru") return "uk";
+  return code;
+}
+
+/** @param {string} code */
+function applyDocumentLang(code) {
+  document.documentElement.lang = code;
+  document.documentElement.dir = RTL_LANGS.has(code) ? "rtl" : "ltr";
+}
 
 function resolveInitialLang() {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored && messages[stored]) return stored;
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const stored = normalizeLangCode(raw || "");
+    if (stored && messages[stored]) {
+      if (raw && raw !== stored) {
+        localStorage.setItem(STORAGE_KEY, stored);
+      }
+      return stored;
+    }
   } catch {
     /* private mode */
   }
-  const nav = (navigator.language || "en").split("-")[0];
+  const nav = normalizeLangCode((navigator.language || "en").split("-")[0]);
   if (messages[nav]) return nav;
   return "en";
 }
@@ -656,6 +690,7 @@ export function getLang() {
 
 /** @param {string} code */
 export function setLang(code) {
+  code = normalizeLangCode(code);
   if (!messages[code]) return;
   currentLang = code;
   try {
@@ -663,7 +698,7 @@ export function setLang(code) {
   } catch {
     /* ignore */
   }
-  document.documentElement.lang = code;
+  applyDocumentLang(code);
   if (typeof document.title !== "undefined") {
     document.title = t("appTitle");
   }
@@ -713,4 +748,4 @@ export function localizedFlagName(flag) {
   return flag.stateName;
 }
 
-document.documentElement.lang = currentLang;
+applyDocumentLang(currentLang);

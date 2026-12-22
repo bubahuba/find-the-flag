@@ -13,8 +13,9 @@ const LOCALE_PREF = {
   pt: ["pt-PT", "pt-BR", "pt"],
   pl: ["pl-PL", "pl"],
   nl: ["nl-NL", "nl-BE", "nl"],
-  ru: ["ru-RU", "ru"],
   uk: ["uk-UA", "uk"],
+  ar: ["ar-SA", "ar-AE", "ar"],
+  he: ["he-IL", "he"],
   zh: ["zh-CN", "zh-TW", "zh-HK", "zh"],
   ja: ["ja-JP", "ja"],
 };

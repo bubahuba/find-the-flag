@@ -62,7 +62,6 @@ export function buildChallengePool(allFlags) {
 export function challengeLabel(c) {
   switch (c.type) {
     case "color":
-      if (c.color === "blue") return t("challenge_color_blue");
       return t("challenge_color", { color: colorLabel(c.color) });
     case "has_cross":
       return t("challenge_has_cross");
