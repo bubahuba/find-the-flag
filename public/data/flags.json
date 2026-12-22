@@ -634,7 +634,8 @@
       "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
-      "image": "flags/bv.svg"
+      "image": "flags/bv.svg",
+      "visualMarker": "*"
     },
     {
       "id": "bw",
@@ -2578,7 +2579,8 @@
       "has_cross": false,
       "has_crescent": false,
       "has_animal": false,
-      "image": "flags/mf.svg"
+      "image": "flags/mf.svg",
+      "visualMarker": "*"
     },
     {
       "id": "mg",
@@ -3652,7 +3654,8 @@
       "has_cross": true,
       "has_crescent": false,
       "has_animal": false,
-      "image": "flags/sj.svg"
+      "image": "flags/sj.svg",
+      "visualMarker": "*"
     },
     {
       "id": "sk",
@@ -4212,7 +4215,8 @@
       "has_cross": false,
       "has_crescent": false,
       "has_animal": false,
-      "image": "flags/um.svg"
+      "image": "flags/um.svg",
+      "visualMarker": "*"
     },
     {
       "id": "us",

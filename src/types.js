@@ -19,6 +19,7 @@
  * @property {boolean} has_crescent
  * @property {boolean} has_animal
  * @property {string} image
+ * @property {string} [visualMarker] Footnote on the flag (e.g. * when the design matches another territory).
  */
 
 /**

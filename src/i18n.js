@@ -82,6 +82,8 @@ const messages = {
     color_brown: "brown",
     color_pink: "pink",
     color_grey: "grey",
+    flagVisualMarkerLegend:
+      "Same design as another listed territory (marked with *).",
   },
   cs: {
     appTitle: "Najdi vlajku!",
@@ -141,6 +143,8 @@ const messages = {
     color_brown: "hnědá",
     color_pink: "růžová",
     color_grey: "šedá",
+    flagVisualMarkerLegend:
+      "Stejný vzhled jako jiné uvedené území (označeno *).",
   },
   sk: {
     appTitle: "Nájdi vlajku!",
@@ -200,6 +204,8 @@ const messages = {
     color_brown: "hnedá",
     color_pink: "ružová",
     color_grey: "sivá",
+    flagVisualMarkerLegend:
+      "Rovnaký vzhľad ako iné uvedené územie (označené *).",
   },
   de: {
     appTitle: "Finde die Flagge!",
@@ -259,6 +265,8 @@ const messages = {
     color_brown: "Braun",
     color_pink: "Rosa",
     color_grey: "Grau",
+    flagVisualMarkerLegend:
+      "Gleiches Design wie ein anderes gelistetes Gebiet (mit * markiert).",
   },
   es: {
     appTitle: "¡Encuentra la bandera!",
@@ -318,6 +326,8 @@ const messages = {
     color_brown: "marrón",
     color_pink: "rosa",
     color_grey: "gris",
+    flagVisualMarkerLegend:
+      "Mismo diseño que otro territorio de la lista (marcado con *).",
   },
   fr: {
     appTitle: "Trouve le drapeau !",
@@ -377,6 +387,8 @@ const messages = {
     color_brown: "marron",
     color_pink: "rose",
     color_grey: "gris",
+    flagVisualMarkerLegend:
+      "Même design qu'un autre territoire listé (marqué *).",
   },
   it: {
     appTitle: "Trova la bandiera!",
@@ -436,6 +448,8 @@ const messages = {
     color_brown: "marrone",
     color_pink: "rosa",
     color_grey: "grigio",
+    flagVisualMarkerLegend:
+      "Stesso design di un altro territorio in elenco (con *).",
   },
   pt: {
     appTitle: "Ache a bandeira!",
@@ -495,6 +509,8 @@ const messages = {
     color_brown: "marrom",
     color_pink: "rosa",
     color_grey: "cinza",
+    flagVisualMarkerLegend:
+      "Mesmo desenho que outro território listado (marcado com *).",
   },
   pl: {
     appTitle: "Znajdź flagę!",
@@ -554,6 +570,8 @@ const messages = {
     color_brown: "brązowy",
     color_pink: "różowy",
     color_grey: "szary",
+    flagVisualMarkerLegend:
+      "Ten sam wzór co inne terytorium na liście (oznaczone *).",
   },
   nl: {
     appTitle: "Vind de vlag!",
@@ -613,6 +631,8 @@ const messages = {
     color_brown: "bruin",
     color_pink: "roze",
     color_grey: "grijs",
+    flagVisualMarkerLegend:
+      "Zelfde ontwerp als een ander territorium op de lijst (met *).",
   },
   uk: {
     appTitle: "Знайди прапор!",
@@ -672,6 +692,8 @@ const messages = {
     color_brown: "коричневий",
     color_pink: "рожевий",
     color_grey: "сірий",
+    flagVisualMarkerLegend:
+      "Той самий вигляд, що й інша територія в списку (позначено *).",
   },
   ar: {
     appTitle: "اعثر على العلم!",
@@ -730,6 +752,8 @@ const messages = {
     color_brown: "بني",
     color_pink: "وردي",
     color_grey: "رمادي",
+    flagVisualMarkerLegend:
+      "نفس تصميم إقليم آخر في القائمة (مُعلَّم بـ *).",
   },
   he: {
     appTitle: "מצא את הדגל!",
@@ -788,6 +812,8 @@ const messages = {
     color_brown: "חום",
     color_pink: "ורוד",
     color_grey: "אפור",
+    flagVisualMarkerLegend:
+      "אותו עיצוב כמו טריטוריה אחרת ברשימה (מסומן ב־*).",
   },
   zh: {
     appTitle: "找出旗帜！",
@@ -846,6 +872,7 @@ const messages = {
     color_brown: "棕色",
     color_pink: "粉色",
     color_grey: "灰色",
+    flagVisualMarkerLegend: "与列表中另一领地相同的设计（标有 *）。",
   },
   ja: {
     appTitle: "国旗を探せ！",
@@ -905,6 +932,8 @@ const messages = {
     color_brown: "茶",
     color_pink: "ピンク",
     color_grey: "灰",
+    flagVisualMarkerLegend:
+      "一覧の別の地域と同じデザイン（* 付き）。",
   },
 };
 

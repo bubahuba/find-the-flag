@@ -123,6 +123,19 @@ html.ptr-dragging #app {
   margin-bottom: 1rem;
 }
 
+.flag-marker-legend {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--muted);
+  cursor: help;
+}
+
+.flag-marker-legend__mark {
+  font-weight: 800;
+  color: var(--text);
+}
+
 .header__top {
   display: flex;
   align-items: flex-start;
@@ -374,6 +387,22 @@ html.ptr-dragging #app {
   border-radius: 8px;
   aspect-ratio: 3 / 2;
   background: #0f172a;
+}
+
+.tile__visual-mark {
+  position: absolute;
+  z-index: 3;
+  right: 0.28rem;
+  bottom: 0.22rem;
+  font-size: clamp(0.9rem, 3.2vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  text-shadow:
+    0 0 2px #0b1220,
+    0 0 4px #0b1220,
+    0 1px 2px #0b1220;
+  pointer-events: none;
 }
 
 .tile__media--inspect {

@@ -181,6 +181,12 @@ function brandHeaderHtml() {
     </div>`;
 }
 
+function flagMarkerLegendHtml() {
+  if (!allFlags.some((f) => f.visualMarker)) return "";
+  const tip = t("flagVisualMarkerLegend");
+  return `<p class="flag-marker-legend" title="${escapeHtml(tip)}"><span class="flag-marker-legend__mark" aria-hidden="true">*</span> <span class="flag-marker-legend__text">${escapeHtml(tip)}</span></p>`;
+}
+
 function headerShellHtml(extraBelowBrand = "") {
   return `
     <header class="header">
@@ -188,6 +194,7 @@ function headerShellHtml(extraBelowBrand = "") {
         ${brandHeaderHtml()}
         ${headerControlsHtml()}
       </div>
+      ${flagMarkerLegendHtml()}
       ${extraBelowBrand}
     </header>`;
 }
@@ -410,6 +417,7 @@ function galleryTileHtml(flag) {
             <span class="gallery-tile__caption" aria-hidden="true">
               <span class="gallery-tile__caption-text">${escapeHtml(name)}</span>
             </span>
+            ${flagVisualMarkHtml(flag)}
           </span>
         </button>`;
 }
@@ -555,6 +563,7 @@ function renderGame() {
                 ? `<span class="tile__wrong-mark" aria-hidden="true"></span>`
                 : ""
             }
+            ${flagVisualMarkHtml(flag)}
           </span>
           ${
             phase === "result"
@@ -623,6 +632,13 @@ function escapeHtml(s) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+/** @param {import('./types.js').Flag} flag */
+function flagVisualMarkHtml(flag) {
+  if (!flag.visualMarker) return "";
+  const tip = t("flagVisualMarkerLegend");
+  return `<span class="tile__visual-mark" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}">${escapeHtml(flag.visualMarker)}</span>`;
 }
 
 async function boot() {
