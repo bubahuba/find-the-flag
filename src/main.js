@@ -40,6 +40,8 @@ import {
   setTTSEnabled,
   speakTask,
 } from "./tts.js";
+import { bindPullToRefresh } from "./pullToRefresh.js";
+import { initPwa, refreshApp } from "./pwa.js";
 
 const app = document.querySelector("#app");
 
@@ -626,6 +628,15 @@ function escapeHtml(s) {
 async function boot() {
   prepareTTS();
   setLang(getLang());
+  initPwa();
+  bindPullToRefresh({
+    onRefresh: refreshApp,
+    getMessage: (key) => {
+      if (key === "pull") return t("pullToRefresh");
+      if (key === "release") return t("pullToRefreshRelease");
+      return t("refreshing");
+    },
+  });
   app.innerHTML = `<p class="loading">${escapeHtml(t("loading"))}</p>`;
   try {
     await loadData();
