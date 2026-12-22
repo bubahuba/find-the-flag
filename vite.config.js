@@ -2,8 +2,14 @@ import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  server: {
+    headers: {
+      "Cache-Control": "no-store",
+    },
+  },
   plugins: [
     VitePWA({
+      devOptions: { enabled: false },
       registerType: "autoUpdate",
       includeAssets: ["app-icons/*.png", "og-image.jpg"],
       manifest: {

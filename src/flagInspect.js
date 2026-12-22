@@ -16,14 +16,14 @@ function panForCursor(cx, cy, w, h) {
   return clampPan(cx * (1 - ZOOM), cy * (1 - ZOOM), w, h);
 }
 
-/** @param {HTMLImageElement} img @param {number} tx @param {number} ty */
-function applyTransform(img, tx, ty) {
-  img.style.transform = `translate(${tx}px, ${ty}px) scale(${ZOOM})`;
+/** @param {HTMLElement} pan */
+function fitTransform(pan) {
+  pan.style.transform = "";
 }
 
-/** @param {HTMLImageElement} img */
-function resetTransform(img) {
-  img.style.transform = "";
+/** @param {HTMLElement} pan @param {number} tx @param {number} ty */
+function applyInspectTransform(pan, tx, ty) {
+  pan.style.transform = `translate(${tx}px, ${ty}px) scale(${ZOOM})`;
 }
 
 const hoverCapable = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -33,8 +33,10 @@ const hoverCapable = matchMedia("(hover: hover) and (pointer: fine)").matches;
  * @param {HTMLButtonElement | null} tile parent button
  */
 function bindOne(media, tile) {
-  const img = media.querySelector("img");
-  if (!img) return;
+  const pan = media.querySelector(".tile__flag-pan");
+  if (!pan) return;
+
+  fitTransform(pan);
 
   /** @type {{ panX: number, panY: number, startX: number, startY: number, basePanX: number, basePanY: number, pointerId: number | null, dragged: boolean }} */
   const touch = {
@@ -55,11 +57,11 @@ function bindOne(media, tile) {
       const cy = e.clientY - rect.top;
       const { x, y } = panForCursor(cx, cy, rect.width, rect.height);
       media.classList.add("is-inspecting");
-      applyTransform(img, x, y);
+      applyInspectTransform(pan, x, y);
     });
     media.addEventListener("mouseleave", () => {
       media.classList.remove("is-inspecting");
-      resetTransform(img);
+      fitTransform(pan);
     });
     return;
   }
@@ -107,7 +109,7 @@ function bindOne(media, tile) {
     );
     touch.panX = next.x;
     touch.panY = next.y;
-    applyTransform(img, touch.panX, touch.panY);
+    applyInspectTransform(pan, touch.panX, touch.panY);
   });
 
   const endTouch = (e) => {
@@ -115,7 +117,7 @@ function bindOne(media, tile) {
     media.releasePointerCapture(e.pointerId);
     touch.pointerId = null;
     media.classList.remove("is-inspecting");
-    resetTransform(img);
+    fitTransform(pan);
     touch.panX = 0;
     touch.panY = 0;
 
