@@ -24,6 +24,8 @@ const messages = {
   en: {
     appTitle: "Find the flag!",
     languageLabel: "Language",
+    speech_enable: "Turn on spoken challenges",
+    speech_disable: "Turn off spoken challenges",
     checkAnswers: "Check answers",
     nextRound: "Next round",
     score: "{n} of {x}",
@@ -68,6 +70,8 @@ const messages = {
   cs: {
     appTitle: "Najdi vlajku!",
     languageLabel: "Jazyk",
+    speech_enable: "Zapnout hlasové čtení úkolu",
+    speech_disable: "Vypnout hlasové čtení úkolu",
     checkAnswers: "Zkontrolovat",
     nextRound: "Další kolo",
     score: "{n} z {x}",
@@ -112,6 +116,8 @@ const messages = {
   sk: {
     appTitle: "Nájdi vlajku!",
     languageLabel: "Jazyk",
+    speech_enable: "Zapnúť hlasové čítanie úlohy",
+    speech_disable: "Vypnúť hlasové čítanie úlohy",
     checkAnswers: "Skontrolovať",
     nextRound: "Ďalšie kolo",
     score: "{n} z {x}",
@@ -156,6 +162,8 @@ const messages = {
   de: {
     appTitle: "Finde die Flagge!",
     languageLabel: "Sprache",
+    speech_enable: "Aufgabe vorlesen einschalten",
+    speech_disable: "Aufgabe vorlesen ausschalten",
     checkAnswers: "Antwort prüfen",
     nextRound: "Nächste Runde",
     score: "{n} von {x}",
@@ -200,6 +208,8 @@ const messages = {
   es: {
     appTitle: "¡Encuentra la bandera!",
     languageLabel: "Idioma",
+    speech_enable: "Activar lectura del reto",
+    speech_disable: "Desactivar lectura del reto",
     checkAnswers: "Comprobar",
     nextRound: "Siguiente ronda",
     score: "{n} de {x}",
@@ -244,6 +254,8 @@ const messages = {
   fr: {
     appTitle: "Trouve le drapeau !",
     languageLabel: "Langue",
+    speech_enable: "Activer la lecture à voix haute",
+    speech_disable: "Désactiver la lecture à voix haute",
     checkAnswers: "Vérifier",
     nextRound: "Manche suivante",
     score: "{n} sur {x}",
@@ -288,6 +300,8 @@ const messages = {
   it: {
     appTitle: "Trova la bandiera!",
     languageLabel: "Lingua",
+    speech_enable: "Attiva lettura della sfida",
+    speech_disable: "Disattiva lettura della sfida",
     checkAnswers: "Controlla",
     nextRound: "Round successivo",
     score: "{n} su {x}",
@@ -332,6 +346,8 @@ const messages = {
   pt: {
     appTitle: "Ache a bandeira!",
     languageLabel: "Idioma",
+    speech_enable: "Ativar leitura do desafio",
+    speech_disable: "Desativar leitura do desafio",
     checkAnswers: "Verificar",
     nextRound: "Próxima rodada",
     score: "{n} de {x}",
@@ -376,6 +392,8 @@ const messages = {
   pl: {
     appTitle: "Znajdź flagę!",
     languageLabel: "Język",
+    speech_enable: "Włącz odczytywanie zadania",
+    speech_disable: "Wyłącz odczytywanie zadania",
     checkAnswers: "Sprawdź",
     nextRound: "Następna runda",
     score: "{n} z {x}",
@@ -420,6 +438,8 @@ const messages = {
   nl: {
     appTitle: "Vind de vlag!",
     languageLabel: "Taal",
+    speech_enable: "Opdracht voorlezen inschakelen",
+    speech_disable: "Opdracht voorlezen uitschakelen",
     checkAnswers: "Controleren",
     nextRound: "Volgende ronde",
     score: "{n} van {x}",
@@ -464,6 +484,8 @@ const messages = {
   uk: {
     appTitle: "Знайди прапор!",
     languageLabel: "Мова",
+    speech_enable: "Увімкнути голосове читання завдання",
+    speech_disable: "Вимкнути голосове читання завдання",
     checkAnswers: "Перевірити",
     nextRound: "Наступний раунд",
     score: "{n} з {x}",
@@ -508,6 +530,8 @@ const messages = {
   ar: {
     appTitle: "اعثر على العلم!",
     languageLabel: "اللغة",
+    speech_enable: "تشغيل قراءة التحدي بصوت",
+    speech_disable: "إيقاف قراءة التحدي بصوت",
     checkAnswers: "تحقق من الإجابات",
     nextRound: "الجولة التالية",
     score: "{n} من {x}",
@@ -551,6 +575,8 @@ const messages = {
   he: {
     appTitle: "מצא את הדגל!",
     languageLabel: "שפה",
+    speech_enable: "הפעל הקראת משימה",
+    speech_disable: "כבה הקראת משימה",
     checkAnswers: "בדוק תשובות",
     nextRound: "סיבוב הבא",
     score: "{n} מתוך {x}",
@@ -594,6 +620,8 @@ const messages = {
   zh: {
     appTitle: "找出旗帜！",
     languageLabel: "语言",
+    speech_enable: "开启朗读题目",
+    speech_disable: "关闭朗读题目",
     checkAnswers: "提交答案",
     nextRound: "下一轮",
     score: "{n} / {x}",
@@ -637,6 +665,8 @@ const messages = {
   ja: {
     appTitle: "国旗を探せ！",
     languageLabel: "言語",
+    speech_enable: "課題の読み上げをオン",
+    speech_disable: "課題の読み上げをオフ",
     checkAnswers: "答え合わせ",
     nextRound: "次のラウンド",
     score: "{n} / {x}",

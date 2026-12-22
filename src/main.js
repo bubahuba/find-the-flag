@@ -21,7 +21,14 @@ import {
   setLang,
   t,
 } from "./i18n.js";
-import { cancelTaskSpeech, prepareTTS, speakTask } from "./tts.js";
+import {
+  cancelTaskSpeech,
+  isTTSEnabled,
+  isTTSSupported,
+  prepareTTS,
+  setTTSEnabled,
+  speakTask,
+} from "./tts.js";
 
 const app = document.querySelector("#app");
 
@@ -109,19 +116,48 @@ function submitAnswer() {
   render();
 }
 
-function langSelectHtml() {
+function speechIconSvg(on) {
+  if (on) {
+    return `<svg class="speech-toggle__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+      <path d="M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+    </svg>`;
+  }
+  return `<svg class="speech-toggle__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+    <path d="M17 9 21 13M21 9l-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function headerControlsHtml() {
   const current = getLang();
   const options = LANGUAGES.map(
     ({ code, label }) =>
       `<option value="${code}"${code === current ? " selected" : ""}>${escapeHtml(label)}</option>`,
   ).join("");
+  const speechOn = isTTSEnabled();
+  const speechLabel = speechOn ? t("speech_disable") : t("speech_enable");
+  const speechHidden = isTTSSupported() ? "" : " hidden";
   return `
-    <label class="lang">
+    <div class="header__controls">
       <span class="lang__label">${escapeHtml(t("languageLabel"))}</span>
-      <select class="lang__select" id="lang" aria-label="${escapeHtml(t("languageLabel"))}">
-        ${options}
-      </select>
-    </label>`;
+      <div class="header__controls__row">
+        <button
+          type="button"
+          class="speech-toggle${speechOn ? " speech-toggle--on" : ""}"
+          id="speech-toggle"
+          aria-pressed="${speechOn}"
+          aria-label="${escapeHtml(speechLabel)}"
+          title="${escapeHtml(speechLabel)}"${speechHidden}
+        >
+          ${speechIconSvg(speechOn)}
+        </button>
+        <select class="lang__select" id="lang" aria-label="${escapeHtml(t("languageLabel"))}">
+          ${options}
+        </select>
+      </div>
+    </div>`;
 }
 
 function render() {
@@ -185,7 +221,7 @@ function render() {
           <img src="/app-icons/icon-192.png" width="40" height="40" alt="" class="brand__icon" />
           <h1>${escapeHtml(t("appTitle"))}</h1>
         </div>
-        ${langSelectHtml()}
+        ${headerControlsHtml()}
       </div>
       <p class="challenge" id="challenge-text">${escapeHtml(challengeLabel(round.challenge))}</p>
     </header>
@@ -206,6 +242,13 @@ function render() {
     setLang(target.value);
     render();
     if (phase === "play") announceTask();
+  });
+  app.querySelector("#speech-toggle")?.addEventListener("click", () => {
+    const next = !isTTSEnabled();
+    setTTSEnabled(next);
+    if (next && phase === "play") announceTask();
+    else cancelTaskSpeech();
+    render();
   });
 }
 

@@ -23,6 +23,8 @@ const LOCALE_PREF = {
 /** @type {Map<string, SpeechSynthesisVoice | null>} */
 const voiceByLang = new Map();
 
+const TTS_STORAGE_KEY = "find-the-flag-tts";
+
 /** @type {{ text: string; lang: string } | null} */
 let pendingTaskSpeech = null;
 let speechGestureUnlocked = false;
@@ -30,6 +32,28 @@ let unlockListenersAttached = false;
 
 export function isTTSSupported() {
   return typeof window !== "undefined" && "speechSynthesis" in window;
+}
+
+export function isTTSEnabled() {
+  try {
+    return localStorage.getItem(TTS_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** @param {boolean} enabled */
+export function setTTSEnabled(enabled) {
+  try {
+    if (enabled) localStorage.setItem(TTS_STORAGE_KEY, "1");
+    else localStorage.removeItem(TTS_STORAGE_KEY);
+  } catch {
+    /* private mode */
+  }
+  if (!enabled) {
+    pendingTaskSpeech = null;
+    if (isTTSSupported()) window.speechSynthesis.cancel();
+  }
 }
 
 function normalizeLangTag(tag) {
@@ -164,7 +188,7 @@ export function cancelTaskSpeech() {
  * @param {string} langCode
  */
 export function speakTask(text, langCode) {
-  if (!isTTSSupported() || !text.trim()) return;
+  if (!isTTSEnabled() || !isTTSSupported() || !text.trim()) return;
 
   pendingTaskSpeech = { text, lang: langCode };
 
