@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { countries } from "countries-list";
+import worldCountries from "world-countries";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -92,7 +93,6 @@ const CROSS_ISO2 = new Set([
   "dk",
   "dm",
   "do",
-  "ee",
   "fi",
   "fj",
   "fo",
@@ -105,8 +105,6 @@ const CROSS_ISO2 = new Set([
   "je",
   "jm",
   "ky",
-  "lt",
-  "lv",
   "mt",
   "no",
   "se",
@@ -116,52 +114,23 @@ const CROSS_ISO2 = new Set([
   "ws",
 ]);
 
-/** Waves, sea, coastline, or prominent maritime scene on the flag. */
-const SEA_ISO2 = new Set([
-  "ai",
-  "as",
-  "aw",
-  "bb",
-  "bm",
-  "bv",
-  "cc",
-  "ck",
-  "cx",
-  "fk",
-  "fo",
-  "gi",
-  "gs",
-  "gu",
-  "hm",
-  "io",
-  "ki",
-  "km",
-  "ky",
-  "mh",
-  "mp",
-  "ms",
-  "mu",
-  "mv",
-  "nf",
-  "nr",
-  "nu",
-  "nz",
-  "pf",
-  "pn",
-  "pw",
-  "sb",
-  "sc",
-  "sh",
-  "tc",
-  "tk",
-  "to",
-  "tv",
-  "um",
-  "vg",
-  "vi",
-  "wf",
-  "ws",
-]);
+/** ISO 3166-1 alpha-2 → landlocked (from world-countries). */
+const LANDLOCKED_BY_ISO2 = new Map(
+  worldCountries.map((c) => [c.cca2.toLowerCase(), Boolean(c.landlocked)]),
+);
+
+/** Country or territory bordered by the sea (not landlocked). */
+function hasSeaBorder(iso2) {
+  const lower = iso2.toLowerCase();
+  if (LANDLOCKED_BY_ISO2.has(lower)) {
+    return !LANDLOCKED_BY_ISO2.get(lower);
+  }
+  const parent = lower.split("-")[0];
+  if (LANDLOCKED_BY_ISO2.has(parent)) {
+    return !LANDLOCKED_BY_ISO2.get(parent);
+  }
+  return false;
+}
 
 const NAME_ALIASES = {
   "côte d'ivoire": "Ivory Coast",
@@ -309,7 +278,7 @@ for (const [iso2, flagcdnName] of Object.entries(flagcdn)) {
 
   if (iso2 === "ch" || iso2 === "gr" || iso2 === "to") has_cross = true;
 
-  const has_sea = SEA_ISO2.has(iso2);
+  const has_sea = hasSeaBorder(iso2);
 
   entries.push({
     id: iso2,
@@ -320,7 +289,7 @@ for (const [iso2, flagcdnName] of Object.entries(flagcdn)) {
     has_stripes,
     has_sea,
     has_cross,
-    image: `flags/${iso2}.png`,
+    image: `flags/${iso2}.svg`,
   });
 }
 

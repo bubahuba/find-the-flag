@@ -16,8 +16,8 @@ npm run dev
 
 ## Data
 
-- Flag images: [FlagCDN](https://flagcdn.com) (`public/flags/`)
-- Attributes merged from [flag-property-json](https://github.com/masons40/flag-property-json), [flagsoftheworld](https://github.com/miqwit/flagsoftheworld), and `countries-list`, with manual tweaks for crosses, light blue, and maritime flags.
+- Flag images: [FlagCDN](https://flagcdn.com) SVG (`public/flags/*.svg`, same ISO codes as the dataset)
+- Attributes merged from [flag-property-json](https://github.com/masons40/flag-property-json), [flagsoftheworld](https://github.com/miqwit/flagsoftheworld), `countries-list`, and `world-countries` (for `has_sea` = sea coast, not landlocked), with manual tweaks for crosses and light blue.
 
 `public/data/flags.json` fields per flag:
 

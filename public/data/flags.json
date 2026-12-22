@@ -25,7 +25,7 @@
       "pink",
       "grey"
     ],
-    "generatedAt": "2026-12-22T15:26:37.051Z",
+    "generatedAt": "2026-12-22T15:40:55.913Z",
     "count": 250
   },
   "flags": [
@@ -43,7 +43,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/af.png"
+      "image": "flags/af.svg"
     },
     {
       "id": "ax",
@@ -56,9 +56,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/ax.png"
+      "image": "flags/ax.svg"
     },
     {
       "id": "al",
@@ -70,9 +70,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/al.png"
+      "image": "flags/al.svg"
     },
     {
       "id": "dz",
@@ -85,9 +85,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/dz.png"
+      "image": "flags/dz.svg"
     },
     {
       "id": "as",
@@ -104,7 +104,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/as.png"
+      "image": "flags/as.svg"
     },
     {
       "id": "ad",
@@ -121,7 +121,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/ad.png"
+      "image": "flags/ad.svg"
     },
     {
       "id": "ao",
@@ -134,9 +134,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ao.png"
+      "image": "flags/ao.svg"
     },
     {
       "id": "ai",
@@ -152,7 +152,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/ai.png"
+      "image": "flags/ai.svg"
     },
     {
       "id": "aq",
@@ -163,9 +163,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/aq.png"
+      "image": "flags/aq.svg"
     },
     {
       "id": "ag",
@@ -180,9 +180,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ag.png"
+      "image": "flags/ag.svg"
     },
     {
       "id": "ar",
@@ -195,9 +195,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ar.png"
+      "image": "flags/ar.svg"
     },
     {
       "id": "am",
@@ -212,7 +212,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/am.png"
+      "image": "flags/am.svg"
     },
     {
       "id": "aw",
@@ -228,7 +228,7 @@
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/aw.png"
+      "image": "flags/aw.svg"
     },
     {
       "id": "au",
@@ -241,9 +241,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/au.png"
+      "image": "flags/au.svg"
     },
     {
       "id": "at",
@@ -257,7 +257,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/at.png"
+      "image": "flags/at.svg"
     },
     {
       "id": "az",
@@ -273,7 +273,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/az.png"
+      "image": "flags/az.svg"
     },
     {
       "id": "bs",
@@ -286,9 +286,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/bs.png"
+      "image": "flags/bs.svg"
     },
     {
       "id": "bh",
@@ -300,9 +300,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/bh.png"
+      "image": "flags/bh.svg"
     },
     {
       "id": "bd",
@@ -314,9 +314,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/bd.png"
+      "image": "flags/bd.svg"
     },
     {
       "id": "bb",
@@ -331,7 +331,7 @@
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/bb.png"
+      "image": "flags/bb.svg"
     },
     {
       "id": "by",
@@ -346,7 +346,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/by.png"
+      "image": "flags/by.svg"
     },
     {
       "id": "be",
@@ -359,9 +359,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/be.png"
+      "image": "flags/be.svg"
     },
     {
       "id": "bz",
@@ -378,9 +378,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/bz.png"
+      "image": "flags/bz.svg"
     },
     {
       "id": "bj",
@@ -393,9 +393,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/bj.png"
+      "image": "flags/bj.svg"
     },
     {
       "id": "bm",
@@ -414,7 +414,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/bm.png"
+      "image": "flags/bm.svg"
     },
     {
       "id": "bt",
@@ -430,7 +430,7 @@
       "has_stripes": false,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/bt.png"
+      "image": "flags/bt.svg"
     },
     {
       "id": "bo",
@@ -450,7 +450,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/bo.png"
+      "image": "flags/bo.svg"
     },
     {
       "id": "ba",
@@ -463,9 +463,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ba.png"
+      "image": "flags/ba.svg"
     },
     {
       "id": "bw",
@@ -480,7 +480,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/bw.png"
+      "image": "flags/bw.svg"
     },
     {
       "id": "bv",
@@ -495,7 +495,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": true,
-      "image": "flags/bv.png"
+      "image": "flags/bv.svg"
     },
     {
       "id": "br",
@@ -509,9 +509,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/br.png"
+      "image": "flags/br.svg"
     },
     {
       "id": "io",
@@ -529,7 +529,7 @@
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/io.png"
+      "image": "flags/io.svg"
     },
     {
       "id": "vg",
@@ -542,7 +542,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/vg.png"
+      "image": "flags/vg.svg"
     },
     {
       "id": "bn",
@@ -556,9 +556,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/bn.png"
+      "image": "flags/bn.svg"
     },
     {
       "id": "bg",
@@ -571,9 +571,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/bg.png"
+      "image": "flags/bg.svg"
     },
     {
       "id": "bf",
@@ -588,7 +588,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/bf.png"
+      "image": "flags/bf.svg"
     },
     {
       "id": "bi",
@@ -603,7 +603,7 @@
       "has_stripes": false,
       "has_sea": false,
       "has_cross": true,
-      "image": "flags/bi.png"
+      "image": "flags/bi.svg"
     },
     {
       "id": "cv",
@@ -617,9 +617,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/cv.png"
+      "image": "flags/cv.svg"
     },
     {
       "id": "kh",
@@ -633,9 +633,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/kh.png"
+      "image": "flags/kh.svg"
     },
     {
       "id": "cm",
@@ -648,9 +648,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/cm.png"
+      "image": "flags/cm.svg"
     },
     {
       "id": "ca",
@@ -662,9 +662,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ca.png"
+      "image": "flags/ca.svg"
     },
     {
       "id": "ky",
@@ -681,7 +681,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": true,
-      "image": "flags/ky.png"
+      "image": "flags/ky.svg"
     },
     {
       "id": "cf",
@@ -698,7 +698,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/cf.png"
+      "image": "flags/cf.svg"
     },
     {
       "id": "td",
@@ -713,7 +713,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/td.png"
+      "image": "flags/td.svg"
     },
     {
       "id": "cl",
@@ -726,9 +726,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/cl.png"
+      "image": "flags/cl.svg"
     },
     {
       "id": "cn",
@@ -740,9 +740,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/cn.png"
+      "image": "flags/cn.svg"
     },
     {
       "id": "cx",
@@ -758,7 +758,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/cx.png"
+      "image": "flags/cx.svg"
     },
     {
       "id": "cc",
@@ -773,7 +773,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/cc.png"
+      "image": "flags/cc.svg"
     },
     {
       "id": "co",
@@ -786,9 +786,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/co.png"
+      "image": "flags/co.svg"
     },
     {
       "id": "km",
@@ -805,7 +805,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/km.png"
+      "image": "flags/km.svg"
     },
     {
       "id": "cg",
@@ -818,9 +818,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/cg.png"
+      "image": "flags/cg.svg"
     },
     {
       "id": "ck",
@@ -835,7 +835,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/ck.png"
+      "image": "flags/ck.svg"
     },
     {
       "id": "cr",
@@ -851,9 +851,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/cr.png"
+      "image": "flags/cr.svg"
     },
     {
       "id": "ci",
@@ -866,9 +866,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ci.png"
+      "image": "flags/ci.svg"
     },
     {
       "id": "hr",
@@ -882,9 +882,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/hr.png"
+      "image": "flags/hr.svg"
     },
     {
       "id": "cu",
@@ -897,9 +897,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/cu.png"
+      "image": "flags/cu.svg"
     },
     {
       "id": "cw",
@@ -912,9 +912,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/cw.png"
+      "image": "flags/cw.svg"
     },
     {
       "id": "cy",
@@ -927,9 +927,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/cy.png"
+      "image": "flags/cy.svg"
     },
     {
       "id": "cz",
@@ -944,7 +944,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/cz.png"
+      "image": "flags/cz.svg"
     },
     {
       "id": "cd",
@@ -957,9 +957,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/cd.png"
+      "image": "flags/cd.svg"
     },
     {
       "id": "dk",
@@ -971,9 +971,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/dk.png"
+      "image": "flags/dk.svg"
     },
     {
       "id": "dj",
@@ -987,9 +987,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/dj.png"
+      "image": "flags/dj.svg"
     },
     {
       "id": "dm",
@@ -1006,9 +1006,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/dm.png"
+      "image": "flags/dm.svg"
     },
     {
       "id": "do",
@@ -1023,9 +1023,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/do.png"
+      "image": "flags/do.svg"
     },
     {
       "id": "ec",
@@ -1042,9 +1042,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ec.png"
+      "image": "flags/ec.svg"
     },
     {
       "id": "eg",
@@ -1058,9 +1058,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/eg.png"
+      "image": "flags/eg.svg"
     },
     {
       "id": "sv",
@@ -1076,9 +1076,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/sv.png"
+      "image": "flags/sv.svg"
     },
     {
       "id": "gq",
@@ -1095,9 +1095,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/gq.png"
+      "image": "flags/gq.svg"
     },
     {
       "id": "er",
@@ -1111,9 +1111,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/er.png"
+      "image": "flags/er.svg"
     },
     {
       "id": "ee",
@@ -1126,9 +1126,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
-      "has_cross": true,
-      "image": "flags/ee.png"
+      "has_sea": true,
+      "has_cross": false,
+      "image": "flags/ee.svg"
     },
     {
       "id": "sz",
@@ -1145,7 +1145,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/sz.png"
+      "image": "flags/sz.svg"
     },
     {
       "id": "et",
@@ -1161,7 +1161,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/et.png"
+      "image": "flags/et.svg"
     },
     {
       "id": "fk",
@@ -1178,7 +1178,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/fk.png"
+      "image": "flags/fk.svg"
     },
     {
       "id": "fo",
@@ -1193,7 +1193,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": true,
-      "image": "flags/fo.png"
+      "image": "flags/fo.svg"
     },
     {
       "id": "fj",
@@ -1209,9 +1209,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/fj.png"
+      "image": "flags/fj.svg"
     },
     {
       "id": "fi",
@@ -1223,9 +1223,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/fi.png"
+      "image": "flags/fi.svg"
     },
     {
       "id": "fr",
@@ -1238,9 +1238,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/fr.png"
+      "image": "flags/fr.svg"
     },
     {
       "id": "gf",
@@ -1253,9 +1253,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/gf.png"
+      "image": "flags/gf.svg"
     },
     {
       "id": "pf",
@@ -1272,7 +1272,7 @@
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/pf.png"
+      "image": "flags/pf.svg"
     },
     {
       "id": "tf",
@@ -1283,9 +1283,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/tf.png"
+      "image": "flags/tf.svg"
     },
     {
       "id": "ga",
@@ -1298,9 +1298,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ga.png"
+      "image": "flags/ga.svg"
     },
     {
       "id": "gm",
@@ -1314,9 +1314,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/gm.png"
+      "image": "flags/gm.svg"
     },
     {
       "id": "ge",
@@ -1328,9 +1328,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/ge.png"
+      "image": "flags/ge.svg"
     },
     {
       "id": "gs",
@@ -1344,7 +1344,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/gs.png"
+      "image": "flags/gs.svg"
     },
     {
       "id": "de",
@@ -1357,9 +1357,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/de.png"
+      "image": "flags/de.svg"
     },
     {
       "id": "gh",
@@ -1373,9 +1373,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/gh.png"
+      "image": "flags/gh.svg"
     },
     {
       "id": "gi",
@@ -1391,7 +1391,7 @@
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/gi.png"
+      "image": "flags/gi.svg"
     },
     {
       "id": "gr",
@@ -1403,9 +1403,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/gr.png"
+      "image": "flags/gr.svg"
     },
     {
       "id": "gl",
@@ -1418,9 +1418,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/gl.png"
+      "image": "flags/gl.svg"
     },
     {
       "id": "gd",
@@ -1433,9 +1433,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/gd.png"
+      "image": "flags/gd.svg"
     },
     {
       "id": "gp",
@@ -1449,9 +1449,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/gp.png"
+      "image": "flags/gp.svg"
     },
     {
       "id": "gu",
@@ -1469,7 +1469,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/gu.png"
+      "image": "flags/gu.svg"
     },
     {
       "id": "gt",
@@ -1486,9 +1486,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/gt.png"
+      "image": "flags/gt.svg"
     },
     {
       "id": "gg",
@@ -1501,9 +1501,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/gg.png"
+      "image": "flags/gg.svg"
     },
     {
       "id": "gn",
@@ -1516,9 +1516,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/gn.png"
+      "image": "flags/gn.svg"
     },
     {
       "id": "gw",
@@ -1532,9 +1532,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/gw.png"
+      "image": "flags/gw.svg"
     },
     {
       "id": "gy",
@@ -1549,9 +1549,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/gy.png"
+      "image": "flags/gy.svg"
     },
     {
       "id": "ht",
@@ -1567,9 +1567,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ht.png"
+      "image": "flags/ht.svg"
     },
     {
       "id": "hm",
@@ -1584,7 +1584,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/hm.png"
+      "image": "flags/hm.svg"
     },
     {
       "id": "hn",
@@ -1596,9 +1596,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/hn.png"
+      "image": "flags/hn.svg"
     },
     {
       "id": "hk",
@@ -1610,9 +1610,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/hk.png"
+      "image": "flags/hk.svg"
     },
     {
       "id": "hu",
@@ -1627,7 +1627,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/hu.png"
+      "image": "flags/hu.svg"
     },
     {
       "id": "is",
@@ -1640,9 +1640,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/is.png"
+      "image": "flags/is.svg"
     },
     {
       "id": "in",
@@ -1656,9 +1656,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/in.png"
+      "image": "flags/in.svg"
     },
     {
       "id": "id",
@@ -1670,9 +1670,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/id.png"
+      "image": "flags/id.svg"
     },
     {
       "id": "ir",
@@ -1685,9 +1685,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ir.png"
+      "image": "flags/ir.svg"
     },
     {
       "id": "iq",
@@ -1701,9 +1701,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/iq.png"
+      "image": "flags/iq.svg"
     },
     {
       "id": "gb-nir",
@@ -1716,9 +1716,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/gb-nir.png"
+      "image": "flags/gb-nir.svg"
     },
     {
       "id": "ie",
@@ -1731,9 +1731,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ie.png"
+      "image": "flags/ie.svg"
     },
     {
       "id": "im",
@@ -1747,9 +1747,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/im.png"
+      "image": "flags/im.svg"
     },
     {
       "id": "il",
@@ -1761,9 +1761,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/il.png"
+      "image": "flags/il.svg"
     },
     {
       "id": "it",
@@ -1776,9 +1776,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/it.png"
+      "image": "flags/it.svg"
     },
     {
       "id": "jm",
@@ -1791,9 +1791,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/jm.png"
+      "image": "flags/jm.svg"
     },
     {
       "id": "jp",
@@ -1805,9 +1805,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/jp.png"
+      "image": "flags/jp.svg"
     },
     {
       "id": "je",
@@ -1821,9 +1821,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/je.png"
+      "image": "flags/je.svg"
     },
     {
       "id": "jo",
@@ -1837,9 +1837,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/jo.png"
+      "image": "flags/jo.svg"
     },
     {
       "id": "kz",
@@ -1853,7 +1853,7 @@
       "has_stripes": false,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/kz.png"
+      "image": "flags/kz.svg"
     },
     {
       "id": "ke",
@@ -1867,9 +1867,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ke.png"
+      "image": "flags/ke.svg"
     },
     {
       "id": "ki",
@@ -1886,7 +1886,7 @@
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/ki.png"
+      "image": "flags/ki.svg"
     },
     {
       "id": "kw",
@@ -1900,9 +1900,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/kw.png"
+      "image": "flags/kw.svg"
     },
     {
       "id": "kg",
@@ -1916,7 +1916,7 @@
       "has_stripes": false,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/kg.png"
+      "image": "flags/kg.svg"
     },
     {
       "id": "la",
@@ -1931,7 +1931,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/la.png"
+      "image": "flags/la.svg"
     },
     {
       "id": "lv",
@@ -1943,9 +1943,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
-      "has_cross": true,
-      "image": "flags/lv.png"
+      "has_sea": true,
+      "has_cross": false,
+      "image": "flags/lv.svg"
     },
     {
       "id": "lb",
@@ -1958,9 +1958,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/lb.png"
+      "image": "flags/lb.svg"
     },
     {
       "id": "ls",
@@ -1976,7 +1976,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/ls.png"
+      "image": "flags/ls.svg"
     },
     {
       "id": "lr",
@@ -1985,9 +1985,9 @@
       "colors": [],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/lr.png"
+      "image": "flags/lr.svg"
     },
     {
       "id": "ly",
@@ -2000,9 +2000,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ly.png"
+      "image": "flags/ly.svg"
     },
     {
       "id": "li",
@@ -2018,7 +2018,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/li.png"
+      "image": "flags/li.svg"
     },
     {
       "id": "lt",
@@ -2031,9 +2031,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
-      "has_cross": true,
-      "image": "flags/lt.png"
+      "has_sea": true,
+      "has_cross": false,
+      "image": "flags/lt.svg"
     },
     {
       "id": "lu",
@@ -2048,7 +2048,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/lu.png"
+      "image": "flags/lu.svg"
     },
     {
       "id": "mo",
@@ -2061,9 +2061,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/mo.png"
+      "image": "flags/mo.svg"
     },
     {
       "id": "mg",
@@ -2076,9 +2076,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/mg.png"
+      "image": "flags/mg.svg"
     },
     {
       "id": "mw",
@@ -2093,7 +2093,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/mw.png"
+      "image": "flags/mw.svg"
     },
     {
       "id": "my",
@@ -2107,9 +2107,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/my.png"
+      "image": "flags/my.svg"
     },
     {
       "id": "mv",
@@ -2124,7 +2124,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/mv.png"
+      "image": "flags/mv.svg"
     },
     {
       "id": "ml",
@@ -2139,7 +2139,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/ml.png"
+      "image": "flags/ml.svg"
     },
     {
       "id": "mt",
@@ -2152,9 +2152,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/mt.png"
+      "image": "flags/mt.svg"
     },
     {
       "id": "mh",
@@ -2169,7 +2169,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/mh.png"
+      "image": "flags/mh.svg"
     },
     {
       "id": "mq",
@@ -2182,9 +2182,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/mq.png"
+      "image": "flags/mq.svg"
     },
     {
       "id": "mr",
@@ -2197,9 +2197,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/mr.png"
+      "image": "flags/mr.svg"
     },
     {
       "id": "mu",
@@ -2215,7 +2215,7 @@
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/mu.png"
+      "image": "flags/mu.svg"
     },
     {
       "id": "yt",
@@ -2231,9 +2231,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/yt.png"
+      "image": "flags/yt.svg"
     },
     {
       "id": "mx",
@@ -2251,9 +2251,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/mx.png"
+      "image": "flags/mx.svg"
     },
     {
       "id": "fm",
@@ -2265,9 +2265,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/fm.png"
+      "image": "flags/fm.svg"
     },
     {
       "id": "md",
@@ -2285,7 +2285,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/md.png"
+      "image": "flags/md.svg"
     },
     {
       "id": "mc",
@@ -2297,9 +2297,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/mc.png"
+      "image": "flags/mc.svg"
     },
     {
       "id": "mn",
@@ -2314,7 +2314,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/mn.png"
+      "image": "flags/mn.svg"
     },
     {
       "id": "me",
@@ -2328,9 +2328,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/me.png"
+      "image": "flags/me.svg"
     },
     {
       "id": "ms",
@@ -2349,7 +2349,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/ms.png"
+      "image": "flags/ms.svg"
     },
     {
       "id": "ma",
@@ -2361,9 +2361,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ma.png"
+      "image": "flags/ma.svg"
     },
     {
       "id": "mz",
@@ -2378,9 +2378,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/mz.png"
+      "image": "flags/mz.svg"
     },
     {
       "id": "mm",
@@ -2394,9 +2394,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/mm.png"
+      "image": "flags/mm.svg"
     },
     {
       "id": "na",
@@ -2411,9 +2411,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/na.png"
+      "image": "flags/na.svg"
     },
     {
       "id": "nr",
@@ -2428,7 +2428,7 @@
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/nr.png"
+      "image": "flags/nr.svg"
     },
     {
       "id": "np",
@@ -2443,7 +2443,7 @@
       "has_stripes": false,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/np.png"
+      "image": "flags/np.svg"
     },
     {
       "id": "bq",
@@ -2456,9 +2456,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/bq.png"
+      "image": "flags/bq.svg"
     },
     {
       "id": "nl",
@@ -2471,9 +2471,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/nl.png"
+      "image": "flags/nl.svg"
     },
     {
       "id": "nc",
@@ -2488,9 +2488,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/nc.png"
+      "image": "flags/nc.svg"
     },
     {
       "id": "nz",
@@ -2505,7 +2505,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": true,
-      "image": "flags/nz.png"
+      "image": "flags/nz.svg"
     },
     {
       "id": "ni",
@@ -2521,9 +2521,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ni.png"
+      "image": "flags/ni.svg"
     },
     {
       "id": "ne",
@@ -2538,7 +2538,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/ne.png"
+      "image": "flags/ne.svg"
     },
     {
       "id": "ng",
@@ -2550,9 +2550,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ng.png"
+      "image": "flags/ng.svg"
     },
     {
       "id": "nu",
@@ -2568,7 +2568,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/nu.png"
+      "image": "flags/nu.svg"
     },
     {
       "id": "nf",
@@ -2582,7 +2582,7 @@
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/nf.png"
+      "image": "flags/nf.svg"
     },
     {
       "id": "kp",
@@ -2595,9 +2595,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/kp.png"
+      "image": "flags/kp.svg"
     },
     {
       "id": "mk",
@@ -2611,7 +2611,7 @@
       "has_stripes": false,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/mk.png"
+      "image": "flags/mk.svg"
     },
     {
       "id": "mp",
@@ -2629,7 +2629,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/mp.png"
+      "image": "flags/mp.svg"
     },
     {
       "id": "no",
@@ -2642,9 +2642,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/no.png"
+      "image": "flags/no.svg"
     },
     {
       "id": "om",
@@ -2657,9 +2657,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/om.png"
+      "image": "flags/om.svg"
     },
     {
       "id": "pk",
@@ -2671,9 +2671,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/pk.png"
+      "image": "flags/pk.svg"
     },
     {
       "id": "pw",
@@ -2687,7 +2687,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/pw.png"
+      "image": "flags/pw.svg"
     },
     {
       "id": "ps",
@@ -2701,9 +2701,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ps.png"
+      "image": "flags/ps.svg"
     },
     {
       "id": "pa",
@@ -2716,9 +2716,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/pa.png"
+      "image": "flags/pa.svg"
     },
     {
       "id": "pg",
@@ -2732,9 +2732,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/pg.png"
+      "image": "flags/pg.svg"
     },
     {
       "id": "py",
@@ -2752,7 +2752,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/py.png"
+      "image": "flags/py.svg"
     },
     {
       "id": "pe",
@@ -2764,9 +2764,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/pe.png"
+      "image": "flags/pe.svg"
     },
     {
       "id": "ph",
@@ -2780,9 +2780,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ph.png"
+      "image": "flags/ph.svg"
     },
     {
       "id": "pn",
@@ -2801,7 +2801,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/pn.png"
+      "image": "flags/pn.svg"
     },
     {
       "id": "pl",
@@ -2813,9 +2813,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/pl.png"
+      "image": "flags/pl.svg"
     },
     {
       "id": "pt",
@@ -2829,9 +2829,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/pt.png"
+      "image": "flags/pt.svg"
     },
     {
       "id": "pr",
@@ -2844,9 +2844,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/pr.png"
+      "image": "flags/pr.svg"
     },
     {
       "id": "qa",
@@ -2858,9 +2858,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/qa.png"
+      "image": "flags/qa.svg"
     },
     {
       "id": "re",
@@ -2873,9 +2873,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/re.png"
+      "image": "flags/re.svg"
     },
     {
       "id": "ro",
@@ -2888,9 +2888,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ro.png"
+      "image": "flags/ro.svg"
     },
     {
       "id": "ru",
@@ -2903,9 +2903,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ru.png"
+      "image": "flags/ru.svg"
     },
     {
       "id": "rw",
@@ -2920,7 +2920,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/rw.png"
+      "image": "flags/rw.svg"
     },
     {
       "id": "bl",
@@ -2935,9 +2935,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/bl.png"
+      "image": "flags/bl.svg"
     },
     {
       "id": "sh",
@@ -2956,7 +2956,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/sh.png"
+      "image": "flags/sh.svg"
     },
     {
       "id": "kn",
@@ -2971,9 +2971,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/kn.png"
+      "image": "flags/kn.svg"
     },
     {
       "id": "lc",
@@ -2987,9 +2987,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/lc.png"
+      "image": "flags/lc.svg"
     },
     {
       "id": "mf",
@@ -3002,9 +3002,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/mf.png"
+      "image": "flags/mf.svg"
     },
     {
       "id": "pm",
@@ -3020,9 +3020,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/pm.png"
+      "image": "flags/pm.svg"
     },
     {
       "id": "vc",
@@ -3035,9 +3035,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/vc.png"
+      "image": "flags/vc.svg"
     },
     {
       "id": "ws",
@@ -3052,7 +3052,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": true,
-      "image": "flags/ws.png"
+      "image": "flags/ws.svg"
     },
     {
       "id": "sm",
@@ -3071,7 +3071,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/sm.png"
+      "image": "flags/sm.svg"
     },
     {
       "id": "st",
@@ -3086,9 +3086,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/st.png"
+      "image": "flags/st.svg"
     },
     {
       "id": "sa",
@@ -3100,9 +3100,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/sa.png"
+      "image": "flags/sa.svg"
     },
     {
       "id": "sn",
@@ -3115,9 +3115,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/sn.png"
+      "image": "flags/sn.svg"
     },
     {
       "id": "rs",
@@ -3134,7 +3134,7 @@
       "has_stripes": false,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/rs.png"
+      "image": "flags/rs.svg"
     },
     {
       "id": "sc",
@@ -3151,7 +3151,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/sc.png"
+      "image": "flags/sc.svg"
     },
     {
       "id": "sl",
@@ -3164,9 +3164,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/sl.png"
+      "image": "flags/sl.svg"
     },
     {
       "id": "sg",
@@ -3178,9 +3178,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/sg.png"
+      "image": "flags/sg.svg"
     },
     {
       "id": "sx",
@@ -3196,9 +3196,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/sx.png"
+      "image": "flags/sx.svg"
     },
     {
       "id": "sk",
@@ -3213,7 +3213,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/sk.png"
+      "image": "flags/sk.svg"
     },
     {
       "id": "si",
@@ -3227,9 +3227,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/si.png"
+      "image": "flags/si.svg"
     },
     {
       "id": "sb",
@@ -3245,7 +3245,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/sb.png"
+      "image": "flags/sb.svg"
     },
     {
       "id": "so",
@@ -3257,9 +3257,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/so.png"
+      "image": "flags/so.svg"
     },
     {
       "id": "za",
@@ -3275,9 +3275,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/za.png"
+      "image": "flags/za.svg"
     },
     {
       "id": "kr",
@@ -3291,9 +3291,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/kr.png"
+      "image": "flags/kr.svg"
     },
     {
       "id": "ss",
@@ -3311,7 +3311,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/ss.png"
+      "image": "flags/ss.svg"
     },
     {
       "id": "es",
@@ -3328,9 +3328,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/es.png"
+      "image": "flags/es.svg"
     },
     {
       "id": "lk",
@@ -3345,9 +3345,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/lk.png"
+      "image": "flags/lk.svg"
     },
     {
       "id": "sd",
@@ -3361,9 +3361,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/sd.png"
+      "image": "flags/sd.svg"
     },
     {
       "id": "sr",
@@ -3377,9 +3377,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/sr.png"
+      "image": "flags/sr.svg"
     },
     {
       "id": "sj",
@@ -3392,9 +3392,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/sj.png"
+      "image": "flags/sj.svg"
     },
     {
       "id": "se",
@@ -3406,9 +3406,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/se.png"
+      "image": "flags/se.svg"
     },
     {
       "id": "ch",
@@ -3422,7 +3422,7 @@
       "has_stripes": false,
       "has_sea": false,
       "has_cross": true,
-      "image": "flags/ch.png"
+      "image": "flags/ch.svg"
     },
     {
       "id": "sy",
@@ -3436,9 +3436,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/sy.png"
+      "image": "flags/sy.svg"
     },
     {
       "id": "tw",
@@ -3451,9 +3451,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/tw.png"
+      "image": "flags/tw.svg"
     },
     {
       "id": "tj",
@@ -3469,7 +3469,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/tj.png"
+      "image": "flags/tj.svg"
     },
     {
       "id": "tz",
@@ -3483,9 +3483,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/tz.png"
+      "image": "flags/tz.svg"
     },
     {
       "id": "th",
@@ -3498,9 +3498,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/th.png"
+      "image": "flags/th.svg"
     },
     {
       "id": "tl",
@@ -3514,9 +3514,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/tl.png"
+      "image": "flags/tl.svg"
     },
     {
       "id": "tg",
@@ -3530,9 +3530,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/tg.png"
+      "image": "flags/tg.svg"
     },
     {
       "id": "tk",
@@ -3547,7 +3547,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/tk.png"
+      "image": "flags/tk.svg"
     },
     {
       "id": "to",
@@ -3561,7 +3561,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": true,
-      "image": "flags/to.png"
+      "image": "flags/to.svg"
     },
     {
       "id": "tt",
@@ -3574,9 +3574,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/tt.png"
+      "image": "flags/tt.svg"
     },
     {
       "id": "tn",
@@ -3588,9 +3588,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/tn.png"
+      "image": "flags/tn.svg"
     },
     {
       "id": "tr",
@@ -3602,9 +3602,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/tr.png"
+      "image": "flags/tr.svg"
     },
     {
       "id": "tm",
@@ -3620,7 +3620,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/tm.png"
+      "image": "flags/tm.svg"
     },
     {
       "id": "tc",
@@ -3640,7 +3640,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/tc.png"
+      "image": "flags/tc.svg"
     },
     {
       "id": "tv",
@@ -3656,7 +3656,7 @@
       "has_stripes": false,
       "has_sea": true,
       "has_cross": true,
-      "image": "flags/tv.png"
+      "image": "flags/tv.svg"
     },
     {
       "id": "ug",
@@ -3673,7 +3673,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/ug.png"
+      "image": "flags/ug.svg"
     },
     {
       "id": "ua",
@@ -3685,9 +3685,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ua.png"
+      "image": "flags/ua.svg"
     },
     {
       "id": "ae",
@@ -3701,9 +3701,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ae.png"
+      "image": "flags/ae.svg"
     },
     {
       "id": "gb",
@@ -3716,9 +3716,9 @@
       ],
       "has_star": false,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/gb.png"
+      "image": "flags/gb.svg"
     },
     {
       "id": "us",
@@ -3731,9 +3731,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/us.png"
+      "image": "flags/us.svg"
     },
     {
       "id": "vi",
@@ -3748,7 +3748,7 @@
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/vi.png"
+      "image": "flags/vi.svg"
     },
     {
       "id": "um",
@@ -3763,7 +3763,7 @@
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/um.png"
+      "image": "flags/um.svg"
     },
     {
       "id": "uy",
@@ -3777,9 +3777,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/uy.png"
+      "image": "flags/uy.svg"
     },
     {
       "id": "uz",
@@ -3795,7 +3795,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/uz.png"
+      "image": "flags/uz.svg"
     },
     {
       "id": "vu",
@@ -3810,9 +3810,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": true,
-      "image": "flags/vu.png"
+      "image": "flags/vu.svg"
     },
     {
       "id": "va",
@@ -3828,7 +3828,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/va.png"
+      "image": "flags/va.svg"
     },
     {
       "id": "ve",
@@ -3842,9 +3842,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ve.png"
+      "image": "flags/ve.svg"
     },
     {
       "id": "vn",
@@ -3856,9 +3856,9 @@
       ],
       "has_star": true,
       "has_stripes": false,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/vn.png"
+      "image": "flags/vn.svg"
     },
     {
       "id": "wf",
@@ -3873,7 +3873,7 @@
       "has_stripes": true,
       "has_sea": true,
       "has_cross": false,
-      "image": "flags/wf.png"
+      "image": "flags/wf.svg"
     },
     {
       "id": "eh",
@@ -3887,9 +3887,9 @@
       ],
       "has_star": true,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/eh.png"
+      "image": "flags/eh.svg"
     },
     {
       "id": "ye",
@@ -3902,9 +3902,9 @@
       ],
       "has_star": false,
       "has_stripes": true,
-      "has_sea": false,
+      "has_sea": true,
       "has_cross": false,
-      "image": "flags/ye.png"
+      "image": "flags/ye.svg"
     },
     {
       "id": "zm",
@@ -3920,7 +3920,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/zm.png"
+      "image": "flags/zm.svg"
     },
     {
       "id": "zw",
@@ -3937,7 +3937,7 @@
       "has_stripes": true,
       "has_sea": false,
       "has_cross": false,
-      "image": "flags/zw.png"
+      "image": "flags/zw.svg"
     }
   ]
 }
