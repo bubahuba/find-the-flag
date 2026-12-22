@@ -44,11 +44,50 @@ function applyInspectTransform(pan: HTMLElement, tx: number, ty: number): void {
   setPanTransform(pan, tx, ty, 1);
 }
 
-/** After the first enter frame, disable transition so pan tracks the pointer. */
-function lockInspectTransition(media: HTMLElement): void {
-  requestAnimationFrame(() => {
+/** Matches `.tile__flag-pan` transition duration in style.css. */
+const INSPECT_ENTER_TRANSITION_MS = 660;
+
+type InspectEnterLock = { cancel: () => void };
+
+/**
+ * Keep CSS transition enabled until zoom-in finishes, then lock for pointer tracking.
+ * Adding `is-inspecting` on the next frame was cancelling the enter animation.
+ */
+function beginInspectEnter(
+  media: HTMLElement,
+  pan: HTMLElement,
+  onLocked?: () => void,
+): InspectEnterLock {
+  let finished = false;
+
+  const finish = (): void => {
+    if (finished) return;
+    finished = true;
+    pan.removeEventListener("transitionend", onTransitionEnd);
+    window.clearTimeout(fallbackId);
     media.classList.add("is-inspecting");
-  });
+    onLocked?.();
+  };
+
+  const onTransitionEnd = (e: TransitionEvent): void => {
+    if (e.target !== pan || e.propertyName !== "transform") return;
+    finish();
+  };
+
+  pan.addEventListener("transitionend", onTransitionEnd);
+  const fallbackId = window.setTimeout(
+    finish,
+    INSPECT_ENTER_TRANSITION_MS + 50,
+  );
+
+  return {
+    cancel: () => {
+      if (finished) return;
+      finished = true;
+      pan.removeEventListener("transitionend", onTransitionEnd);
+      window.clearTimeout(fallbackId);
+    },
+  };
 }
 
 const hoverCapable = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -70,9 +109,13 @@ function bindOne(media: HTMLElement, tile: HTMLButtonElement | null): void {
     pointerId: null as number | null,
     dragged: false,
   };
+  let touchEnterPending = false;
+  let touchEnterLock: InspectEnterLock | null = null;
 
   if (hoverCapable) {
     let hoverInspecting = false;
+    let enterPending = false;
+    let enterLock: InspectEnterLock | null = null;
 
     media.addEventListener("mousemove", (e) => {
       const rect = media.getBoundingClientRect();
@@ -83,15 +126,24 @@ function bindOne(media: HTMLElement, tile: HTMLButtonElement | null): void {
 
       if (!hoverInspecting) {
         hoverInspecting = true;
+        enterPending = true;
         applyInspectTransform(pan, x, y);
-        lockInspectTransition(media);
+        enterLock = beginInspectEnter(media, pan, () => {
+          enterPending = false;
+          enterLock = null;
+        });
         return;
       }
+
+      if (enterPending) return;
 
       applyInspectTransform(pan, x, y);
     });
     media.addEventListener("mouseleave", () => {
       hoverInspecting = false;
+      enterPending = false;
+      enterLock?.cancel();
+      enterLock = null;
       media.classList.remove("is-inspecting");
       fitTransform(pan);
     });
@@ -127,9 +179,14 @@ function bindOne(media: HTMLElement, tile: HTMLButtonElement | null): void {
       touch.basePanX = touch.panX;
       touch.basePanY = touch.panY;
       applyInspectTransform(pan, touch.panX, touch.panY);
-      lockInspectTransition(media);
+      touchEnterPending = true;
+      touchEnterLock = beginInspectEnter(media, pan, () => {
+        touchEnterPending = false;
+        touchEnterLock = null;
+      });
     }
     if (!touch.dragged) return;
+    if (touchEnterPending) return;
 
     const rect = media.getBoundingClientRect();
     const zoom = currentPanZoom(pan);
@@ -149,6 +206,9 @@ function bindOne(media: HTMLElement, tile: HTMLButtonElement | null): void {
     if (e.pointerId !== touch.pointerId) return;
     media.releasePointerCapture(e.pointerId);
     touch.pointerId = null;
+    touchEnterPending = false;
+    touchEnterLock?.cancel();
+    touchEnterLock = null;
     media.classList.remove("is-inspecting");
     fitTransform(pan);
     touch.panX = 0;
