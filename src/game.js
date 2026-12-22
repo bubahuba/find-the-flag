@@ -127,17 +127,33 @@ export function buildRound(allFlags, challenge) {
   };
 }
 
+/** @typedef {{ n: number, x: number, wrong: number }} RoundScore */
+
+/** @param {RoundScore} score */
+export function isPerfectScore(score) {
+  return score.n === score.x && score.x > 0 && score.wrong === 0;
+}
+
+/**
+ * @param {Set<string>} correctIds
+ * @param {string[]} selectedIds
+ * @returns {RoundScore}
+ */
 export function scoreRound(correctIds, selectedIds) {
   const selected = new Set(selectedIds);
   let n = 0;
+  let wrong = 0;
   for (const id of correctIds) {
     if (selected.has(id)) n++;
   }
-  return { n, x: correctIds.size };
+  for (const id of selected) {
+    if (!correctIds.has(id)) wrong++;
+  }
+  return { n, x: correctIds.size, wrong };
 }
 
-export function isGoodScore(n, x) {
-  if (x === 0) return false;
+export function isGoodScore(n, x, wrong = 0) {
+  if (x === 0 || wrong > 0) return false;
   return n / x >= GOOD_SCORE_RATIO;
 }
 

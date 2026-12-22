@@ -11,6 +11,7 @@ import {
   buildRound,
   challengeLabel,
   isGoodScore,
+  isPerfectScore,
   scoreRound,
 } from "./game.js";
 import {
@@ -35,7 +36,7 @@ let round = null;
 /** @type {Set<string>} */
 let selected = new Set();
 let phase = "play";
-/** @type {{ n: number, x: number } | null} */
+/** @type {import('./game.js').RoundScore | null} */
 let lastResult = null;
 
 async function loadData() {
@@ -98,10 +99,10 @@ function submitAnswer() {
   void playSubmit();
   phase = "result";
   lastResult = scoreRound(round.correctIds, [...selected]);
-  const { n, x } = lastResult;
+  const { n, x, wrong } = lastResult;
   const resultSound = async () => {
-    if (n === x && x > 0) await playApplause(true);
-    else if (isGoodScore(n, x)) await playApplause(false);
+    if (isPerfectScore(lastResult)) await playApplause(true);
+    else if (isGoodScore(n, x, wrong)) await playApplause(false);
     else await playBoo(x > 0 && (n === 0 || n / x < 0.35));
   };
   setTimeout(() => void resultSound(), 320);
@@ -149,7 +150,14 @@ function render() {
           aria-label="${escapeHtml(name)}"
           ${phase === "result" ? "disabled" : ""}
         >
-          <img src="/${flag.image}" alt="" loading="lazy" width="160" height="107" />
+          <span class="tile__media">
+            <img src="/${flag.image}" alt="" loading="lazy" width="160" height="107" />
+            ${
+              resultClass === "tile--wrong"
+                ? `<span class="tile__wrong-mark" aria-hidden="true"></span>`
+                : ""
+            }
+          </span>
           ${
             phase === "result"
               ? `<span class="tile__name">${escapeHtml(name)}</span>`
@@ -165,7 +173,7 @@ function render() {
       : result
         ? `<div class="result">
     <p class="result__score">${escapeHtml(t("score", { n: result.n, x: result.x }))}</p>
-    <p class="result__hint">${escapeHtml(resultHint(result.n, result.x))}</p>
+    <p class="result__hint">${escapeHtml(resultHint(result.n, result.x, result.wrong))}</p>
     <button type="button" class="btn btn--primary" id="next">${escapeHtml(t("nextRound"))}</button>
   </div>`
         : "";
@@ -201,9 +209,9 @@ function render() {
   });
 }
 
-function resultHint(n, x) {
-  if (n === x) return t("hint_perfect");
-  if (isGoodScore(n, x)) return t("hint_good");
+function resultHint(n, x, wrong) {
+  if (n === x && wrong === 0) return t("hint_perfect");
+  if (isGoodScore(n, x, wrong)) return t("hint_good");
   if (n === 0) return t("hint_zero");
   return t("hint_close");
 }
