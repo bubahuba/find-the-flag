@@ -16,6 +16,10 @@ export function flagMatchesChallenge(flag, challenge) {
       return flagMatchesColor(flag.colors, challenge.color);
     case "has_cross":
       return flag.has_cross;
+    case "has_crescent":
+      return flag.has_crescent;
+    case "has_animal":
+      return flag.has_animal;
     case "has_star":
       return flag.has_star;
     case "has_stripes":
@@ -41,6 +45,8 @@ export function buildChallengePool(allFlags) {
 
   for (const type of [
     "has_cross",
+    "has_crescent",
+    "has_animal",
     "has_star",
     "has_stripes",
     "has_sea",
@@ -65,6 +71,10 @@ export function challengeLabel(c) {
       return t("challenge_color", { color: colorLabel(c.color) });
     case "has_cross":
       return t("challenge_has_cross");
+    case "has_crescent":
+      return t("challenge_has_crescent");
+    case "has_animal":
+      return t("challenge_has_animal");
     case "has_star":
       return t("challenge_has_star");
     case "has_stripes":

@@ -34,6 +34,8 @@ const messages = {
     challenge_color: "Select all flags that use {color}",
     challenge_has_cross:
       "Select all flags with a cross",
+    challenge_has_crescent: "Select all flags with a crescent moon",
+    challenge_has_animal: "Select all flags with an animal",
     challenge_has_star: "Select all flags with a star or sun",
     challenge_has_stripes: "Select all flags with stripes",
     challenge_has_sea: "Select all flags of countries with a sea coast",
@@ -76,6 +78,8 @@ const messages = {
     challenge_color: "Vyber všechny vlajky s barvou {color}",
     challenge_has_cross:
       "Vyber všechny vlajky s křížem",
+    challenge_has_crescent: "Vyber všechny vlajky s půlměsícem",
+    challenge_has_animal: "Vyber všechny vlajky se zvířetem",
     challenge_has_star: "Vyber všechny vlajky s hvězdou nebo sluncem",
     challenge_has_stripes: "Vyber všechny vlajky s pruhy",
     challenge_has_sea: "Vyber všechny vlajky států s pobřežím u moře",
@@ -118,6 +122,8 @@ const messages = {
     challenge_color: "Vyber všetky vlajky s farbou {color}",
     challenge_has_cross:
       "Vyber všetky vlajky s krížom",
+    challenge_has_crescent: "Vyber všetky vlajky s polmesiacom",
+    challenge_has_animal: "Vyber všetky vlajky so zvieraťom",
     challenge_has_star: "Vyber všetky vlajky s hviezdou alebo slnkom",
     challenge_has_stripes: "Vyber všetky vlajky s pruhmi",
     challenge_has_sea: "Vyber všetky vlajky štátov s pobrežím pri mori",
@@ -160,6 +166,8 @@ const messages = {
     challenge_color: "Wähle alle Flaggen mit der Farbe {color}",
     challenge_has_cross:
       "Wähle alle Flaggen mit einem Kreuz",
+    challenge_has_crescent: "Wähle alle Flaggen mit einer Mondsichel",
+    challenge_has_animal: "Wähle alle Flaggen mit einem Tier",
     challenge_has_star: "Wähle alle Flaggen mit Stern oder Sonne",
     challenge_has_stripes: "Wähle alle Flaggen mit Streifen",
     challenge_has_sea: "Wähle alle Flaggen von Küstenstaaten",
@@ -202,6 +210,8 @@ const messages = {
     challenge_color: "Elige todas las banderas con color {color}",
     challenge_has_cross:
       "Elige todas las banderas con una cruz",
+    challenge_has_crescent: "Elige todas las banderas con media luna",
+    challenge_has_animal: "Elige todas las banderas con un animal",
     challenge_has_star: "Elige todas las banderas con estrella o sol",
     challenge_has_stripes: "Elige todas las banderas con franjas",
     challenge_has_sea: "Elige banderas de países con costa al mar",
@@ -244,6 +254,8 @@ const messages = {
     challenge_color: "Sélectionne tous les drapeaux avec {color}",
     challenge_has_cross:
       "Sélectionne tous les drapeaux avec une croix",
+    challenge_has_crescent: "Sélectionne tous les drapeaux avec un croissant de lune",
+    challenge_has_animal: "Sélectionne tous les drapeaux avec un animal",
     challenge_has_star: "Sélectionne tous les drapeaux avec une étoile ou un soleil",
     challenge_has_stripes: "Sélectionne tous les drapeaux à rayures",
     challenge_has_sea: "Sélectionne les drapeaux des pays côtiers",
@@ -286,6 +298,8 @@ const messages = {
     challenge_color: "Seleziona tutte le bandiere con colore {color}",
     challenge_has_cross:
       "Seleziona tutte le bandiere con una croce (anche croce nordica)",
+    challenge_has_crescent: "Seleziona tutte le bandiere con la mezzaluna",
+    challenge_has_animal: "Seleziona tutte le bandiere con un animale",
     challenge_has_star: "Seleziona tutte le bandiere con stella o sole",
     challenge_has_stripes: "Seleziona tutte le bandiere a strisce",
     challenge_has_sea: "Seleziona bandiere di paesi con costa sul mare",
@@ -328,6 +342,8 @@ const messages = {
     challenge_color: "Selecione todas as bandeiras com a cor {color}",
     challenge_has_cross:
       "Selecione todas com uma cruz (incl. cruz nórdica)",
+    challenge_has_crescent: "Selecione todas com lua crescente",
+    challenge_has_animal: "Selecione todas com um animal",
     challenge_has_star: "Selecione todas com estrela ou sol",
     challenge_has_stripes: "Selecione todas com listras",
     challenge_has_sea: "Selecione bandeiras de países com litoral",
@@ -370,6 +386,8 @@ const messages = {
     challenge_color: "Wybierz wszystkie flagi w kolorze {color}",
     challenge_has_cross:
       "Wybierz wszystkie flagi z krzyżem (w tym nordyckim)",
+    challenge_has_crescent: "Wybierz wszystkie flagi z półksiężycem",
+    challenge_has_animal: "Wybierz wszystkie flagi ze zwierzęciem",
     challenge_has_star: "Wybierz wszystkie flagi z gwiazdą lub słońcem",
     challenge_has_stripes: "Wybierz wszystkie flagi z pasami",
     challenge_has_sea: "Wybierz flagi krajów z dostępem do morza",
@@ -412,6 +430,8 @@ const messages = {
     challenge_color: "Kies alle vlaggen met kleur {color}",
     challenge_has_cross:
       "Kies alle vlaggen met een kruis (incl. Noords kruis)",
+    challenge_has_crescent: "Kies alle vlaggen met een halve maan",
+    challenge_has_animal: "Kies alle vlaggen met een dier",
     challenge_has_star: "Kies alle vlaggen met ster of zon",
     challenge_has_stripes: "Kies alle vlaggen met strepen",
     challenge_has_sea: "Kies vlaggen van landen met een zeekust",
@@ -454,6 +474,8 @@ const messages = {
     challenge_color: "Оберіть усі прапори з кольором {color}",
     challenge_has_cross:
       "Оберіть усі прапори з хрестом (вкл. скандинавський)",
+    challenge_has_crescent: "Оберіть усі прапори з півмісяцем",
+    challenge_has_animal: "Оберіть усі прапори зі зображенням тварини",
     challenge_has_star: "Оберіть усі прапори зі зіркою або сонцем",
     challenge_has_stripes: "Оберіть усі прапори з смугами",
     challenge_has_sea: "Оберіть прапори країн з виходом до моря",
@@ -495,6 +517,8 @@ const messages = {
     flagsGroup: "أعلام للاختيار",
     challenge_color: "اختر كل الأعلام التي تستخدم اللون {color}",
     challenge_has_cross: "اختر كل الأعلام التي تحتوي على صليب",
+    challenge_has_crescent: "اختر كل الأعلام التي تحتوي على هلال",
+    challenge_has_animal: "اختر كل الأعلام التي تحتوي على حيوان",
     challenge_has_star: "اختر كل الأعلام التي تحتوي على نجمة أو شمس",
     challenge_has_stripes: "اختر كل الأعلام المخطّطة",
     challenge_has_sea: "اختر أعلام الدول المطلة على البحر",
@@ -536,6 +560,8 @@ const messages = {
     flagsGroup: "דגלים לבחירה",
     challenge_color: "בחר את כל הדגלים בצבע {color}",
     challenge_has_cross: "בחר את כל הדגלים עם צלב",
+    challenge_has_crescent: "בחר את כל הדגלים עם סהר",
+    challenge_has_animal: "בחר את כל הדגלים עם חיה",
     challenge_has_star: "בחר את כל הדגלים עם כוכב או שמש",
     challenge_has_stripes: "בחר את כל הדגלים עם פסים",
     challenge_has_sea: "בחר דגלים של מדינות עם חוף ים",
@@ -577,6 +603,8 @@ const messages = {
     flagsGroup: "可选旗帜",
     challenge_color: "选出所有带有{color}的旗帜",
     challenge_has_cross: "选出所有带十字的旗帜（含北欧十字）",
+    challenge_has_crescent: "选出所有带新月的旗帜",
+    challenge_has_animal: "选出所有带动物图案的旗帜",
     challenge_has_star: "选出所有带星星或太阳的旗帜",
     challenge_has_stripes: "选出所有带条纹的旗帜",
     challenge_has_sea: "选出所有临海国家的旗帜",
@@ -619,6 +647,8 @@ const messages = {
     challenge_color: "{color}を使っている国旗をすべて選んでください",
     challenge_has_cross:
       "十字（北欧十字を含む）がある国旗をすべて選んでください",
+    challenge_has_crescent: "三日月がある国旗をすべて選んでください",
+    challenge_has_animal: "動物が描かれた国旗をすべて選んでください",
     challenge_has_star: "星または太陽がある国旗をすべて選んでください",
     challenge_has_stripes: "縞がある国旗をすべて選んでください",
     challenge_has_sea: "海に面した国の国旗をすべて選んでください",

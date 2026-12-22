@@ -16,6 +16,8 @@
  * @property {boolean} has_stripes
  * @property {boolean} has_sea
  * @property {boolean} has_cross
+ * @property {boolean} has_crescent
+ * @property {boolean} has_animal
  * @property {string} image
  */
 
@@ -27,7 +29,7 @@
 
 /**
  * @typedef {Object} TraitChallenge
- * @property {'has_cross' | 'has_star' | 'has_stripes' | 'has_sea'} type
+ * @property {'has_cross' | 'has_crescent' | 'has_animal' | 'has_star' | 'has_stripes' | 'has_sea'} type
  */
 
 /**

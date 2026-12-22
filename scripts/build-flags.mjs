@@ -60,6 +60,16 @@ const twoToThree = JSON.parse(
 );
 
 /** Cross on flag: dataset gaps filled manually (Swiss, Greek canton, Tonga, etc.). */
+/** Crescent on flag: mason gaps / false positives adjusted manually. */
+const CRESCENT_ISO2 = new Set(["bn", "ly"]);
+
+const CRESCENT_EXCLUDE_ISO2 = new Set(["hr", "md", "mu", "mn", "pa", "pw"]);
+
+/** Animal on flag: mason false positives (emblem elsewhere, not on the flag). */
+const ANIMAL_EXCLUDE_ISO2 = new Set(["es", "hr", "mt"]);
+
+const ANIMAL_ISO2 = new Set([]);
+
 const CROSS_ISO2 = new Set([
   "ax",
   "ch",
@@ -255,6 +265,24 @@ for (const [iso2, flagcdnName] of Object.entries(flagcdn)) {
 
   if (iso2 === "ch" || iso2 === "gr" || iso2 === "to") has_cross = true;
 
+  let has_crescent =
+    CRESCENT_ISO2.has(iso2) ||
+    Boolean(props?.crescent) ||
+    Boolean(miq && miq.pattern_moon);
+
+  if (CRESCENT_EXCLUDE_ISO2.has(iso2) && !CRESCENT_ISO2.has(iso2)) {
+    has_crescent = false;
+  }
+
+  let has_animal =
+    ANIMAL_ISO2.has(iso2) ||
+    Boolean(props?.contains_animal) ||
+    Boolean(miq && miq.pattern_bird);
+
+  if (ANIMAL_EXCLUDE_ISO2.has(iso2) && !ANIMAL_ISO2.has(iso2)) {
+    has_animal = false;
+  }
+
   const has_sea = hasSeaBorder(iso2);
 
   entries.push({
@@ -266,11 +294,13 @@ for (const [iso2, flagcdnName] of Object.entries(flagcdn)) {
     has_stripes,
     has_sea,
     has_cross,
+    has_crescent,
+    has_animal,
     image: `flags/${iso2}.svg`,
   });
 }
 
-entries.sort((a, b) => a.stateName.localeCompare(b.stateName));
+entries.sort((a, b) => a.id.localeCompare(b.id, "en"));
 
 const outDir = join(root, "public", "data");
 mkdirSync(outDir, { recursive: true });

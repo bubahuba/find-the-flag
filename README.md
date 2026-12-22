@@ -21,7 +21,7 @@ npm run dev
 
 `public/data/flags.json` fields per flag:
 
-- `stateName`, `continent`, `colors[]`, `has_star`, `has_stripes`, `has_sea`, `has_cross`
+- `stateName`, `continent`, `colors[]`, `has_star`, `has_stripes`, `has_sea`, `has_cross`, `has_crescent`, `has_animal`
 
 ## Install as PWA
 
