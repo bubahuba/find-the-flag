@@ -1,6 +1,7 @@
 <script lang="ts">
   import "../app.css";
   import { onMount } from "svelte";
+  import { bindGameAudioGestures } from "$lib/audio";
   import { initPwa, refreshApp } from "$lib/pwa";
   import { bindPullToRefresh } from "$lib/pullToRefresh";
   import { getLang, setLang, t } from "$lib/i18n";
@@ -10,6 +11,7 @@
 
   onMount(() => {
     if (import.meta.env.DEV) void import("$lib/devPwaCleanup");
+    bindGameAudioGestures();
     prepareTTS();
     setLang(getLang());
     initPwa();
