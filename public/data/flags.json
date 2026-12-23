@@ -550,10 +550,11 @@
     },
     {
       "id": "bq",
-      "stateName": "Netherlands",
+      "stateName": "Bonaire",
       "continent": "Middle America",
       "colors": [
         "black",
+        "yellow",
         "blue",
         "red",
         "white"
