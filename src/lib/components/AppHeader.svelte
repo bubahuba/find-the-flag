@@ -2,6 +2,7 @@
   import { page } from "$app/state";
   import { playClick } from "$lib/audio";
   import { langStore, LANGUAGES, setLang, t } from "$lib/i18n";
+  import { onlineState } from "$lib/online.svelte";
   import { cancelTaskSpeech, isTTSSupported, setTTSEnabled } from "$lib/tts";
   import { ttsState } from "$lib/ttsEnabled.svelte";
   import { showVisualMarkFor } from "$lib/visual";
@@ -18,8 +19,13 @@
   const inGallery = $derived(page.url.pathname.startsWith("/world"));
   const lang = $derived($langStore);
   const speechOn = $derived(ttsState.enabled);
+  const speechOnline = $derived(onlineState.online);
   const speechLabel = $derived(
-    speechOn ? t("speech_disable") : t("speech_enable"),
+    !speechOnline
+      ? t("speech_unavailable_offline")
+      : speechOn
+        ? t("speech_disable")
+        : t("speech_enable"),
   );
   const showLegend = $derived(visible.some((f) => showVisualMarkFor(f, visible)));
 </script>
@@ -52,8 +58,11 @@
               class={["speech-toggle", speechOn && "speech-toggle--on"]}
               aria-pressed={speechOn}
               aria-label={speechLabel}
+              aria-disabled={!speechOnline}
+              disabled={!speechOnline}
               title={speechLabel}
               onclick={() => {
+                if (!speechOnline) return;
                 void playClick();
                 const next = !ttsState.enabled;
                 setTTSEnabled(next);

@@ -1,4 +1,5 @@
 import { unlockGameAudio } from "./audio";
+import { onlineState } from "./online.svelte";
 import { LANGUAGES, type LangCode } from "./i18n";
 import { ttsState, writeTtsEnabled } from "./ttsEnabled.svelte";
 
@@ -204,7 +205,9 @@ export function cancelTaskSpeech(): void {
  * Speak the round task; on iOS waits for the first tap/key if autoplay is blocked.
  */
 export function speakTask(text: string, langCode: string): void {
-  if (!isTTSEnabled() || !isTTSSupported() || !text.trim()) return;
+  if (!onlineState.online || !isTTSEnabled() || !isTTSSupported() || !text.trim()) {
+    return;
+  }
 
   pendingTaskSpeech = { text, lang: langCode };
 

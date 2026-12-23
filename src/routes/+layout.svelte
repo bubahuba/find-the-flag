@@ -5,12 +5,16 @@
   import { initPwa, refreshApp } from "$lib/pwa";
   import { bindPullToRefresh } from "$lib/pullToRefresh";
   import { getLang, setLang, t } from "$lib/i18n";
-  import { prepareTTS } from "$lib/tts";
+  import { bindOnlineStatus } from "$lib/online.svelte";
+  import { cancelTaskSpeech, prepareTTS } from "$lib/tts";
 
   let { children } = $props();
 
   onMount(() => {
     if (import.meta.env.DEV) void import("$lib/devPwaCleanup");
+    const unbindOnline = bindOnlineStatus();
+    const onOffline = () => cancelTaskSpeech();
+    window.addEventListener("offline", onOffline);
     bindGameAudioGestures();
     prepareTTS();
     setLang(getLang());
@@ -23,6 +27,10 @@
         return t("refreshing");
       },
     });
+    return () => {
+      unbindOnline();
+      window.removeEventListener("offline", onOffline);
+    };
   });
 </script>
 

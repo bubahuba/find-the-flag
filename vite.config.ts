@@ -45,7 +45,11 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,json,svg,woff2,webmanifest}"],
+        /* Precache manifest is finalized in svelte.config.js after adapter-static exports HTML. */
+        globPatterns: ["**/*.{js,css,html,ico,png,json,svg,woff2,webmanifest,jpg}"],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        navigateFallback: "/",
+        navigateFallbackDenylist: [/^\/_/],
       },
     }),
   ],
