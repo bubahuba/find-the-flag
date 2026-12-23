@@ -6,6 +6,9 @@ export default defineConfig({
   plugins: [
     sveltekit(),
     VitePWA({
+      /* Root-absolute paths — relative `./sw.js` breaks on `/world/*` hard refresh. */
+      scope: "/",
+      buildBase: "/",
       devOptions: { enabled: false },
       registerType: "autoUpdate",
       includeAssets: ["app-icons/*.png", "og-image.jpg"],
