@@ -15,13 +15,9 @@ export const COLOR_LABELS: Record<FlagColor, string> = {
   grey: "grey",
 };
 
-/** Selecting "blue" in a round also accepts flags that use light blue. */
 export function flagMatchesColor(
   flagColors: FlagColor[],
   challengeColor: FlagColor,
 ): boolean {
-  if (challengeColor === "blue") {
-    return flagColors.includes("blue") || flagColors.includes("light_blue");
-  }
   return flagColors.includes(challengeColor);
 }
