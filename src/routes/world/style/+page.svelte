@@ -3,8 +3,6 @@
   import { galleryStyleHeadingId, galleryStyleSections } from "$lib/gallery";
   import { registerGalleryContentReady } from "$lib/galleryContentReady";
   import { galleryChipLabel, langStore } from "$lib/i18n";
-  import { quizTileIn } from "$lib/quizTileTransition";
-
   registerGalleryContentReady();
 
   let { data } = $props();
@@ -42,8 +40,8 @@
           role="group"
           aria-label={galleryChipLabel(challenge)}
         >
-          {#each flags as flag, index (flag.id)}
-            <div class="grid__cell" in:quizTileIn|global={{ index }}>
+          {#each flags as flag (flag.id)}
+            <div class="grid__cell">
               <GalleryTile
                 {flag}
                 visible={data.visible}
