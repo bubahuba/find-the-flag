@@ -1,7 +1,6 @@
 <script lang="ts">
   import AppHeader from "$lib/components/AppHeader.svelte";
-  import FlagHost from "$lib/components/FlagHost.svelte";
-  import { flagInspect } from "$lib/flagInspect";
+  import GameFlagTile from "$lib/components/GameFlagTile.svelte";
   import {
     playApplause,
     playBoo,
@@ -21,10 +20,8 @@
   import {
     getLang,
     langStore,
-    localizedFlagName,
     t,
   } from "$lib/i18n";
-  import { showVisualMarkFor } from "$lib/visual";
   import {
     cancelTaskSpeech,
     isTTSEnabled,
@@ -90,13 +87,13 @@
     if (wasSelected) next.delete(id);
     else next.add(id);
     selected = next;
-    void playSelect(!wasSelected);
+    playSelect(!wasSelected);
   }
 
   function submitAnswer() {
     if (phase !== "play" || !round) return;
     cancelTaskSpeech();
-    void playSubmit();
+    playSubmit();
     phase = "result";
     lastResult = scoreRound(round.correctIds, [...selected]);
     const { n, x, wrong } = lastResult;
@@ -116,16 +113,6 @@
     return t("hint_close");
   }
 
-  function tileResultClass(flagId: string): string {
-    if (phase !== "result" || !round || !lastResult) return "";
-    const should = round.correctIds.has(flagId);
-    const picked = selected.has(flagId);
-    if (should && picked) return "tile--ok";
-    if (should && !picked) return "tile--miss";
-    if (!should && picked) return "tile--wrong";
-    return "";
-  }
-
   function onTileClick(e: MouseEvent, id: string, btn: HTMLButtonElement) {
     if (btn.dataset.inspectDrag === "1") {
       delete btn.dataset.inspectDrag;
@@ -135,6 +122,12 @@
     toggleFlag(id);
   }
 
+  const challengeText = $derived.by(() => {
+    void lang;
+    if (!round) return "";
+    return challengeLabel(round.challenge);
+  });
+
   onMount(() => {
     startPool();
     nextRound();
@@ -142,86 +135,56 @@
 </script>
 
 {#if !round}
-    <p class="error">{t("roundError")}</p>
-  {:else}
-    {@const currentRound = round}
-    <div class="app__body">
-      <AppHeader
-        visible={currentRound.grid}
-        onSpeechToggle={() => {
-          if (isTTSEnabled() && phase === "play") announceTask();
-        }}
-      >
-        {#snippet challenge()}
-          <p class="challenge" id="challenge-text">
-            {challengeLabel(currentRound.challenge)}
-          </p>
-        {/snippet}
-      </AppHeader>
-      <main class="grid" role="group" aria-label={t("flagsGroup")}>
-        {#each currentRound.grid as flag (flag.id)}
-          {@const _lang = lang}
-          {@const name = localizedFlagName(flag)}
-          {@const resultClass = tileResultClass(flag.id)}
-          {@const isSel = selected.has(flag.id)}
-          <button
-            type="button"
-            class="tile {isSel ? 'tile--selected' : ''} {resultClass}"
-            aria-pressed={isSel}
-            aria-label={name}
-            disabled={phase === "result"}
-            onclick={(e) =>
-              onTileClick(e, flag.id, e.currentTarget as HTMLButtonElement)}
-          >
-            <span
-              class="tile__media tile__media--inspect"
-              use:flagInspect
-            >
-              <FlagHost image={flag.image} />
-              {#if resultClass === "tile--wrong"}
-                <span class="tile__wrong-mark" aria-hidden="true"></span>
-              {/if}
-              {#if showVisualMarkFor(flag, currentRound.grid)}
-                <span
-                  class="tile__visual-mark"
-                  title={t("flagVisualMarkerLegend")}
-                  aria-label={t("flagVisualMarkerLegend")}
-                  >{flag.visualMarker}</span
-                >
-              {/if}
-            </span>
-            {#if phase === "result"}
-              <span class="tile__name">{name}</span>
-            {/if}
-          </button>
-        {/each}
-      </main>
-    </div>
-    <footer class="footer">
-      {#if phase === "play"}
+  <p class="error">{t("roundError")}</p>
+{:else}
+  <div class="app__body">
+    <AppHeader
+      visible={round.grid}
+      onSpeechToggle={() => {
+        if (isTTSEnabled() && phase === "play") announceTask();
+      }}
+    >
+      {#snippet challenge()}
+        <p class="challenge" id="challenge-text">{challengeText}</p>
+      {/snippet}
+    </AppHeader>
+    <main class="grid" role="group" aria-label={t("flagsGroup")}>
+      {#each round.grid as flag (flag.id)}
+        <GameFlagTile
+          {flag}
+          grid={round.grid}
+          {phase}
+          {selected}
+          correctIds={round.correctIds}
+          {onTileClick}
+        />
+      {/each}
+    </main>
+  </div>
+  <footer class="footer">
+    {#if phase === "play"}
+      <button type="button" class="btn btn--primary" onclick={() => submitAnswer()}>
+        {t("checkAnswers")}
+      </button>
+    {:else if lastResult}
+      <div class="result">
+        <p class="result__score">
+          {t("score", { n: lastResult.n, x: lastResult.x })}
+        </p>
+        <p class="result__hint">
+          {resultHint(lastResult.n, lastResult.x, lastResult.wrong)}
+        </p>
         <button
           type="button"
           class="btn btn--primary"
-          onclick={() => submitAnswer()}
+          onclick={() => {
+            playNextRound();
+            nextRound();
+          }}
         >
-          {t("checkAnswers")}
+          {t("nextRound")}
         </button>
-      {:else if lastResult}
-        {@const { n, x, wrong } = lastResult}
-        <div class="result">
-          <p class="result__score">{t("score", { n, x })}</p>
-          <p class="result__hint">{resultHint(n, x, wrong)}</p>
-          <button
-            type="button"
-            class="btn btn--primary"
-            onclick={() => {
-              void playNextRound();
-              nextRound();
-            }}
-          >
-            {t("nextRound")}
-          </button>
-        </div>
-      {/if}
-    </footer>
-  {/if}
+      </div>
+    {/if}
+  </footer>
+{/if}

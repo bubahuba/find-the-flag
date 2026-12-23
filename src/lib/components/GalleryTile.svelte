@@ -23,8 +23,7 @@
 {#key lang}
   <button
     type="button"
-    class="tile gallery-tile"
-    class:gallery-tile--revealed={revealed}
+    class={["tile", "gallery-tile", revealed && "gallery-tile--revealed"]}
     aria-label={name}
     aria-pressed={revealed}
     onclick={() => {

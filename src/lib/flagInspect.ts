@@ -1,4 +1,4 @@
-import type { Action } from "svelte/action";
+import type { Attachment } from "svelte/attachments";
 import {
   currentPanZoom,
   observePanZoom,
@@ -718,18 +718,11 @@ export function bindFlagInspect(medias: NodeListOf<Element> | Element[]): void {
   }
 }
 
-/** Svelte action for `.tile__media--inspect` on game tiles. */
-export const flagInspect: Action<HTMLElement, HTMLButtonElement | undefined> = (
-  media,
-  tile = undefined,
-) => {
-  const button =
-    tile ?? (media.closest(".tile") instanceof HTMLButtonElement
-      ? media.closest(".tile")
-      : null);
+/** Zoom/pan inspect on `.tile__media--inspect` (game tiles). */
+export const attachFlagInspect: Attachment<HTMLElement> = (media) => {
+  const button = media.closest(".tile");
   bindOne(
     media,
     button instanceof HTMLButtonElement ? button : null,
   );
-  return {};
 };

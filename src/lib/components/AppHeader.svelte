@@ -53,8 +53,7 @@
           {#if isTTSSupported()}
             <button
               type="button"
-              class="speech-toggle"
-              class:speech-toggle--on={speechOn}
+              class={["speech-toggle", speechOn && "speech-toggle--on"]}
               aria-pressed={speechOn}
               aria-label={speechLabel}
               title={speechLabel}

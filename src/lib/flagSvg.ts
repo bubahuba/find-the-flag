@@ -1,4 +1,4 @@
-import type { Action } from "svelte/action";
+import type { Attachment } from "svelte/attachments";
 import { observePanZoom } from "./flagPanZoom";
 
 const svgTextCache = new Map<string, Promise<string>>();
@@ -169,8 +169,7 @@ export function hydrateFlagSvgs(root: ParentNode): void {
   }
 }
 
-/** Svelte action: inline SVG from `data-src` on a `.tile__flag` host. */
-export const flagSvgHost: Action<HTMLElement> = (node) => {
+/** Inline SVG from `data-src` on a `.tile__flag` host. */
+export const attachFlagSvgHost: Attachment<HTMLElement> = (node) => {
   void hydrateHost(node);
-  return {};
 };

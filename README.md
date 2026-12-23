@@ -2,6 +2,8 @@
 
 A standalone puzzle game: each round shows a grid of world flags. Read the clue (color, cross, crescent, animal, star, stripes, sea, or continent), tap every flag that fits, then check your score.
 
+[SvelteKit](https://kit.svelte.dev/) app with static export (PWA).
+
 ## Setup
 
 ```bash
@@ -9,7 +11,17 @@ npm install
 npm run dev
 ```
 
-`npm run build` bundles the PWA with Vite only. Flag data and assets in `public/` are edited directly.
+```bash
+npm run build    # static site → build/
+npm run preview  # serve build/ locally
+npm run check    # svelte-check + sync
+```
+
+## Routes
+
+- `/` — game
+- `/world` — gallery (all continents)
+- `/world/colors`, `/world/has_cross`, `/world/continent-europe`, … — gallery filters
 
 ## Data
 

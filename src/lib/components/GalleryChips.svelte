@@ -31,61 +31,73 @@
 
   function continentActive(challenge: Challenge): boolean {
     if (isAllActive()) return false;
-    const slug = galleryFilterToSlug(challenge);
-    return isSlugActive(slug);
+    return isSlugActive(galleryFilterToSlug(challenge));
   }
+
+  const continentChips = $derived.by(() => {
+    void lang;
+    return chipPlan.continents.map((challenge) => ({
+      slug: galleryFilterToSlug(challenge),
+      label: galleryChipLabel(challenge),
+      active: continentActive(challenge),
+    }));
+  });
+
+  const traitChips = $derived.by(() => {
+    void lang;
+    return chipPlan.traits.map((challenge) => {
+      const slug = galleryFilterToSlug(challenge);
+      return {
+        slug,
+        label: galleryChipLabel(challenge),
+        active: isSlugActive(slug),
+      };
+    });
+  });
 </script>
 
-{#key lang}
-  <div class="gallery-filters">
-    <div
-      class="gallery-filters__chips"
-      role="group"
-      aria-label={t("galleryFiltersLabel")}
+<div class="gallery-filters">
+  <div
+    class="gallery-filters__chips"
+    role="group"
+    aria-label={t("galleryFiltersLabel")}
+  >
+    <a
+      href="/world"
+      class={["gallery-chip", isAllActive() && "gallery-chip--active"]}
+      aria-current={isAllActive() ? "page" : undefined}
     >
+      {t("galleryFilterAll")}
+    </a>
+    {#each continentChips as chip (chip.slug)}
       <a
-        href="/world"
-        class="gallery-chip"
-        class:gallery-chip--active={isAllActive()}
-        aria-current={isAllActive() ? "page" : undefined}
+        href={chipHref(chip.slug)}
+        class={["gallery-chip", chip.active && "gallery-chip--active"]}
+        aria-current={chip.active ? "page" : undefined}
       >
-        {t("galleryFilterAll")}
+        {chip.label}
       </a>
-      {#each chipPlan.continents as challenge (galleryFilterToSlug(challenge))}
-        {@const slug = galleryFilterToSlug(challenge)}
-        <a
-          href={chipHref(slug)}
-          class="gallery-chip"
-          class:gallery-chip--active={continentActive(challenge)}
-          aria-current={continentActive(challenge) ? "page" : undefined}
-        >
-          {galleryChipLabel(challenge)}
-        </a>
-      {/each}
-      {#if chipPlan.showColorChip}
-        <a
-          href={chipHref("colors")}
-          class="gallery-chip"
-          class:gallery-chip--active={isSlugActive("colors")}
-          aria-current={isSlugActive("colors") ? "page" : undefined}
-        >
-          {t("galleryFilterColors")}
-        </a>
-      {/if}
-      {#each chipPlan.traits as challenge (challenge.type)}
-        {@const slug = galleryFilterToSlug(challenge)}
-        <a
-          href={chipHref(slug)}
-          class="gallery-chip"
-          class:gallery-chip--active={isSlugActive(slug)}
-          aria-current={isSlugActive(slug) ? "page" : undefined}
-        >
-          {galleryChipLabel(challenge)}
-        </a>
-      {/each}
-    </div>
+    {/each}
+    {#if chipPlan.showColorChip}
+      <a
+        href={chipHref("colors")}
+        class={["gallery-chip", isSlugActive("colors") && "gallery-chip--active"]}
+        aria-current={isSlugActive("colors") ? "page" : undefined}
+      >
+        {t("galleryFilterColors")}
+      </a>
+    {/if}
+    {#each traitChips as chip (chip.slug)}
+      <a
+        href={chipHref(chip.slug)}
+        class={["gallery-chip", chip.active && "gallery-chip--active"]}
+        aria-current={chip.active ? "page" : undefined}
+      >
+        {chip.label}
+      </a>
+    {/each}
   </div>
-{/key}
+</div>
 
 <style>
   .gallery-chip {

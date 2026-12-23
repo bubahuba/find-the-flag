@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { flagSvgHost } from "$lib/flagSvg";
+  import { attachFlagSvgHost } from "$lib/flagSvg";
 
   interface Props {
     image: string;
@@ -14,6 +14,6 @@
     class="tile__flag"
     data-src="/{image}"
     aria-hidden="true"
-    use:flagSvgHost
+    {@attach attachFlagSvgHost}
   ></span>
 </span>
