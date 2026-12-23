@@ -14,8 +14,11 @@
       <GalleryChips
         allFlags={data.allFlags}
         continentOrder={data.continentOrder}
+        activeSlug={data.chipSlug}
       />
-      {@render children()}
+      {#key data.chipSlug}
+        {@render children()}
+      {/key}
     </main>
   </div>
 {/key}
