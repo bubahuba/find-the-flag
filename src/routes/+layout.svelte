@@ -28,6 +28,7 @@
 
 <svelte:head>
   <title>{t("appTitle")}</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
 </svelte:head>
 
 <div class="app-shell">

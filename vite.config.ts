@@ -10,14 +10,17 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["app-icons/*.png", "og-image.jpg"],
       manifest: {
+        id: "/",
         name: "Find the flag!",
         short_name: "Find flag",
         description:
           "Pick every flag that matches the clue — colors, crosses, stars, and more.",
         theme_color: "#0f3d91",
         background_color: "#0b1220",
-        display: "fullscreen",
+        /* Fallback when fullscreen is unsupported (iOS, desktop); Android may use fullscreen. */
+        display: "standalone",
         display_override: ["fullscreen", "standalone"],
+        scope: "/",
         start_url: "/",
         icons: [
           {
