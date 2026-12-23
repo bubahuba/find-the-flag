@@ -9,7 +9,8 @@ import type {
   TraitType,
 } from "./types";
 
-export type GalleryFilter = Challenge | "colors";
+/** Top-level gallery routes under `/world`. */
+export type GalleryMainView = "continents" | "colors" | "style";
 
 const GALLERY_COLOR_ORDER = Object.keys(COLOR_LABELS);
 
@@ -22,15 +23,15 @@ const GALLERY_TRAIT_ORDER: TraitType[] = [
   "has_sea",
 ];
 
-export function galleryChallengesMatch(a: Challenge, b: Challenge): boolean {
-  if (a.type !== b.type) return false;
-  if (a.type === "continent" && b.type === "continent") {
-    return a.continent === b.continent;
-  }
-  if (a.type === "color" && b.type === "color") {
-    return a.color === b.color;
-  }
-  return true;
+export function parseGalleryMainView(pathname: string): GalleryMainView {
+  const path = pathname.replace(/\/$/, "");
+  if (path === "/world/colors") return "colors";
+  if (path === "/world/style") return "style";
+  return "continents";
+}
+
+export function galleryMainPrerenderPaths(): GalleryMainView[] {
+  return ["continents", "colors", "style"];
 }
 
 export function galleryFilterChipPlan(
@@ -57,66 +58,6 @@ export function galleryFilterChipPlan(
     traits,
     showColorChip: pool.some((c) => c.type === "color"),
   };
-}
-
-export function galleryChallengeId(challenge: Challenge): string {
-  switch (challenge.type) {
-    case "continent":
-      return `continent:${challenge.continent}`;
-    case "color":
-      return `color:${challenge.color}`;
-    default:
-      return challenge.type;
-  }
-}
-
-/** URL segment for static `/world/[chip]` routes. */
-export function galleryFilterToSlug(filter: GalleryFilter): string {
-  if (filter === "colors") return "colors";
-  if (filter.type === "continent") {
-    return `continent-${filter.continent.toLowerCase().replace(/\s+/g, "-")}`;
-  }
-  return filter.type;
-}
-
-export function gallerySlugToFilter(
-  slug: string,
-  allFlags: Flag[],
-  continentOrder: Continent[],
-): GalleryFilter | null {
-  if (slug === "colors") return "colors";
-  if (slug.startsWith("continent-")) {
-    const pool = buildChallengePool(allFlags);
-    for (const c of pool) {
-      if (c.type === "continent" && galleryFilterToSlug(c) === slug) {
-        return c;
-      }
-    }
-    for (const continent of continentOrder) {
-      const candidate: Challenge = { type: "continent", continent };
-      if (galleryFilterToSlug(candidate) === slug) return candidate;
-    }
-    return null;
-  }
-  if ((GALLERY_TRAIT_ORDER as readonly string[]).includes(slug)) {
-    return { type: slug as TraitType };
-  }
-  return null;
-}
-
-export function allGalleryChipSlugs(
-  allFlags: Flag[],
-  continentOrder: Continent[],
-): string[] {
-  const { continents, traits, showColorChip } = galleryFilterChipPlan(
-    allFlags,
-    continentOrder,
-  );
-  const slugs = new Set<string>();
-  if (showColorChip) slugs.add("colors");
-  for (const c of continents) slugs.add(galleryFilterToSlug(c));
-  for (const c of traits) slugs.add(galleryFilterToSlug(c));
-  return [...slugs];
 }
 
 export function galleryVisibleFlags(
@@ -150,6 +91,17 @@ export function galleryColorSections(
   }));
 }
 
+export function galleryStyleSections(
+  allFlags: Flag[],
+  continentOrder: Continent[],
+): { challenge: Extract<Challenge, { type: TraitType }>; flags: Flag[] }[] {
+  const { traits } = galleryFilterChipPlan(allFlags, continentOrder);
+  return traits.map((challenge) => ({
+    challenge: challenge as Extract<Challenge, { type: TraitType }>,
+    flags: galleryVisibleFlags(allFlags, challenge),
+  }));
+}
+
 export function galleryContinentSections(
   allFlags: Flag[],
   continentOrder: Continent[],
@@ -173,25 +125,20 @@ export function galleryContinentHeadingId(continent: Continent): string {
   return `gallery-continent-${continent.replace(/\s/g, "-")}`;
 }
 
-export function galleryFlagsOnScreen(
-  allFlags: Flag[],
-  mode: "all" | GalleryFilter,
-): Flag[] {
-  if (mode === "all") return allFlags;
-  if (mode === "colors") {
-    return galleryColorSections(allFlags).flatMap(({ flags }) => flags);
-  }
-  return galleryVisibleFlags(allFlags, mode);
+export function galleryStyleHeadingId(type: TraitType): string {
+  return `gallery-style-${type}`;
 }
 
-export function isChipActive(
-  chipSlug: string | null,
-  pathname: string,
-  filter: GalleryFilter,
-): boolean {
-  const filterSlug = galleryFilterToSlug(filter);
-  if (chipSlug === null) {
-    return pathname === "/world" || pathname === "/world/";
+export function galleryFlagsOnScreen(
+  allFlags: Flag[],
+  view: GalleryMainView,
+  continentOrder: Continent[],
+): Flag[] {
+  if (view === "continents") return allFlags;
+  if (view === "colors") {
+    return galleryColorSections(allFlags).flatMap(({ flags }) => flags);
   }
-  return chipSlug === filterSlug;
+  return galleryStyleSections(allFlags, continentOrder).flatMap(
+    ({ flags }) => flags,
+  );
 }
