@@ -36,7 +36,12 @@
 
 <button
   type="button"
-  class={["tile", isSel && "tile--selected", resultClass]}
+  class={[
+    "tile",
+    isSel && "tile--selected",
+    resultClass,
+    phase === "result" && "gallery-tile--revealed",
+  ]}
   aria-pressed={isSel}
   aria-label={name}
   disabled={phase === "result"}
@@ -54,8 +59,8 @@
         aria-label={t("flagVisualMarkerLegend")}>{flag.visualMarker}</span
       >
     {/if}
+    <span class="gallery-tile__caption" aria-hidden={phase !== "result"}>
+      <span class="gallery-tile__caption-text">{name}</span>
+    </span>
   </span>
-  {#if phase === "result"}
-    <span class="tile__name">{name}</span>
-  {/if}
 </button>
