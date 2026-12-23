@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { playClick } from "$lib/audio";
   import FlagHost from "$lib/components/FlagHost.svelte";
   import { getLang, langStore, localizedFlagName, t } from "$lib/i18n";
   import { isTTSEnabled, speakTask } from "$lib/tts";
@@ -27,6 +28,7 @@
     aria-label={name}
     aria-pressed={revealed}
     onclick={() => {
+      void playClick();
       const now = !revealed;
       ontoggle(flag.id, name, now);
       if (now && isTTSEnabled()) speakTask(name, getLang());

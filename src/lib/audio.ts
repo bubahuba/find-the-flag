@@ -12,9 +12,7 @@ function createCtx(): AudioContext | null {
   }
 }
 
-/**
- * Must run during a user gesture on iOS; await before scheduling sounds.
- */
+/** Must run during a user gesture on iOS; TTS uses this to unlock audio. */
 export async function unlockGameAudio(): Promise<AudioContext | null> {
   if (!sharedCtx) sharedCtx = createCtx();
   const ctx = sharedCtx;
@@ -93,6 +91,14 @@ function noiseBurst(
   gain.connect(ctx.destination);
   src.start(start);
   src.stop(start + duration + 0.01);
+}
+
+/** Light tap for generic UI (gallery, header). */
+export async function playClick(): Promise<void> {
+  const ctx = await ensureCtx();
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  tone(ctx, 1100, t, 0.045, "sine", 0.11);
 }
 
 /** Toggle flag on the grid. */

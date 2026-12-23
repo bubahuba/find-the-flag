@@ -144,21 +144,22 @@
 {#if !round}
     <p class="error">{t("roundError")}</p>
   {:else}
+    {@const currentRound = round}
     <div class="app__body">
       <AppHeader
-        visible={round.grid}
+        visible={currentRound.grid}
         onSpeechToggle={() => {
           if (isTTSEnabled() && phase === "play") announceTask();
         }}
       >
         {#snippet challenge()}
           <p class="challenge" id="challenge-text">
-            {challengeLabel(round.challenge)}
+            {challengeLabel(currentRound.challenge)}
           </p>
         {/snippet}
       </AppHeader>
       <main class="grid" role="group" aria-label={t("flagsGroup")}>
-        {#each round.grid as flag (flag.id)}
+        {#each currentRound.grid as flag (flag.id)}
           {@const _lang = lang}
           {@const name = localizedFlagName(flag)}
           {@const resultClass = tileResultClass(flag.id)}
@@ -180,7 +181,7 @@
               {#if resultClass === "tile--wrong"}
                 <span class="tile__wrong-mark" aria-hidden="true"></span>
               {/if}
-              {#if showVisualMarkFor(flag, round.grid)}
+              {#if showVisualMarkFor(flag, currentRound.grid)}
                 <span
                   class="tile__visual-mark"
                   title={t("flagVisualMarkerLegend")}
@@ -198,7 +199,11 @@
     </div>
     <footer class="footer">
       {#if phase === "play"}
-        <button type="button" class="btn btn--primary" onclick={submitAnswer}>
+        <button
+          type="button"
+          class="btn btn--primary"
+          onclick={() => submitAnswer()}
+        >
           {t("checkAnswers")}
         </button>
       {:else if lastResult}

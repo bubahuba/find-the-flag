@@ -1,5 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
+  import { playClick } from "$lib/audio";
   import { langStore, LANGUAGES, setLang, t } from "$lib/i18n";
   import {
     cancelTaskSpeech,
@@ -58,6 +59,7 @@
               aria-label={speechLabel}
               title={speechLabel}
               onclick={() => {
+                void playClick();
                 const next = !isTTSEnabled();
                 setTTSEnabled(next);
                 onSpeechToggle?.();
