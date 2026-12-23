@@ -45,10 +45,9 @@
   let selected = $state(new Set<string>());
   let phase = $state<"play" | "result">("play");
   let lastResult = $state<RoundScore | null>(null);
-  /** Bumped when a new play grid is shown — drives staggered tile entrance. */
-  let enterGeneration = $state(0);
   /** When false, current grid plays `out:` before the next round mounts. */
   let gridShown = $state(true);
+  let advancingRound = $state(false);
 
   function waitMs(ms: number): Promise<void> {
     return new Promise((resolve) => setTimeout(resolve, ms));
@@ -70,6 +69,9 @@
   }
 
   async function nextRound() {
+    if (advancingRound) return;
+    advancingRound = true;
+    try {
     if (challengePool.length === 0) startPool();
     for (let attempt = 0; attempt < challengePool.length; attempt++) {
       const challenge =
@@ -88,7 +90,6 @@
         phase = "play";
         lastResult = null;
         round = next;
-        enterGeneration += 1;
         gridShown = true;
         announceTask();
         return;
@@ -97,6 +98,9 @@
       }
     }
     round = null;
+    } finally {
+      advancingRound = false;
+    }
   }
 
   function announceTask() {
@@ -194,13 +198,12 @@
     </AppHeader>
     <main class="grid" role="group" aria-label={ui.flagsGroup}>
       {#if gridShown}
-        {#key enterGeneration}
-          {#each round.grid as flag, index (flag.id)}
-            <div
-              class="grid__cell"
-              in:quizTileIn|global={{ index }}
-              out:quizTileOut|global={{ index }}
-            >
+        {#each round.grid as flag, index (flag.id)}
+          <div
+            class="grid__cell"
+            in:quizTileIn|global={{ index }}
+            out:quizTileOut|global={{ index }}
+          >
             <GameFlagTile
               {flag}
               grid={round.grid}
@@ -209,9 +212,8 @@
               correctIds={round.correctIds}
               {onTileClick}
             />
-            </div>
-          {/each}
-        {/key}
+          </div>
+        {/each}
       {/if}
     </main>
   </div>
@@ -227,6 +229,7 @@
         <button
           type="button"
           class="btn btn--primary"
+          disabled={advancingRound}
           onclick={() => {
             playNextRound();
             void nextRound();
