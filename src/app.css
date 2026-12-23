@@ -354,7 +354,7 @@ html.ptr-dragging .app__body {
   top: var(--safe-top);
   z-index: 10;
   margin: 0 0 0.65rem;
-  padding: 0.4rem 0 0.45rem;
+  padding: 1rem 0 1rem;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.06em;
