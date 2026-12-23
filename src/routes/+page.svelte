@@ -128,6 +128,26 @@
     return challengeLabel(round.challenge);
   });
 
+  const ui = $derived.by(() => {
+    void lang;
+    return {
+      roundError: t("roundError"),
+      flagsGroup: t("flagsGroup"),
+      checkAnswers: t("checkAnswers"),
+      nextRound: t("nextRound"),
+    };
+  });
+
+  const resultCopy = $derived.by(() => {
+    void lang;
+    if (!lastResult) return null;
+    const { n, x, wrong } = lastResult;
+    return {
+      score: t("score", { n, x }),
+      hint: resultHint(n, x, wrong),
+    };
+  });
+
   onMount(() => {
     startPool();
     nextRound();
@@ -135,7 +155,7 @@
 </script>
 
 {#if !round}
-  <p class="error">{t("roundError")}</p>
+  <p class="error">{ui.roundError}</p>
 {:else}
   <div class="app__body">
     <AppHeader
@@ -148,7 +168,7 @@
         <p class="challenge" id="challenge-text">{challengeText}</p>
       {/snippet}
     </AppHeader>
-    <main class="grid" role="group" aria-label={t("flagsGroup")}>
+    <main class="grid" role="group" aria-label={ui.flagsGroup}>
       {#each round.grid as flag (flag.id)}
         <GameFlagTile
           {flag}
@@ -164,16 +184,12 @@
   <footer class="footer">
     {#if phase === "play"}
       <button type="button" class="btn btn--primary" onclick={() => submitAnswer()}>
-        {t("checkAnswers")}
+        {ui.checkAnswers}
       </button>
-    {:else if lastResult}
+    {:else if resultCopy}
       <div class="result">
-        <p class="result__score">
-          {t("score", { n: lastResult.n, x: lastResult.x })}
-        </p>
-        <p class="result__hint">
-          {resultHint(lastResult.n, lastResult.x, lastResult.wrong)}
-        </p>
+        <p class="result__score">{resultCopy.score}</p>
+        <p class="result__hint">{resultCopy.hint}</p>
         <button
           type="button"
           class="btn btn--primary"
@@ -182,7 +198,7 @@
             nextRound();
           }}
         >
-          {t("nextRound")}
+          {ui.nextRound}
         </button>
       </div>
     {/if}
