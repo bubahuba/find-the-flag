@@ -22,12 +22,18 @@
     langStore,
     t,
   } from "$lib/i18n";
+  import { preloadFlagSvgsForGrid } from "$lib/flagSvg";
+  import {
+    quizTileIn,
+    quizTileOut,
+    quizTileOutroMs,
+  } from "$lib/quizTileTransition";
   import {
     cancelTaskSpeech,
     isTTSEnabled,
     speakTask,
   } from "$lib/tts";
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import type { Challenge, Round } from "$lib/types";
 
   let { data } = $props();
@@ -39,6 +45,14 @@
   let selected = $state(new Set<string>());
   let phase = $state<"play" | "result">("play");
   let lastResult = $state<RoundScore | null>(null);
+  /** Bumped when a new play grid is shown — drives staggered tile entrance. */
+  let enterGeneration = $state(0);
+  /** When false, current grid plays `out:` before the next round mounts. */
+  let gridShown = $state(true);
+
+  function waitMs(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
 
   function shuffleInPlace<T>(arr: T[]): void {
     for (let i = arr.length - 1; i > 0; i--) {
@@ -55,17 +69,27 @@
     poolIndex = 0;
   }
 
-  function nextRound() {
+  async function nextRound() {
     if (challengePool.length === 0) startPool();
     for (let attempt = 0; attempt < challengePool.length; attempt++) {
       const challenge =
         challengePool[(poolIndex + attempt) % challengePool.length]!;
       try {
-        round = buildRound(data.allFlags, challenge);
+        const next = buildRound(data.allFlags, challenge);
+        const previous = round;
+        if (previous && gridShown) {
+          gridShown = false;
+          await tick();
+          await waitMs(quizTileOutroMs(previous.grid.length));
+        }
+        await preloadFlagSvgsForGrid(next.grid);
         poolIndex = (poolIndex + attempt + 1) % challengePool.length;
         selected = new Set();
         phase = "play";
         lastResult = null;
+        round = next;
+        enterGeneration += 1;
+        gridShown = true;
         announceTask();
         return;
       } catch {
@@ -150,7 +174,7 @@
 
   onMount(() => {
     startPool();
-    nextRound();
+    void nextRound();
   });
 </script>
 
@@ -169,16 +193,26 @@
       {/snippet}
     </AppHeader>
     <main class="grid" role="group" aria-label={ui.flagsGroup}>
-      {#each round.grid as flag (flag.id)}
-        <GameFlagTile
-          {flag}
-          grid={round.grid}
-          {phase}
-          {selected}
-          correctIds={round.correctIds}
-          {onTileClick}
-        />
-      {/each}
+      {#if gridShown}
+        {#key enterGeneration}
+          {#each round.grid as flag, index (flag.id)}
+            <div
+              class="grid__cell"
+              in:quizTileIn|global={{ index }}
+              out:quizTileOut|global={{ index }}
+            >
+            <GameFlagTile
+              {flag}
+              grid={round.grid}
+              {phase}
+              {selected}
+              correctIds={round.correctIds}
+              {onTileClick}
+            />
+            </div>
+          {/each}
+        {/key}
+      {/if}
     </main>
   </div>
   <footer class="footer">
@@ -195,7 +229,7 @@
           class="btn btn--primary"
           onclick={() => {
             playNextRound();
-            nextRound();
+            void nextRound();
           }}
         >
           {ui.nextRound}

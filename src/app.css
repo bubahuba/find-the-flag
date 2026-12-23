@@ -315,6 +315,19 @@ html.ptr-dragging .app__body {
   gap: 0.75rem;
 }
 
+.gallery__chrome {
+  flex: none;
+  isolation: isolate;
+  position: relative;
+  z-index: 2;
+}
+
+.gallery__content {
+  flex: 1;
+  min-height: 0;
+  contain: paint;
+}
+
 .gallery-filters {
   margin: 0;
 }
@@ -326,21 +339,57 @@ html.ptr-dragging .app__body {
 }
 
 .gallery-chip {
+  display: inline-block;
   margin: 0;
   padding: 0.32rem 0.7rem;
   border: 1px solid #334155;
   border-radius: 999px;
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--text);
   font: inherit;
   font-size: 0.78rem;
   line-height: 1.2;
   cursor: pointer;
+  text-decoration: none;
+  vertical-align: middle;
 }
 
 .gallery-chip--active {
   border-color: var(--accent);
-  background: #1e3a8a66;
+  background-color: #1e3a8a66;
+}
+
+/* Opacity/transform: keeps moving while the gallery grid mounts. */
+.gallery-chip--loading {
+  color: var(--muted);
+  will-change: opacity, transform;
+  animation: gallery-chip-loading 1.1s ease-in-out infinite;
+}
+
+.gallery-chip--loading[aria-busy="true"] {
+  pointer-events: none;
+}
+
+@keyframes gallery-chip-loading {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.985);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-chip--loading {
+    animation: none;
+    opacity: 0.7;
+    transform: none;
+    will-change: auto;
+  }
 }
 
 .gallery-chip:focus-visible {
@@ -381,6 +430,15 @@ html.ptr-dragging .app__body {
   gap: 0.65rem;
 }
 
+.grid__cell {
+  min-width: 0;
+}
+
+.grid__cell > .tile {
+  display: block;
+  width: 100%;
+}
+
 @media (min-width: 768px) {
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -402,7 +460,6 @@ html.ptr-dragging .app__body {
   min-width: 0;
   cursor: pointer;
   transition:
-    transform 0.12s ease,
     border-color 0.12s ease,
     box-shadow 0.12s ease;
   color: inherit;
@@ -513,6 +570,10 @@ body.flag-inspect-scroll-lock .ptr {
 .tile:hover:not(:disabled) {
   transform: translateY(-2px);
   border-color: #334155;
+  transition:
+    transform 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
 }
 
 .tile--selected {

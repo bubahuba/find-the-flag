@@ -1,7 +1,11 @@
 <script lang="ts">
   import GalleryTile from "$lib/components/GalleryTile.svelte";
   import { galleryStyleHeadingId, galleryStyleSections } from "$lib/gallery";
+  import { registerGalleryContentReady } from "$lib/galleryContentReady";
   import { galleryChipLabel, langStore } from "$lib/i18n";
+  import { quizTileIn } from "$lib/quizTileTransition";
+
+  registerGalleryContentReady();
 
   let { data } = $props();
   const lang = $derived($langStore);
@@ -38,13 +42,15 @@
           role="group"
           aria-label={galleryChipLabel(challenge)}
         >
-          {#each flags as flag (flag.id)}
-            <GalleryTile
-              {flag}
-              visible={data.visible}
-              revealed={revealed.has(flag.id)}
-              ontoggle={toggleReveal}
-            />
+          {#each flags as flag, index (flag.id)}
+            <div class="grid__cell" in:quizTileIn|global={{ index }}>
+              <GalleryTile
+                {flag}
+                visible={data.visible}
+                revealed={revealed.has(flag.id)}
+                ontoggle={toggleReveal}
+              />
+            </div>
           {/each}
         </div>
       </section>

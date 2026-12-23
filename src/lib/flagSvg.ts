@@ -2,10 +2,27 @@ import type { Attachment } from "svelte/attachments";
 import { observePanZoom } from "./flagPanZoom";
 
 const svgTextCache = new Map<string, Promise<string>>();
+/** Resolved SVG source text — enables synchronous hydrate after preload. */
+const svgTextSync = new Map<string, string>();
 
 let hydrateIdSeq = 0;
 
+/** Fetch SVG text for flags in `grid` so tiles can paint before entrance animations. */
+export function preloadFlagSvgsForGrid(
+  flags: Iterable<{ image: string }>,
+): Promise<void> {
+  const paths = new Set<string>();
+  for (const flag of flags) {
+    const image = flag.image;
+    paths.add(image.startsWith("/") ? image : `/${image}`);
+  }
+  return Promise.all([...paths].map((path) => loadSvgText(path))).then(() => {});
+}
+
 function loadSvgText(path: string): Promise<string> {
+  const synced = svgTextSync.get(path);
+  if (synced) return Promise.resolve(synced);
+
   let pending = svgTextCache.get(path);
   if (!pending) {
     pending = fetch(path, import.meta.env.DEV ? { cache: "no-store" } : undefined).then(
@@ -14,9 +31,34 @@ function loadSvgText(path: string): Promise<string> {
         return res.text();
       },
     );
+    pending = pending.then((text) => {
+      svgTextSync.set(path, text);
+      return text;
+    });
     svgTextCache.set(path, pending);
   }
   return pending;
+}
+
+function paintFlagHost(host: HTMLElement, text: string): void {
+  const idPrefix = `flag-${++hydrateIdSeq}`;
+  host.innerHTML = prepareSvgMarkup(text, idPrefix);
+  host.dataset.hydrated = "1";
+  const pan = host.closest(".tile__flag-pan");
+  if (pan instanceof HTMLElement) observePanZoom(pan);
+}
+
+function tryHydrateHostSync(host: HTMLElement): boolean {
+  const path = host.dataset.src;
+  if (!path || host.dataset.hydrated === "1") return true;
+  const text = svgTextSync.get(path);
+  if (!text) return false;
+  try {
+    paintFlagHost(host, text);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function uniquifySvgIds(svg: SVGElement, prefix: string): void {
@@ -148,14 +190,11 @@ function prepareSvgMarkup(text: string, idPrefix: string): string {
 async function hydrateHost(host: HTMLElement): Promise<void> {
   const path = host.dataset.src;
   if (!path || host.dataset.hydrated === "1") return;
+  if (tryHydrateHostSync(host)) return;
 
   try {
     const text = await loadSvgText(path);
-    const idPrefix = `flag-${++hydrateIdSeq}`;
-    host.innerHTML = prepareSvgMarkup(text, idPrefix);
-    host.dataset.hydrated = "1";
-    const pan = host.closest(".tile__flag-pan");
-    if (pan instanceof HTMLElement) observePanZoom(pan);
+    paintFlagHost(host, text);
   } catch {
     host.innerHTML = `<img class="tile__flag-fallback" src="${path}" alt="" width="1200" height="800" decoding="async" />`;
     host.dataset.hydrated = "fallback";
@@ -171,5 +210,5 @@ export function hydrateFlagSvgs(root: ParentNode): void {
 
 /** Inline SVG from `data-src` on a `.tile__flag` host. */
 export const attachFlagSvgHost: Attachment<HTMLElement> = (node) => {
-  void hydrateHost(node);
+  if (!tryHydrateHostSync(node)) void hydrateHost(node);
 };
