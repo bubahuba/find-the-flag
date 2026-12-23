@@ -425,14 +425,7 @@ html.ptr-dragging #app {
   height: calc(100% * var(--inspect-zoom));
   transform-origin: 0 0;
   transform: translate3d(0, 0, 0) scale(calc(1 / var(--inspect-zoom)));
-  transition: transform 0.66s cubic-bezier(0.33, 1, 0.68, 1);
   will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tile__flag-pan {
-    transition: none;
-  }
 }
 
 .tile__flag {
@@ -456,10 +449,6 @@ html.ptr-dragging #app {
   height: 100%;
   object-fit: contain;
   object-position: center;
-}
-
-.tile__media.is-inspecting .tile__flag-pan {
-  transition: none;
 }
 
 .tile__wrong-mark {
