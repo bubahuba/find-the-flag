@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -31,10 +31,9 @@
     <meta name="twitter:image" content="https://teo.huba.sk/og-image.jpg" />
     <link rel="icon" href="/app-icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/app-icons/icon-192.png" />
-    <title>Find the flag!</title>
+    %sveltekit.head%
   </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents">%sveltekit.body%</div>
   </body>
 </html>

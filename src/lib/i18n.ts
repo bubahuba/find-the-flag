@@ -1,3 +1,4 @@
+import { writable } from "svelte/store";
 import type { Challenge, Flag } from "./types";
 
 export const LANGUAGES = [
@@ -948,6 +949,9 @@ const RTL_LANGS = new Set(["ar", "he"]);
 
 let currentLang: LangCode = resolveInitialLang();
 
+/** Subscribe in UI so copy updates when language changes. */
+export const langStore = writable<LangCode>(currentLang);
+
 function normalizeLangCode(code: string): string {
   if (code === "ru") return "uk";
   return code;
@@ -984,6 +988,7 @@ export function setLang(code: string): void {
   code = normalizeLangCode(code);
   if (!isLangCode(code)) return;
   currentLang = code;
+  langStore.set(code);
   try {
     localStorage.setItem(STORAGE_KEY, code);
   } catch {
@@ -1045,4 +1050,6 @@ export function localizedFlagName(flag: Flag): string {
   return flag.stateName;
 }
 
-applyDocumentLang(currentLang);
+if (typeof document !== "undefined") {
+  applyDocumentLang(currentLang);
+}

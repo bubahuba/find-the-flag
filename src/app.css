@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark;
+  --z-flag-inspect: 10000;
   --bg: #0b1220;
   --surface: #131d33;
   --text: #f1f5f9;
@@ -43,19 +44,23 @@ body {
   color: var(--text);
 }
 
-html.ptr-page-refreshing #app {
+html.ptr-page-refreshing .app__body {
   pointer-events: none;
 }
 
-#app {
+.app-shell {
   max-width: 1100px;
   margin: 0 auto;
-  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem 10rem;
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem 0;
+}
+
+.app__body {
+  padding-bottom: 10rem;
   transform: translateY(var(--ptr-pull));
   transition: transform 0.22s ease;
 }
 
-html.ptr-dragging #app {
+html.ptr-dragging .app__body {
   transition: none;
 }
 
@@ -132,7 +137,9 @@ html.ptr-dragging #app {
 }
 
 .flag-marker-legend__mark {
+  font-size: 1.35em;
   font-weight: 800;
+  line-height: 1;
   color: var(--text);
 }
 
@@ -394,7 +401,7 @@ html.ptr-dragging #app {
   z-index: 3;
   right: 0.28rem;
   bottom: 0.22rem;
-  font-size: clamp(0.9rem, 3.2vw, 1.35rem);
+  font-size: clamp(1.15rem, 4.8vw, 1.75rem);
   font-weight: 800;
   line-height: 1;
   color: #fff;
@@ -405,13 +412,34 @@ html.ptr-dragging #app {
   pointer-events: none;
 }
 
-.tile__media--inspect {
+.tile__media--inspect.is-inspecting {
   touch-action: none;
+}
+
+.tile__media.flag-inspect-fullscreen {
+  position: fixed;
+  z-index: var(--z-flag-inspect);
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  aspect-ratio: auto;
+  border-radius: 0;
+  touch-action: none;
+  background: var(--bg);
+  isolation: isolate;
+}
+
+body.flag-inspect-scroll-lock {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.flag-inspect-scroll-lock .ptr {
+  visibility: hidden;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tile__media--inspect {
-    touch-action: auto;
     cursor: crosshair;
   }
 }
@@ -558,10 +586,17 @@ html.ptr-dragging #app {
   position: fixed;
   inset-inline: 0;
   bottom: 0;
+  z-index: 100;
   padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
   background: linear-gradient(transparent, #0b1220f0 30%, #0b1220);
   display: flex;
   justify-content: center;
+  pointer-events: none;
+}
+
+.footer .btn,
+.footer .result {
+  pointer-events: auto;
 }
 
 .btn {

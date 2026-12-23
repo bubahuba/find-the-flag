@@ -1,5 +1,18 @@
 node_modules
-dist
 .DS_Store
+
+# Vite / SvelteKit
+.svelte-kit
+build
+dist
+
+# Env (Vite)
+.env
+.env.*
+!.env.example
+.env.local
+.env.*.local
+
+# Project
 data/cache
 public/.htaccess
