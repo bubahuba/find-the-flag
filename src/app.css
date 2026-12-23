@@ -336,7 +336,6 @@ html.ptr-dragging .app__body {
 .gallery__content {
   flex: 1;
   min-height: 0;
-  contain: paint;
 }
 
 .gallery-filters {
@@ -561,12 +560,19 @@ body.flag-inspect-scroll-lock .ptr {
   height: 100%;
 }
 
-.tile__flag-fallback {
+.tile__flag-fallback,
+.tile__flag-gallery {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
+}
+
+.tile__flag-gallery {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .tile__wrong-mark {

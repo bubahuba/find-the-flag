@@ -41,11 +41,14 @@ function loadSvgText(path: string): Promise<string> {
 }
 
 function paintFlagHost(host: HTMLElement, text: string): void {
+  if (!host.isConnected) return;
   const idPrefix = `flag-${++hydrateIdSeq}`;
   host.innerHTML = prepareSvgMarkup(text, idPrefix);
   host.dataset.hydrated = "1";
   const pan = host.closest(".tile__flag-pan");
-  if (pan instanceof HTMLElement) observePanZoom(pan);
+  if (pan instanceof HTMLElement && pan.closest(".tile__media--inspect")) {
+    observePanZoom(pan);
+  }
 }
 
 function tryHydrateHostSync(host: HTMLElement): boolean {
@@ -189,13 +192,15 @@ function prepareSvgMarkup(text: string, idPrefix: string): string {
 
 async function hydrateHost(host: HTMLElement): Promise<void> {
   const path = host.dataset.src;
-  if (!path || host.dataset.hydrated === "1") return;
+  if (!path || host.dataset.hydrated === "1" || !host.isConnected) return;
   if (tryHydrateHostSync(host)) return;
 
   try {
     const text = await loadSvgText(path);
+    if (!host.isConnected || host.dataset.hydrated === "1") return;
     paintFlagHost(host, text);
   } catch {
+    if (!host.isConnected) return;
     host.innerHTML = `<img class="tile__flag-fallback" src="${path}" alt="" width="1200" height="800" decoding="async" />`;
     host.dataset.hydrated = "fallback";
   }

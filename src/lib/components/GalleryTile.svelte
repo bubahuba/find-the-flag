@@ -34,7 +34,7 @@
     }}
   >
     <span class="tile__media">
-      <FlagHost image={flag.image} />
+      <FlagHost image={flag.image} variant="gallery" />
       <span class="gallery-tile__caption" aria-hidden="true">
         <span class="gallery-tile__caption-text">{name}</span>
       </span>
