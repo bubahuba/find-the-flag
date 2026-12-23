@@ -472,8 +472,7 @@
         "black",
         "brown",
         "grey",
-        "light_blue",
-        "orange",
+        "blue",
         "red",
         "white",
         "yellow"
@@ -4438,7 +4437,7 @@
       "has_star": true,
       "has_stripes": false,
       "has_sea": true,
-      "has_cross": true,
+      "has_cross": false,
       "has_crescent": false,
       "has_animal": false,
       "image": "flags/ws.svg"
