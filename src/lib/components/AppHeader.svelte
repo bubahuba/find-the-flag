@@ -4,9 +4,9 @@
   import { langStore, LANGUAGES, setLang, t } from "$lib/i18n";
   import {
     cancelTaskSpeech,
-    isTTSEnabled,
     isTTSSupported,
     setTTSEnabled,
+    ttsEnabledStore,
   } from "$lib/tts";
   import { showVisualMarkFor } from "$lib/visual";
   import type { Flag } from "$lib/types";
@@ -21,7 +21,7 @@
 
   const inGallery = $derived(page.url.pathname.startsWith("/world"));
   const lang = $derived($langStore);
-  const speechOn = $derived(isTTSEnabled());
+  const speechOn = $derived($ttsEnabledStore);
   const speechLabel = $derived(
     speechOn ? t("speech_disable") : t("speech_enable"),
   );
@@ -59,7 +59,7 @@
               title={speechLabel}
               onclick={() => {
                 void playClick();
-                const next = !isTTSEnabled();
+                const next = !$ttsEnabledStore;
                 setTTSEnabled(next);
                 onSpeechToggle?.();
               }}

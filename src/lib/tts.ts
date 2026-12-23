@@ -1,3 +1,4 @@
+import { get, writable } from "svelte/store";
 import { unlockGameAudio } from "./audio";
 import { LANGUAGES, type LangCode } from "./i18n";
 
@@ -24,6 +25,19 @@ const voiceByLang = new Map<string, SpeechSynthesisVoice | null>();
 
 const TTS_STORAGE_KEY = "find-the-flag-tts";
 
+function readTTSEnabledFromStorage(): boolean {
+  try {
+    return localStorage.getItem(TTS_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** UI + logic: kept in sync with `localStorage` by `setTTSEnabled`. */
+export const ttsEnabledStore = writable(
+  typeof localStorage !== "undefined" && readTTSEnabledFromStorage(),
+);
+
 let pendingTaskSpeech: { text: string; lang: string } | null = null;
 let speechGestureUnlocked = false;
 let unlockListenersAttached = false;
@@ -33,11 +47,7 @@ export function isTTSSupported(): boolean {
 }
 
 export function isTTSEnabled(): boolean {
-  try {
-    return localStorage.getItem(TTS_STORAGE_KEY) === "1";
-  } catch {
-    return false;
-  }
+  return get(ttsEnabledStore);
 }
 
 export function setTTSEnabled(enabled: boolean): void {
@@ -47,6 +57,7 @@ export function setTTSEnabled(enabled: boolean): void {
   } catch {
     /* private mode */
   }
+  ttsEnabledStore.set(enabled);
   if (!enabled) {
     pendingTaskSpeech = null;
     if (isTTSSupported()) window.speechSynthesis.cancel();
