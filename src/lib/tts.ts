@@ -1,10 +1,11 @@
-import { get, writable } from "svelte/store";
 import { unlockGameAudio } from "./audio";
 import { LANGUAGES, type LangCode } from "./i18n";
+import { ttsState, writeTtsEnabled } from "./ttsEnabled.svelte";
 
 /** Preferred BCP 47 tags per UI language (first match wins). */
 const LOCALE_PREF: Record<LangCode, string[]> = {
-  en: ["en-US", "en-GB", "en-AU", "en"],
+  /** British English before US — clearer alternate to the default Samantha/Alex stack. */
+  en: ["en-GB", "en-IE", "en-AU", "en-US", "en"],
   cs: ["cs-CZ", "cs"],
   sk: ["sk-SK", "sk"],
   de: ["de-DE", "de-AT", "de-CH", "de"],
@@ -21,22 +22,24 @@ const LOCALE_PREF: Record<LangCode, string[]> = {
   ja: ["ja-JP", "ja"],
 };
 
+/** Sub-locale tie-breaker: voice `name` substring, earlier = better. */
+const VOICE_NAME_PREF: Partial<Record<LangCode, string[]>> = {
+  en: [
+    "Daniel",
+    "Kate",
+    "Arthur",
+    "Serena",
+    "Stephanie",
+    "Oliver",
+    "Karen",
+    "Lee",
+    "Tessa",
+    "Samantha",
+    "Alex",
+  ],
+};
+
 const voiceByLang = new Map<string, SpeechSynthesisVoice | null>();
-
-const TTS_STORAGE_KEY = "find-the-flag-tts";
-
-function readTTSEnabledFromStorage(): boolean {
-  try {
-    return localStorage.getItem(TTS_STORAGE_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-/** UI + logic: kept in sync with `localStorage` by `setTTSEnabled`. */
-export const ttsEnabledStore = writable(
-  typeof localStorage !== "undefined" && readTTSEnabledFromStorage(),
-);
 
 let pendingTaskSpeech: { text: string; lang: string } | null = null;
 let speechGestureUnlocked = false;
@@ -47,17 +50,11 @@ export function isTTSSupported(): boolean {
 }
 
 export function isTTSEnabled(): boolean {
-  return get(ttsEnabledStore);
+  return ttsState.enabled;
 }
 
 export function setTTSEnabled(enabled: boolean): void {
-  try {
-    if (enabled) localStorage.setItem(TTS_STORAGE_KEY, "1");
-    else localStorage.removeItem(TTS_STORAGE_KEY);
-  } catch {
-    /* private mode */
-  }
-  ttsEnabledStore.set(enabled);
+  writeTtsEnabled(enabled);
   if (!enabled) {
     pendingTaskSpeech = null;
     if (isTTSSupported()) window.speechSynthesis.cancel();
@@ -91,6 +88,18 @@ function pickVoiceForLang(
     }
     if (score === 0) continue;
     if (voice.localService) score += 5;
+
+    const namePrefs = VOICE_NAME_PREF[langCode as LangCode];
+    if (namePrefs) {
+      const vn = voice.name;
+      for (let i = 0; i < namePrefs.length; i++) {
+        if (vn.includes(namePrefs[i]!)) {
+          score += 30 - i;
+          break;
+        }
+      }
+    }
+
     if (!best || score > best.score) {
       best = { voice, score };
     }
@@ -161,10 +170,13 @@ function speakTaskImmediate(
 
   const utterance = new SpeechSynthesisUtterance(text);
   const prefs = (LOCALE_PREF as Record<string, string[]>)[langCode];
-  utterance.lang = prefs?.[0] ?? langCode;
-
   const voice = voiceByLang.get(langCode);
-  if (voice) utterance.voice = voice;
+  if (voice) {
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+  } else {
+    utterance.lang = prefs?.[0] ?? langCode;
+  }
 
   utterance.rate = 0.92;
   utterance.pitch = 1;

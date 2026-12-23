@@ -575,7 +575,8 @@ body.flag-inspect-scroll-lock .ptr {
   opacity: 1;
 }
 
-.gallery-tile--revealed {
+/* Gallery only — game result tiles use .tile--ok / .tile--miss / .tile--wrong */
+.gallery-tile.gallery-tile--revealed {
   border-color: #334155;
 }
 

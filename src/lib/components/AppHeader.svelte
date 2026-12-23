@@ -2,12 +2,8 @@
   import { page } from "$app/state";
   import { playClick } from "$lib/audio";
   import { langStore, LANGUAGES, setLang, t } from "$lib/i18n";
-  import {
-    cancelTaskSpeech,
-    isTTSSupported,
-    setTTSEnabled,
-    ttsEnabledStore,
-  } from "$lib/tts";
+  import { cancelTaskSpeech, isTTSSupported, setTTSEnabled } from "$lib/tts";
+  import { ttsState } from "$lib/ttsEnabled.svelte";
   import { showVisualMarkFor } from "$lib/visual";
   import type { Flag } from "$lib/types";
 
@@ -21,7 +17,7 @@
 
   const inGallery = $derived(page.url.pathname.startsWith("/world"));
   const lang = $derived($langStore);
-  const speechOn = $derived($ttsEnabledStore);
+  const speechOn = $derived(ttsState.enabled);
   const speechLabel = $derived(
     speechOn ? t("speech_disable") : t("speech_enable"),
   );
@@ -59,7 +55,7 @@
               title={speechLabel}
               onclick={() => {
                 void playClick();
-                const next = !$ttsEnabledStore;
+                const next = !ttsState.enabled;
                 setTTSEnabled(next);
                 onSpeechToggle?.();
               }}
